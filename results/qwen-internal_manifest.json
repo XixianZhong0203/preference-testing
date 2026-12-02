@@ -1,0 +1,18 @@
+{
+  "alias": "qwen-internal",
+  "requested_model": "Qwen3.8-27B-FP8-reasoning",
+  "completed_at": "2026-12-02T14:09:53.449037+00:00",
+  "cases_sha256": "261ffa3070e930488f9ed0c723165aa84dc1a556f36ea2c614623ac39056434d",
+  "settings": {
+    "temperature": 0,
+    "max_completion_tokens": 2048,
+    "reasoning_effort": "low"
+  },
+  "credential_sources_published": false,
+  "raw_traces_directory": "local-only",
+  "returned_model_ids": [
+    "Qwen3.8-27B-FP8-reasoning"
+  ],
+  "prompt_code_sha256": "1b99e697fd2b837201271fa2a55d417eed051077c5bea13f2262a614b72a98df",
+  "protocol_sha256": "6bcc2e77ec83f977c7fe8089730e0b2fc99e95bfc09a0a1d14a4feeb1c330a4e"
+}

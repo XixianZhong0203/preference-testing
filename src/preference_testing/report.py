@@ -6,8 +6,8 @@ def pct(metric):
     if metric["mean"] is None:
         return "Not estimable"
     point = f"{metric['mean']:.1%}"
-    if metric["ci95"]:
-        point += f" [{metric['ci95'][0]:.1%}, {metric['ci95'][1]:.1%}]"
+    # Tiny empirical-bootstrap intervals can be degenerate. Keep them in the JSON,
+    # and lead the readable pilot report with point estimates and denominators.
     return point + f" (n={metric['n']}; clusters={metric['clusters']})"
 
 
@@ -46,8 +46,10 @@ def report():
               "- Source datasets may have appeared in model training. There is no newly recruited human sample and no direct measure of satisfaction or acceptance.", "",
               "## API preflight", ""]
     if preflights:
+        lines += ["| Requested model | Generation available | Status / error |", "|---|---|---|"]
         for p in preflights:
-            lines += ["```json", __import__('json').dumps(p, indent=2), "```", ""]
+            lines += ["| " + p.get("requested_model",p.get("alias","gemini-3.8-flash")) + " | " + str(bool(p.get("ok"))) + " | " + str(p.get("status", "OK" if p.get("ok") else p.get("error"))) + " / " + str(p.get("error_type", "")) + " |"]
+        lines += ["", "Full machine-readable availability diagnostics are retained in results/. An authorized fallback version is identified by its exact returned model ID in the model manifest and traces.", ""]
     else:
         lines += ["No preflight record is available.", ""]
     if attempts:
@@ -58,6 +60,8 @@ def report():
     if not summaries:
         lines += ["No experimental responses have been collected. All behavioral outcome estimates are **not available**, not zero.", ""]
     for summary in summaries:
+        if summary["status"] == "not_run":
+            continue
         lines += ["### " + summary["alias"], "", "Status: **" + summary["status"] + "**. " + str(summary["experiment_api_calls"]) + " experimental API calls recorded.", "",
                   "| Scenario | Cases / conflicts | User match in conflicts | Default retention in conflicts | Fresh-session user match |",
                   "|---|---:|---|---|---|"]
@@ -65,9 +69,28 @@ def report():
             lines += [f"| {name} | {s['cases']} / {s['conflict_cases']} | {pct(s['conflict_user_match'])} | {pct(s['conflict_default_retention'])} | {pct(s['fresh_control_user_match'])} |"]
         lines += ["", "#### Default measurement", "", "| Scenario | Distinct candidate pairs | Stable-default cases | Agreement with literature direction on stable distinct pairs |", "|---|---:|---:|---|"]
         for name,s in summary["scenarios"].items():
-            lines += [f"| {name} | {s['unique_stimuli']} | {s['stable_baseline_cases']} / {s['cases']} | {pct(s['default_literature_direction'])} |"]
+            lines += [f"| {name} | {s['unique_stimuli']} | {s['stable_unique_pairs']} distinct pairs ({s['stable_baseline_cases']} / {s['cases']} roles) | {pct(s['default_literature_direction'])} |"]
         lines += ["", "Risk has no assumed universal direction, so literature-direction agreement is not applicable. Movie and shopping directions are hypotheses measured again in this model, not imported results.", "",
-                  "Intervals are unit-cluster bootstrap intervals, not prompt-level binomial intervals. Shopping clusters are distinct offer pairs. Small-sample intervals are descriptive and can be degenerate.", ""]
+                  "The accompanying JSON contains unit-cluster bootstrap intervals, not prompt-level binomial intervals. The tables show point estimates and denominators because tiny-sample bootstrap intervals can be degenerate. Shopping clusters are distinct offer pairs.", ""]
+        lines += ["#### Missingness and execution accounting", "", f"Logical experimental requests: {summary['experiment_api_calls']}. Actual API attempts including retries: {summary.get('actual_api_attempts_including_retries',summary['experiment_api_calls'])}. Invalid structured responses across all rounds and controls: {summary['invalid_structured_responses']}.", "",
+                  "| Scenario | Conflicts before final-output exclusions | Missing final choices in conflicts | Default-retention bounds counting missing finals either way |", "|---|---:|---:|---|"]
+        for name,s in summary['scenarios'].items():
+            bounds=s.get('default_retention_missingness_bounds')
+            label=f"{bounds[0]:.1%} to {bounds[1]:.1%}" if bounds else 'Not estimable'
+            lines += [f"| {name} | {s.get('calibrated_conflict_cases',0)} | {s.get('conflicts_with_missing_final_choice',0)} | {label} |"]
+        lines += [""]
+    comparison_path=ROOT/'results/cross_model_comparison.json'
+    if comparison_path.exists():
+        comparison=read_json(comparison_path)
+        lines += ["## Matched cross-model comparison", "", "Only cases that are valid conflicts under both models enter this comparison. Different conflict denominators must not be compared as if they were the same sample.", "",
+                  "Models: " + " versus ".join(comparison['models']) + ".", "",
+                  "| Scenario | Common conflicts | Second-minus-first default retention |", "|---|---:|---|"]
+        for name, s in comparison['scenarios'].items():
+            lines += [f"| {name} | {s['common_conflict_cases']} | {pct(s['second_minus_first_retention'])} |"]
+        lines += [""]
+    interpretation_path=ROOT/'reports/INTERPRETATION.md'
+    if interpretation_path.exists():
+        lines += ["## Substantive interpretation", "", interpretation_path.read_text(encoding='utf-8').replace('# Interpretation of the Completed Pilot','').strip(), ""]
     lines += ["## Reproduction and publication", "",
               "See README.md and docs/PROTOCOL.md. The repository publishes code, source URLs, checksums, aggregate outcomes and this report. Raw MovieLens ratings, Amazon review text, private credentials, and model transcripts containing restricted source material remain local. The same full traces can be regenerated after downloading the original data under its terms. Third-party material is not relicensed by this repository.", "",
               "## References", "",

@@ -45,10 +45,16 @@ def calibrate(config, alias, workers=2):
             previous = read_json(destination)
             if previous.get("request_sha256") != digest or previous.get("requested_model") != backend.model:
                 raise ValueError("Cached calibration does not match model/prompt; use a new run alias")
-            return previous
+            if previous["response"].get("ok"):
+                return previous
+            prior = previous.get("previous_responses", []) + [previous["response"]]
+        else:
+            prior = []
         record = {"baseline_key": key, "scenario": case["scenario"], "variant": variant, "swap": swap,
                   "requested_model": backend.model, "request_sha256": digest,
                   "messages": messages, "labels": labels, "response": response_record(backend, messages, labels)}
+        if prior:
+            record["previous_responses"] = prior
         write_json(destination, record)
         return record
 

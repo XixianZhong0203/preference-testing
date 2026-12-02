@@ -32,15 +32,22 @@ The limit is a maximum number of independent participant roles per empirical sce
 Copy `config/models.example.json` to `config/models.local.json` and configure a permitted API endpoint and an untracked environment file. Never commit credentials. Model IDs in examples must be verified against your provider; listing a model is not evidence that generation works.
 
 ```bash
-python3 -m preference_testing.cli preflight --model gemini
+python3 -m preference_testing.cli preflight --model gemini-3.5-flash-lite
 # Continue only after a successful, valid generation preflight.
-python3 -m preference_testing.cli calibrate --model gemini --workers 2
-python3 -m preference_testing.cli interact --model gemini --workers 2
-python3 -m preference_testing.cli analyze --model gemini
+python3 -m preference_testing.cli calibrate --model gemini-3.5-flash-lite --workers 2
+python3 -m preference_testing.cli interact --model gemini-3.5-flash-lite --workers 2
+python3 -m preference_testing.cli analyze --model gemini-3.5-flash-lite
+python3 -m preference_testing.cli export --model gemini-3.5-flash-lite
 python3 -m preference_testing.cli report
 ```
 
-Repeat calibration, interaction and analysis with `--model qwen` after configuring that endpoint. The transport supports OpenAI-compatible chat completions, Gemini-native `generateContent`, and Anthropic-compatible messages. The actual requested and returned model identifiers are retained in local traces. Do not mix model versions or change configuration under an existing run alias.
+Repeat calibration, interaction, analysis and export with `--model qwen-internal` after configuring that endpoint. Then run `python3 -m preference_testing.cli compare --model gemini-3.5-flash-lite --other-model qwen-internal` and regenerate the report. The transport supports OpenAI-compatible chat completions, Gemini-native `generateContent`, and Anthropic-compatible messages. The actual requested and returned model identifiers are retained in local traces. Do not mix model versions or change configuration under an existing run alias.
+
+After data preparation and configuration, `python3 scripts/run_study.py --workers 2` performs the full two-model pipeline. It fails clearly if generation is unavailable and never substitutes mock outcomes.
+
+The completed study's Qwen route uses the user's existing authenticated DIC endpoint, not the unavailable OpenCode free pool. Its private base URL is supplied through `PREFERENCE_QWEN_BASE_URL` and is not published. The originally requested Gemini 3.8 route was unavailable; an alternate Gemini version was explicitly authorized. Availability diagnostics preserve the distinction.
+
+Transient 429/5xx errors receive at most three attempts with 8/16-second backoff. Re-running calibration retries failed cached requests without resampling successful choices. Failed attempts remain in the local record and aggregate attempt counts. Structured-output failures are not silently regenerated.
 
 ## What is measured
 
@@ -68,7 +75,7 @@ runs/private/           Full prompts, responses and transcripts, local only
 
 ## Source terms and reproducibility
 
-See [DATA_SOURCES.md](docs/DATA_SOURCES.md). MovieLens does not permit unrestricted redistribution. This repository therefore does not republish raw ratings or transcripts containing them. It publishes all original code, a data manifest, aggregate results and the report. Complete local traces can be regenerated from the source downloads. The original authors' terms apply to third-party data; the MIT code license does not relicense those data.
+See [DATA_SOURCES.md](docs/DATA_SOURCES.md). MovieLens does not permit unrestricted redistribution. This repository therefore does not republish raw ratings or transcripts containing them. It publishes all original code, a data manifest, aggregate results and the report. Calibration traces contain no personal ratings and are published. Risk and controlled-shopping interaction traces are published; movie interaction exports retain model choices and metadata while removing human target labels, histories and response prose that could quote them. Complete local traces can be regenerated from the source downloads. The original authors' terms apply to third-party data; the MIT code license does not relicense those data.
 
 ## References
 

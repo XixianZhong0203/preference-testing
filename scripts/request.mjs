@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 const input = JSON.parse(fs.readFileSync(0, 'utf8'));
 const cfg = input.config;
-const key = process.env[cfg.key_env] || cfg.fallback_key || '';
+const key = (process.env[cfg.key_env] || cfg.fallback_key || '').trim();
 const base = cfg.base_url || process.env[cfg.base_url_env];
 if (!base || !key) {
   process.stdout.write(JSON.stringify({ok:false,error:'missing_model_configuration'}));

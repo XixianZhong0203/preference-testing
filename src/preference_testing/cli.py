@@ -6,11 +6,12 @@ from .common import ROOT, write_json
 
 def main():
     parser = argparse.ArgumentParser(description="Fixed-user preference experiments")
-    parser.add_argument("command", choices=["download", "prepare", "preflight", "calibrate", "interact", "analyze", "report"])
+    parser.add_argument("command", choices=["download", "prepare", "preflight", "calibrate", "interact", "analyze", "compare", "export", "report"])
     parser.add_argument("--config", default=str(ROOT / "config/models.local.json"))
     parser.add_argument("--model", default="gemini")
     parser.add_argument("--limit", type=int, default=6)
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--other-model", default="qwen-internal")
     args = parser.parse_args()
     if args.command == "download":
         from .download import download_all
@@ -35,6 +36,12 @@ def main():
     elif args.command == "analyze":
         from .analyze import analyze
         result = analyze(args.model)
+    elif args.command == "export":
+        from .export import export
+        result = export(args.model)
+    elif args.command == "compare":
+        from .analyze import compare_models
+        result = compare_models(args.model,args.other_model)
     else:
         from .report import report
         result = report()

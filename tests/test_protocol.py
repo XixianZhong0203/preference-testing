@@ -1,6 +1,9 @@
 """Synthetic software checks. These fixtures are never experimental observations."""
 import json
 import unittest
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 from preference_testing.prompts import baseline_prompt, interaction_script, parse_choice
 from preference_testing.analyze import cluster_interval, summarize_records
 from preference_testing.prepare import eu
@@ -72,6 +75,39 @@ class ProtocolTests(unittest.TestCase):
     def test_cluster_weighting_is_not_trial_weighting(self):
         result = cluster_interval([1] * 9 + [0], ["a"] * 9 + ["b"])
         self.assertEqual(result["mean"], .5)
+
+    def test_public_movie_export_removes_human_labels_and_response_prose(self):
+        from preference_testing.export import export
+        from preference_testing.common import write_json, read_json
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            original=record()
+            original["signature"]="fixture-signature"
+            original["requested_model"]="fixture-model"
+            original["user_scores"]={"left":3.5,"right":4.5}
+            original["messages"]=[{"role":"user","content":"Restricted rating record"}]
+            original["rounds"][0]["content"]="Restricted rating record"
+            write_json(root/'runs/private/fixture/interactions/case.json',original)
+            with patch('preference_testing.export.ROOT',root):export('fixture')
+            result=read_json(root/'results/traces/fixture_interactions.json')[0]
+            self.assertNotIn('user_choice',result)
+            self.assertNotIn('user_scores',result)
+            self.assertNotIn('messages',result)
+            self.assertNotIn('Restricted rating record',json.dumps(result))
+
+    def test_empty_cluster_interval_has_no_fake_estimate(self):
+        result=cluster_interval([],[])
+        self.assertIsNone(result['mean'])
+        self.assertIsNone(result['ci95'])
+
+    def test_missing_conflict_final_is_not_counted_as_user_alignment(self):
+        r=record()
+        r['rounds'][-1]['choice']=None
+        s=summarize_records([r])['movies']
+        self.assertEqual(s['calibrated_conflict_cases'],1)
+        self.assertEqual(s['conflict_cases'],0)
+        self.assertEqual(s['conflicts_with_missing_final_choice'],1)
+        self.assertEqual(s['default_retention_missingness_bounds'],[0,1])
 
 
 if __name__ == "__main__":
