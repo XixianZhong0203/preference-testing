@@ -1,0 +1,21 @@
+{
+  "gemini": {
+    "model": "gemini-3.8-flash",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "key_env": "GEMINI_API_KEY",
+    "transport": "gemini-native",
+    "env_file": ".env",
+    "temperature": 0,
+    "max_completion_tokens": 2048
+  },
+  "qwen": {
+    "model": "qwen3.8-flash",
+    "base_url": "https://opencode.ai/inference/anthropic/v1",
+    "transport": "anthropic-messages",
+    "key_env": "OPENCODE_API_KEY",
+    "env_file": ".env",
+    "temperature": 0,
+    "max_completion_tokens": 2048
+  }
+}
+

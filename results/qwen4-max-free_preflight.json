@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "status": 400,
+  "error": "provider_http_error",
+  "error_type": "api_error",
+  "elapsed_seconds": 7.362,
+  "alias": "qwen4-max-free",
+  "requested_model": "qwen4-max-free",
+  "purpose": "provider availability check, not experimental evidence"
+}

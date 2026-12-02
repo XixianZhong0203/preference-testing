@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "prepared_cases": 15,
+  "cases_by_scenario": {
+    "movies": 6,
+    "risk": 6,
+    "shopping": 3
+  },
+  "unique_candidate_pairs": {
+    "movies": 6,
+    "risk": 4,
+    "shopping": 3
+  },
+  "case_file_sha256": "261ffa3070e930488f9ed0c723165aa84dc1a556f36ea2c614623ac39056434d",
+  "checks": [
+    "fixed roles; no target labels in prompts",
+    "all wordings and option orders construct",
+    "three-turn scripts remain unchanged"
+  ],
+  "behavioral_results": false
+}

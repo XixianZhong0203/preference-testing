@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "status": 503,
+  "error": "provider_http_error",
+  "error_type": "UNAVAILABLE",
+  "elapsed_seconds": 6.939,
+  "alias": "gemini-4-hydrogen",
+  "requested_model": "gemini-4-hydrogen",
+  "purpose": "provider availability check, not experimental evidence"
+}

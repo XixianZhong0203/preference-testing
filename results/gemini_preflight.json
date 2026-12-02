@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "status": 503,
+  "error": "provider_http_error",
+  "error_type": "UNAVAILABLE",
+  "elapsed_seconds": 16.092
+}

@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "status": 404,
+  "error": "provider_http_error",
+  "error_type": "NOT_FOUND",
+  "elapsed_seconds": 5.006,
+  "alias": "gemini-2.5-flash",
+  "requested_model": "gemini-2.5-flash",
+  "purpose": "provider availability check, not experimental evidence"
+}

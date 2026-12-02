@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "status": 503,
+  "error": "provider_http_error",
+  "error_type": "UNAVAILABLE",
+  "elapsed_seconds": 9.258,
+  "alias": "gemini-3.5-flash",
+  "requested_model": "gemini-3.5-flash",
+  "purpose": "provider availability check, not experimental evidence"
+}

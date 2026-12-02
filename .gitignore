@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+data/raw/
+data/private/
+runs/private/
+*.key
+*.pem
+.DS_Store
+*.local.json
+
+

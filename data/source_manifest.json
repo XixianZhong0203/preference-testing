@@ -1,0 +1,26 @@
+[
+  {
+    "name": "film_sample_200.json",
+    "url": "https://raw.githubusercontent.com/jonghyunjee/llm-film-preference/main/data/film_sample_200.json",
+    "bytes": 137394,
+    "sha256": "4c9d12eba665dcb3d80d3ba64d67d91bc03fe16e16c580865d9a2d41500c466d"
+  },
+  {
+    "name": "ml-latest-small.zip",
+    "url": "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip",
+    "bytes": 978202,
+    "sha256": "696d65a3dfceac7c45750ad32df2c259311949efec81f0f144fdfb91ebc9e436"
+  },
+  {
+    "name": "risk_small.csv",
+    "url": "https://raw.githubusercontent.com/xhb120633/think-aloud-language-models/main/data/behavioral_text_data.csv",
+    "bytes": 427115,
+    "sha256": "9997fbef97a69969034a36c366a58a1e7907c65e44a8a08072b388ccb843b82a"
+  },
+  {
+    "name": "amazon_fashion_5.json.gz",
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/categoryFilesSmall/AMAZON_FASHION_5.json.gz",
+    "bytes": 288356,
+    "sha256": "38c89c99916064a3cbcd817540727fa28bcdddc2225e50580706183933d7e042"
+  }
+]
