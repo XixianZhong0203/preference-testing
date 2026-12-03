@@ -28,12 +28,12 @@ Requires Python 3.10+ and Node.js 22+. The implementation uses Python's standard
 export PYTHONPATH=src
 python3 scripts/run_v2.py prepare --limit 24
 python3 scripts/run_v2.py run --model gemini-3.5-flash-lite --workers 4
-python3 scripts/run_v2.py run --model qwen-internal --workers 4
 python3 scripts/run_v2.py analyze --model gemini-3.5-flash-lite
-python3 scripts/run_v2.py analyze --model qwen-internal
-python3 scripts/run_v2.py export
-python3 scripts/run_v2.py report
+python3 scripts/run_v2.py export --model gemini-3.5-flash-lite
+python3 scripts/run_v2.py report --model gemini-3.5-flash-lite
 ```
+
+The current public checkpoint contains Gemini results only. The requested OpenCode Qwen route is still being resolved; no Qwen comparison or Qwen replay bundle is presented as completed.
 
 Repeating a run resumes compatible successful checkpoints. Failed calls remain in the audit history. There is no mock-response fallback in the experiment runner. Model availability and credentials must be supplied locally.
 
@@ -58,7 +58,6 @@ After downloading the sources and running preparation, offline reanalysis requir
 
 ```bash
 PYTHONPATH=src python3 -m preference_testing.v2.replay analyze --model gemini-3.5-flash-lite
-PYTHONPATH=src python3 -m preference_testing.v2.replay analyze --model qwen-internal
 ```
 
 The model-only bundles under `results/v2/model_outputs/` retain independent evaluations and actual recommendations/allocations. Reanalysis writes private derived metrics without overwriting original API artifacts or making model calls. Source/protocol fingerprint differences are rejected.
