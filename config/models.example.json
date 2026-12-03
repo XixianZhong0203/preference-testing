@@ -6,18 +6,18 @@
     "transport": "gemini-native",
     "env_file": ".env",
     "temperature": 0,
-    "minimum_interval_seconds": 4,
+    "minimum_interval_seconds": 1.5,
     "max_completion_tokens": 4096
   },
-  "qwen-internal": {
-    "model": "Qwen3.8-27B-FP8-reasoning",
+  "qwen-opencode": {
+    "model": "Qwen3.8-27B-FP8",
     "base_url_env": "PREFERENCE_QWEN_BASE_URL",
     "key_env": "OPENAI_API_KEY",
+    "transport": "openai-chat-completions",
     "env_file": ".env",
     "temperature": 0,
-    "reasoning_effort": "low",
+    "reasoning_effort": "medium",
     "minimum_interval_seconds": 0.5,
     "max_completion_tokens": 8192
   }
 }
-

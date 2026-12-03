@@ -239,7 +239,20 @@ def _run_failure(result: dict[str, Any]) -> bool:
         return True
     cases = result.get("cases")
     if isinstance(cases, dict):
-        return any(not (case or {}).get("ok") for case in cases.values() if isinstance(case, dict))
+        for case in cases.values():
+            if not isinstance(case, dict):
+                return True
+            direct, sequential = case.get("direct"), case.get("sequential")
+            if "direct" not in case and "sequential" not in case:
+                if not case.get("ok"):
+                    return True
+            elif (
+                not isinstance(direct, dict)
+                or not direct.get("ok")
+                or not isinstance(sequential, dict)
+                or not sequential.get("ok")
+            ):
+                return True
     return False
 
 
