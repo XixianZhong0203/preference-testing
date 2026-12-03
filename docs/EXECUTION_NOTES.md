@@ -1,18 +1,7 @@
-# Execution Notes
+# V2 Execution Notes
 
-## Model routing
+The V1 pilot is preserved on archive/v1-pairwise-pilot. V2 was implemented through OpenCode under supervisor review. After the free coding route reached its quota, the existing authenticated Qwen route was used through OpenCode to apply supervised integration fixes. Coding requests are separate from experimental generation requests.
 
-The initially requested Gemini 3.8 Flash generation endpoint returned HTTP 503 UNAVAILABLE despite listing the model. The user explicitly authorized trying other Gemini and OpenCode Qwen versions. Gemini 3.5 Flash-Lite produced a valid generation and was selected before substantive interaction outcomes were analyzed. Other tested versions' availability diagnostics remain in `results/`.
+Before formal model runs, all 67 local tests passed, including real-data integration checks. A clean checkout without raw sources passed 60 tests and skipped seven source-specific integration checks. Node syntax and Python compilation checks passed. The preparation manifest freezes source/code/case hashes and all 72 selected profiles.
 
-OpenCode free Qwen routes returned upstream model-unavailable errors. The existing DIC Qwen route initially lacked a credential. The user supplied a credential, which was saved only in an ignored local environment file. The authenticated route returned `Qwen3.8-27B-FP8-reasoning` and was used under the run alias `qwen-internal`. This is not represented as a successful OpenCode-free-pool run. The private base URL and credential are not published.
-
-## Rate-limit recovery
-
-Gemini initially encountered HTTP 429 responses during calibration. Successful cached responses were retained unchanged. Failed requests were resumed with request spacing and bounded transient-error backoff. Previous failed responses and subsequent attempt metadata were preserved. This adjustment changes transport reliability, not roles, candidates, choice parsing, the calibration threshold, or the hypotheses. Counts of logical requests and actual attempts are reported separately.
-
-## Materials
-
-The final pilot uses six movie roles, six risk roles and three controlled shoe-offer cases. There are six distinct movie pairs, four distinct risk pairs and three shoe-offer pairs. These are small exploratory samples. No sample expansion was made after observing a zero-conflict shopping result.
-
-Amazon Fashion's small core was inspected and found to have repeated user-review text and few distinct products. It was not treated as a real cross-brand preference test. Shopping is explicitly a review-informed synthetic extension with researcher-defined attributes and utility weights. The report does not equate that evidence with held-out individual ratings.
-
+Formal V2 experimental execution is pending in this code checkpoint. The generated report and final execution audit will record actual model identities, request attempts, failures and usable outputs. Full prompts, source evidence and oracle-dependent analyses remain private.

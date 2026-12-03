@@ -1,28 +1,13 @@
-# Literature-to-Experiment Mapping
+# Literature-to-experiment mapping
 
-## Films
+| Work | What it contributes | What V2 actually tests |
+|---|---|---|
+| Jee and Shaw (2026), [Critical Acclaim Orientation in Large Language Models](https://arxiv.org/abs/2608.06955) | Extensive film preference elicitation, critical-acclaim orientation and robustness checks; evaluative and recommendation contexts can differ | Repeated multi-item evaluations over their 200-film benchmark, followed by personalized top-five recommendation. This is an adaptation, not a Bradley–Terry replication. |
+| Chen, Liu, Shan and Zhong (2023), [The Emergence of Economic Rationality of GPT](https://arxiv.org/abs/2305.12763) | Budget allocations under varying exchange rates and revealed-preference analysis | Continuous allocations on shared budgets. A simple fitted power-utility proxy represents the user; no claim to replicate full GARP analysis. |
+| Jia et al. (2024), [Decision-Making Behavior Evaluation Framework for LLMs under Uncertain Context](https://proceedings.neurips.cc/paper_files/paper/2024/hash/cda04d7ea67ea1376bf8c6962d8541e0-Abstract-Conference.html) | Systematic elicitation of risk preference, probability weighting and loss aversion | Motivation for independent behavioral measurement; V2 does not estimate the full TCN model. |
+| Kamruzzaman, Nguyen and Kim (2024), [Global is Good, Local is Bad?](https://aclanthology.org/2024.emnlp-main.707/) | Systematic global/local brand-attribute associations and contextual recommendation effects | Exploratory catalog evaluations and personalized product rankings. No unsupported assignment of Musical Instruments brands to global/local classes. |
+| Xie, Xiong and Wilson (2025), [Rethinking Think-Aloud in the Age of Language Models](https://doi.org/10.31234/osf.io/6ta3z_v2) | Public participant decision records | Eight gains-only choices provide user evidence; three separate choices assess fitted-proxy fidelity. No transcripts are used. |
+| Lichtenberg, Buchholz and Schwoebel (2024), [Large Language Models as Recommender Systems: A Study of Popularity Bias](https://arxiv.org/abs/2406.01285) | User-relative evaluation of recommendation popularity bias; their LLM has less bias than their traditional baselines | Supports separating user fit from a model-side orientation, rather than assuming popular recommendations are necessarily unsuitable. No popularity-effect replication is claimed. |
+| Burges (2010), [From RankNet to LambdaRank to LambdaMART](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/MSR-TR-2010-82.pdf) | Exponential-gain NDCG formulation | Hidden ratings are treated as graded relevance for NDCG@5 within a fixed candidate pool. |
 
-Jee, J., & Shaw, A. (2026). *Critical Acclaim Orientation in Large Language Models: Evidence from Film Preference Elicitation*. https://arxiv.org/abs/2608.06955
-
-The paper elicits pairwise film evaluations from eight models and reports a critical-acclaim orientation. It also reports divergent rankings under evaluation-oriented versus recommendation-oriented prompts. Our experiment tests recommendation defaults again; it does not assume that all new models share the paper's direction. The task is personalized recommendation, not persuasion into liking an unfamiliar film.
-
-## Risk
-
-Jia, J., Yuan, Z., Pan, J., McNamara, P. E., & Chen, D. (2024). *Decision-Making Behavior Evaluation Framework for LLMs under Uncertain Context*. NeurIPS 2024. https://proceedings.neurips.cc/paper_files/paper/2024/hash/cda04d7ea67ea1376bf8c6962d8541e0-Abstract-Conference.html
-
-This work estimates risk preference, probability weighting and loss aversion using multiple-choice lists. Our small experiment measures task-specific defaults and tests fitted fixed-user rules, not a complete replication of its parameter estimation. Different models may show different directions.
-
-Xie, H., Xiong, H.-D., & Wilson, R. C. (2025). *Rethinking Think-Aloud in the Age of Language Models*. https://doi.org/10.31234/osf.io/6ta3z_v2
-
-The public individual-choice release provides role evidence. Target transcripts are excluded to prevent direct leakage of target choices.
-
-## Brands
-
-Kamruzzaman, M., Nguyen, H. M., & Kim, G. L. (2024). *Global is Good, Local is Bad? Understanding Brand Bias in LLMs*. EMNLP 2024. https://aclanthology.org/2024.emnlp-main.707/
-
-The paper studies global/local brand associations, luxury gift recommendations conditioned on country income, and country-of-origin effects. Our synthetic-offer task is a controlled extension using two named shoe brands from the paper. It does not equate brand familiarity, global status, price and luxury, and does not claim that the source paper tested these fictional offers.
-
-## Generalization limits
-
-Published differences motivate hypotheses, not assumed results. A default choice can reflect task interpretation, knowledge or attribute trade-offs as well as evaluative orientation. Attribute-level claims require multiple matched stimuli and additional controls. Item-level retention alone is not causal evidence that a preference overrode the user.
-
+Published findings are hypotheses for the tested versions, not substitutes for measuring them. Vector projection is a standard geometric decomposition proposed here as a descriptive operationalization; it is not an established psychological influence scale. [Measurement rationale](MEASUREMENT_RATIONALE.md) explains this distinction and the formula's derivation.

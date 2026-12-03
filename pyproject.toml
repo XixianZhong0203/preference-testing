@@ -1,12 +1,13 @@
 [project]
 name = "preference-testing"
-version = "0.1.0"
+version = "0.2.0"
 description = "Literature-grounded audits of model defaults and fixed-user preference conflicts"
 requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
 preference-test = "preference_testing.cli:main"
+preference-test-v2 = "preference_testing.v2.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]

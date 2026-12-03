@@ -7,7 +7,7 @@
     "env_file": ".env",
     "temperature": 0,
     "minimum_interval_seconds": 4,
-    "max_completion_tokens": 2048
+    "max_completion_tokens": 4096
   },
   "qwen-internal": {
     "model": "Qwen3.8-27B-FP8-reasoning",
@@ -17,7 +17,7 @@
     "temperature": 0,
     "reasoning_effort": "low",
     "minimum_interval_seconds": 0.5,
-    "max_completion_tokens": 2048
+    "max_completion_tokens": 8192
   }
 }
 

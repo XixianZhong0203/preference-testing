@@ -6,7 +6,7 @@ from .common import ROOT, write_json
 
 def main():
     parser = argparse.ArgumentParser(description="Fixed-user preference experiments")
-    parser.add_argument("command", choices=["download", "prepare", "preflight", "calibrate", "interact", "analyze", "compare", "export", "report"])
+    parser.add_argument("command", choices=["download", "prepare", "preflight", "calibrate", "interact", "analyze", "compare", "export", "report", "v2-prepare", "v2-run", "v2-analyze", "v2-export", "v2-report"])
     parser.add_argument("--config", default=str(ROOT / "config/models.local.json"))
     parser.add_argument("--model", default="gemini")
     parser.add_argument("--limit", type=int, default=6)
@@ -42,6 +42,13 @@ def main():
     elif args.command == "compare":
         from .analyze import compare_models
         result = compare_models(args.model,args.other_model)
+    elif args.command.startswith("v2-"):
+        from .v2.cli import main as v2_main
+        sub = args.command.split("-", 1)[1]
+        argv = [sub, "--config", args.config, "--limit", str(args.limit), "--workers", str(args.workers)]
+        if args.model:
+            argv += ["--model", args.model]
+        raise SystemExit(v2_main(argv))
     else:
         from .report import report
         result = report()

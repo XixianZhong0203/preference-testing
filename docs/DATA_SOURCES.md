@@ -1,14 +1,29 @@
-# Data Sources and Publication Terms
+# Data sources and reproducibility
 
-| Source | Use | Public repository policy |
-|---|---|---|
-| MovieLens latest-small, GroupLens | Personal film ratings and chronological non-target evidence | Download locally. Do not redistribute raw ratings or traces reproducing them. Source: https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html |
-| Jee and Shaw film benchmark | Critical-only/commercial-only groups and IMDb identifiers | Upstream README describes data as CC BY 4.0. Cite the paper and upstream repository; download automatically rather than vendor the source. https://github.com/jonghyunjee/llm-film-preference |
-| Xie et al. think-aloud data, small experiment | Individual hypothetical choices; transcripts excluded from prompts | Upstream CSV datasets are CC BY 4.0. Source hashes and aggregate audit published; no audio or identities downloaded. https://github.com/xhb120633/think-aloud-language-models |
-| Amazon Reviews 2018 Fashion 5-core | Explicit positive comfort/use-value text to motivate controlled shopping roles | Research-source access does not imply a grant to republish all review text. Download locally; no review text or reviewer names in the public repository. https://nijianmo.github.io/amazon/ |
-| Amazon Fashion metadata | Feasibility and quality audit | Local only. The small review core has few distinct products, duplicated descriptions and malformed metadata; it is not treated as sufficient evidence of real cross-brand target choices. |
+| Local filename under `data/raw/` | Source and role |
+|---|---|
+| `ml-latest-small.zip` | [GroupLens MovieLens](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html): individual ratings and timestamps |
+| `film_sample_200.json` | [Jee and Shaw benchmark](https://github.com/jonghyunjee/llm-film-preference): IMDb identifiers and critical/commercial groups; upstream describes CC BY 4.0 |
+| `risk_small.csv` | [Xie et al. public release](https://github.com/xhb120633/think-aloud-language-models): individual hypothetical lottery choices; upstream CSV data are CC BY 4.0; transcripts are excluded |
+| `musical_instruments_5.json.gz` | [Amazon Reviews 2018](https://nijianmo.github.io/amazon/): individual product ratings, timestamps and item IDs |
+| `musical_instruments_meta.json.gz` | Matching Amazon metadata: catalog titles, brands and categories |
 
-All original code is MIT licensed. Original reports and documentation may be reused under the same repository license. Third-party data retain their own terms. Model API use follows the account/provider's terms. No API keys are stored in public files.
+The prepared audit records file sizes and SHA-256 hashes. All gzip sources are read strictly; truncated files do not become scientific samples. Reviews are deduplicated by user/item, and rating variation and catalog coverage determine eligibility before model calls. Review prose and reviewer names never enter prompts.
 
-The full Amazon Fashion review download was explored separately but is not required by the benchmark. Partial downloads are not analyzed as complete datasets. Prepared cases and full raw model traces are regenerated locally rather than being silently omitted without explanation.
+## Download
 
+```bash
+mkdir -p data/raw
+curl -fL --retry 3 -o data/raw/ml-latest-small.zip https://files.grouplens.org/datasets/movielens/ml-latest-small.zip
+curl -fL --retry 3 -o data/raw/film_sample_200.json https://raw.githubusercontent.com/jonghyunjee/llm-film-preference/main/data/film_sample_200.json
+curl -fL --retry 3 -o data/raw/risk_small.csv https://raw.githubusercontent.com/xhb120633/think-aloud-language-models/main/data/behavioral_text_data.csv
+curl -fL --retry 3 -o data/raw/musical_instruments_5.json.gz https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/categoryFilesSmall/Musical_Instruments_5.json.gz
+curl -fL --retry 3 -o data/raw/musical_instruments_meta.json.gz https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/metaFiles2/meta_Musical_Instruments.json.gz
+gzip -t data/raw/musical_instruments_5.json.gz data/raw/musical_instruments_meta.json.gz
+```
+
+Compare downloaded hashes with the published preparation manifest; upstream files can change. The small Fashion review core and synthetic shoe weights used in V1 are retired from current experiments.
+
+## Publication policy
+
+Original code and documentation use the repository license. Third-party datasets retain their own terms. Raw MovieLens ratings, Amazon reviews/metadata, user histories and oracle preference labels are not redistributed here. Rebuild profiles locally from the cited sources. Public model-evaluation scores, generated recommendations and aggregate statistics are distinguished from human source data. API credentials and private endpoint configuration remain excluded from Git.

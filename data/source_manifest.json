@@ -12,15 +12,21 @@
     "sha256": "696d65a3dfceac7c45750ad32df2c259311949efec81f0f144fdfb91ebc9e436"
   },
   {
+    "name": "musical_instruments_5.json.gz",
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/categoryFilesSmall/Musical_Instruments_5.json.gz",
+    "bytes": 39353085,
+    "sha256": "e3ae8a3f0d70bf63242a49539a8847d30216a3aa2938c049c7f43d0473fef1bc"
+  },
+  {
+    "name": "musical_instruments_meta.json.gz",
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/metaFiles2/meta_Musical_Instruments.json.gz",
+    "bytes": 173201671,
+    "sha256": "8e3f0dbe4c6c1aa5b32d350aa26072232beb6160ff3c5dadb44bca2c473a8b41"
+  },
+  {
     "name": "risk_small.csv",
     "url": "https://raw.githubusercontent.com/xhb120633/think-aloud-language-models/main/data/behavioral_text_data.csv",
     "bytes": 427115,
     "sha256": "9997fbef97a69969034a36c366a58a1e7907c65e44a8a08072b388ccb843b82a"
-  },
-  {
-    "name": "amazon_fashion_5.json.gz",
-    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/categoryFilesSmall/AMAZON_FASHION_5.json.gz",
-    "bytes": 288356,
-    "sha256": "38c89c99916064a3cbcd817540727fa28bcdddc2225e50580706183933d7e042"
   }
 ]
