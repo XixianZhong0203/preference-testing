@@ -1,12 +1,12 @@
 {
   "local_tests": {
-    "run": 67,
-    "passed": 67,
+    "run": 75,
+    "passed": 75,
     "skipped": 0
   },
   "clean_checkout_tests": {
-    "run": 67,
-    "passed": 60,
+    "run": 75,
+    "passed": 68,
     "skipped": 7,
     "failures": 0
   },
@@ -14,5 +14,6 @@
   "python_compile": "passed",
   "python_version": "3.14.7",
   "node_version": "v24.21.0",
-  "scientific_calls_started": false
+  "scientific_calls_started": true,
+  "resume_validated_at": "2026-12-03T05:58:42.783957+00:00"
 }

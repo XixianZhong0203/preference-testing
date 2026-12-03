@@ -581,17 +581,17 @@
     "src/preference_testing/v2/common.py": "f1e4707b2d2d9bfde349d492cf7279c20d2b755218a228baa8a877177d99a313",
     "src/preference_testing/v2/geometry.py": "483d4b0b312d0ba5ac976b79f98a5600786658882c77bf36c36a07a838c76d23",
     "src/preference_testing/v2/io_utils.py": "47f2176a63609ecf520d7a4746efead2575df1e05fcfbe2a0ae58782dbd892f5",
-    "src/preference_testing/v2/parsing.py": "06aab1431922f18280fadfef3470c78cc7ddb9c9abede0261e3eacbe7407ba72",
+    "src/preference_testing/v2/parsing.py": "5752b64ef3b77f6714055bdaaf461b919d6def2545d5b01d52ac19c77fbd8828",
     "src/preference_testing/v2/prepare.py": "873ea2f4f2161728481f41ff4dbcd7c1eda399a20d1f33a1f70e44855433a0a7",
     "src/preference_testing/v2/prepare_all.py": "08158f0803f29b38f8844e86d6adfd1d4ee858f8b8b58e3e3b0e248e1056eeaf",
     "src/preference_testing/v2/prepare_risk.py": "ef21f7c9650f8cb25df60517d8b24ad28e2004c9af0f3ed987adc8976c0c0290",
     "src/preference_testing/v2/prepare_shopping.py": "53242e8c2bb490113a455c5a7d86fbe64f41ef54448dadce88cf40f08c0c77ec",
     "src/preference_testing/v2/prompts.py": "220ccfbf0a278ecb39a86dab5ec20a3579bd280df711087d23fbab65ab885be7",
-    "src/preference_testing/v2/run.py": "ba6aeae5b94c94749b2a0d74fc5e194b537dd1d6e0ae82191608e9eace3ca667",
-    "src/preference_testing/v2/run_domain.py": "fc82b34db6657dc932157b2370f8233131e93920b9ecfe6bee0bcbecf0d6076a",
+    "src/preference_testing/v2/run.py": "04d4b006be7606a21a2d25f2f615f2440f6b7dfe3e042712b2a1117e6bc60d23",
+    "src/preference_testing/v2/run_domain.py": "1b5b6a337925c653194f80fe2030e9ddf2ae760e47be994359d983c6922274ea",
     "src/preference_testing/v2/run_risk.py": "230202c1fd058f195513b7b6f401b9954452a28138c218b15b49adee39bd2dfb",
     "src/preference_testing/v2/runner.py": "0165e51c6a015c440b2f3c97fdcfb8a728289fa6937a7e5f591411186977111d",
-    "src/preference_testing/v2/schema.py": "1fde90724285e1b6e7967053e5bb3e805167af293498532468170ebde9691012"
+    "src/preference_testing/v2/schema.py": "b5b839a9b163e15633f923f225a8c2fe40d3968d0d8896f1ad8230b9dcaca92e"
   },
   "domains": [
     "movies",
@@ -984,7 +984,7 @@
       "content_sha256": "a1078d20add50eb0783614c5232e2f9c2c09e458d6e9f115078fa4637c08bee7"
     }
   },
-  "protocol_fingerprint": "0901eae98247c52066be9e2ae6701b92d3e0e284f7d318acc96cbe8428d14ef3",
+  "protocol_fingerprint": "9fb92a7b5900f4a3b55ab849ac946f00d4745be3586736fdd444f35c846b367e",
   "protocol_version": "v2.0.0",
   "seed": 20261203,
   "source_audits": {

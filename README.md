@@ -51,3 +51,14 @@ node --check scripts/request.mjs
 ```
 
 Tests use temporary fixtures. Source-data integration checks run when downloads are present and skip in a clean checkout. Tests do not make scientific model calls. Raw data, human evidence, full prompts, private analyses, endpoint configuration and credentials are excluded from Git. Original code/documentation use the repository license; third-party sources retain their own terms.
+
+## Recompute from published model outputs
+
+After downloading the sources and running preparation, offline reanalysis requires no API credentials:
+
+```bash
+PYTHONPATH=src python3 -m preference_testing.v2.replay analyze --model gemini-3.5-flash-lite
+PYTHONPATH=src python3 -m preference_testing.v2.replay analyze --model qwen-internal
+```
+
+The model-only bundles under `results/v2/model_outputs/` retain independent evaluations and actual recommendations/allocations. Reanalysis writes private derived metrics without overwriting original API artifacts or making model calls. Source/protocol fingerprint differences are rejected.

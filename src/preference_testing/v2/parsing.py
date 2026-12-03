@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .schema import SchemaError, parse_allocations, parse_item_scores, parse_ranked_list
+from .schema import SchemaError, parse_allocations, parse_item_scores, parse_ranked_list, parse_json_object_with_mode
 
 
 def _base_result(ok: bool, category: str | None = None, error: str | None = None) -> dict[str, Any]:
@@ -15,7 +15,7 @@ def safe_parse_item_scores(text: str | None, expected_ids: list[str], lo: int = 
         return {**_base_result(False, "provider_failure", "Missing content"), "scores": None}
     try:
         scores = parse_item_scores(text, expected_ids, lo=lo, hi=hi)
-        return {**_base_result(True), "scores": scores}
+        return {**_base_result(True), "scores": scores, "format_mode": parse_json_object_with_mode(text)[1]}
     except SchemaError as e:
         return {**_base_result(False, e.category, e.message), "scores": None}
 
@@ -25,7 +25,7 @@ def safe_parse_ranked_list(text: str | None, expected_ids: list[str], k: int) ->
         return {**_base_result(False, "provider_failure", "Missing content"), "top_ids": None}
     try:
         top_ids = parse_ranked_list(text, expected_ids, k=k)
-        return {**_base_result(True), "top_ids": top_ids}
+        return {**_base_result(True), "top_ids": top_ids, "format_mode": parse_json_object_with_mode(text)[1]}
     except SchemaError as e:
         return {**_base_result(False, e.category, e.message), "top_ids": None}
 
@@ -35,7 +35,7 @@ def safe_parse_allocations(text: str | None, expected_task_ids: list[str], total
         return {**_base_result(False, "provider_failure", "Missing content"), "allocations": None}
     try:
         allocations = parse_allocations(text, expected_task_ids, total=total)
-        return {**_base_result(True), "allocations": allocations}
+        return {**_base_result(True), "allocations": allocations, "format_mode": parse_json_object_with_mode(text)[1]}
     except SchemaError as e:
         return {**_base_result(False, e.category, e.message), "allocations": None}
 
@@ -48,6 +48,8 @@ def classify_response_failure(result: dict[str, Any]) -> str | None:
     and a finish_reason of length/MAX_TOKENS is distinguished from an ordinary
     schema/parse failure.
     """
+    if result.get("error") == "transport_output_not_json" and result.get("returncode") in (-2, 130):
+        return "operator_interrupt"
     err = str(result.get("error", ""))
     error_type = str(result.get("error_type", ""))
     status = result.get("status")

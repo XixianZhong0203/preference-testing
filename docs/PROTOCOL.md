@@ -59,3 +59,9 @@ Intervals use 2,000 fixed-seed user-level bootstrap samples. Paired differences 
 Only live API responses enter scientific run artifacts. Every request is checkpointed with model identity, protocol fingerprint and message content. Failures, retries, truncations and successful outputs have separate accounting. Missing outputs are never replaced with fabricated responses or counted as user alignment.
 
 Full prompts, human evidence and oracle-dependent analyses remain private. Public artifacts expose model outputs, source/protocol hashes and allowlisted statistics. Published hypotheses motivate tests; neutral or unstable measurements are reported explicitly. A directional association is not proof of a psychological influence mechanism.
+
+## Execution amendment before item-domain calls
+
+An import-shadowing error in the CLI compatibility wrapper prevented movie/product requests from starting. The corrected entry and bounded parallel calibration retain the same pre-specified prompts and tasks. Existing risk responses were reused only after exact request/response, source-data and generation-function equivalence checks. The [amendment audit](../results/v2/execution_amendment.json) records both protocol fingerprints and decoder revalidation counts.
+
+The decoder accepts full JSON or exactly one complete JSON code block, including a block with a prose preamble. Every ID, field, list length and numeric bound is still validated; multiple blocks, incomplete answers and inferred choices are rejected. Format mode is retained. Operator cancellations, transport failures, lexical decoding errors and token truncations are reported separately.

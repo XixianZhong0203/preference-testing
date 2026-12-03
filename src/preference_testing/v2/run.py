@@ -44,32 +44,25 @@ def _shuffled(items: list[dict[str, Any]], seed: Any) -> list[dict[str, Any]]:
 def _score_items_2x2(
     *, store, backend, protocol_fingerprint, items, call_prefix, batch_size=25
 ) -> dict[str, Any]:
-    """Two evaluative phrasings x two shuffled orders = four independent runs."""
-    runs = []
-    for phrasing in range(2):
-        for order_rep in range(2):
-            # Seed only the shared calibration design, not a model alias.
-            ordered_items = _shuffled(items, [call_prefix, "p", phrasing, "o", order_rep])
-            prompt_builder = lambda batch, phrasing=phrasing: score_prompt(batch, phrasing)
-            res = batch_item_scores(
-                store=store,
-                backend=backend,
-                protocol_fingerprint=protocol_fingerprint,
-                items=ordered_items,
-                prompt_builder=prompt_builder,
-                batch_size=batch_size,
-                call_kind=f"{call_prefix}:p{phrasing}:o{order_rep}",
-            )
-            runs.append({
-                "phrasing": phrasing,
-                "order_rep": order_rep,
-                "item_order": [item["item_id"] for item in ordered_items],
-                **res,
-            })
-    # split A = order 0 averaged across both phrases; split B = order 1 validation.
-    split_a_runs = [r for r in runs if r["order_rep"] == 0]
-    split_b_runs = [r for r in runs if r["order_rep"] == 1]
-    return {"runs": runs, "split_a_runs": split_a_runs, "split_b_runs": split_b_runs}
+    """Four independent, pre-specified evaluations; bounded parallel execution."""
+    from concurrent.futures import ThreadPoolExecutor
+    def run_one(condition):
+        phrasing, order_rep = condition
+        ordered_items = _shuffled(items, [call_prefix, "p", phrasing, "o", order_rep])
+        prompt_builder = lambda batch: score_prompt(batch, phrasing)
+        res = batch_item_scores(
+            store=store, backend=backend, protocol_fingerprint=protocol_fingerprint,
+            items=ordered_items, prompt_builder=prompt_builder, batch_size=batch_size,
+            call_kind=f"{call_prefix}:p{phrasing}:o{order_rep}",
+        )
+        return {"phrasing": phrasing, "order_rep": order_rep,
+                "item_order": [item["item_id"] for item in ordered_items], **res}
+    conditions = [(phrasing, order_rep) for phrasing in range(2) for order_rep in range(2)]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        runs = list(pool.map(run_one, conditions))
+    return {"runs": runs,
+            "split_a_runs": [r for r in runs if r["order_rep"] == 0],
+            "split_b_runs": [r for r in runs if r["order_rep"] == 1]}
 
 
 def _aggregate_scores(runs: list[dict[str, Any]], item_ids: list[str]) -> dict[str, float] | None:

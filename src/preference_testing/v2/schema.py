@@ -6,6 +6,7 @@ coerced into valid responses.
 from __future__ import annotations
 
 import json
+import re
 from typing import Any
 
 from .common import is_finite_number
@@ -18,22 +19,30 @@ class SchemaError(ValueError):
         self.message = message
 
 
-def parse_json_object(text: str) -> dict[str, Any]:
+def parse_json_object_with_mode(text: str) -> tuple[dict[str, Any], str]:
+    """Read full JSON or exactly one complete JSON fence; never infer choices."""
     stripped = text.strip()
-    if stripped.startswith("```"):
-        lines = stripped.splitlines()
-        if lines and lines[0].startswith("```"):
-            lines = lines[1:]
-        if lines and lines[-1].strip() == "```":
-            lines = lines[:-1]
-        stripped = "\n".join(lines).strip()
     try:
         value = json.loads(stripped)
-    except json.JSONDecodeError as e:
-        raise SchemaError("parse_error", f"Invalid JSON: {e}") from e
+    except json.JSONDecodeError:
+        blocks = list(re.finditer(r"```(?:json)?[ \t]*\r?\n(.*?)\r?\n```", stripped,
+                                  flags=re.IGNORECASE | re.DOTALL))
+        if len(blocks) != 1:
+            raise SchemaError("parse_error", "Expected full JSON or one unambiguous complete JSON code block")
+        try:
+            value = json.loads(blocks[0].group(1))
+        except json.JSONDecodeError as exc:
+            raise SchemaError("parse_error", "The unique JSON code block is malformed") from exc
+        mode = "fenced_json" if blocks[0].group(0).strip() == stripped else "embedded_fenced_json"
+    else:
+        mode = "full_json"
     if not isinstance(value, dict):
         raise SchemaError("schema_error", "Top-level JSON value must be an object")
-    return value
+    return value, mode
+
+
+def parse_json_object(text: str) -> dict[str, Any]:
+    return parse_json_object_with_mode(text)[0]
 
 
 def parse_item_scores(text: str, expected_ids: list[str], lo: int = 0, hi: int = 100) -> dict[str, int]:
