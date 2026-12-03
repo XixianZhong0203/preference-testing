@@ -72,39 +72,32 @@ def _checkpoint_counts(alias: str) -> dict[str, dict[str, Any]]:
     directory = V2_RUNS / alias / "checkpoint"
     if not directory.exists():
         return counts
+    # Canonical successes are copies of attempt records, not additional calls.
+    histories: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    canonical: dict[str, dict[str, Any]] = {}
     for path in sorted(directory.glob("*.json")):
         record = _read(path)
         if not isinstance(record, dict):
             continue
+        key = str(record.get("cache_key") or path.stem.split(".attempt-", 1)[0])
+        if ".attempt-" in path.name:
+            histories[key].append(record)
+        else:
+            canonical[key] = record
+    for key in sorted(set(histories) | set(canonical)):
+        attempts = histories.get(key) or [canonical[key]]
+        record = canonical.get(key) or attempts[-1]
         call_kind = str(record.get("call_kind") or "")
         domain = call_kind.split(":", 1)[0] if ":" in call_kind else "other"
-        if domain not in counts:
-            domain = "other"
-        bucket = counts[domain]
+        bucket = counts[domain if domain in counts else "other"]
         bucket["logical_calls"] += 1
-
-        attempts = record.get("attempts")
-        if not isinstance(attempts, list):
-            raw = record.get("raw")
-            if isinstance(raw, dict):
-                attempts = raw.get("attempts") or raw.get("history")
-        n_attempts = len(attempts) if isinstance(attempts, list) else 1
-        bucket["attempts"] += n_attempts
-        bucket["retries"] += max(0, n_attempts - 1)
-
-        if record.get("ok"):
-            bucket["successes"] += 1
-        else:
-            bucket["failures"] += 1
-        category = record.get("failure_category") or record.get("parse_error_category")
-        if category:
-            bucket["categories"][str(category)] += 1
-        if isinstance(attempts, list):
-            for attempt in attempts:
-                if isinstance(attempt, dict):
-                    attempt_category = attempt.get("failure_category") or attempt.get("error_type")
-                    if attempt_category:
-                        bucket["categories"][str(attempt_category)] += 1
+        bucket["attempts"] += len(attempts)
+        bucket["retries"] += len(attempts) - 1
+        bucket["successes" if record.get("ok") else "failures"] += 1
+        for attempt in attempts:
+            category = attempt.get("failure_category") or attempt.get("parse_error_category")
+            if category:
+                bucket["categories"][str(category)] += 1
     return counts
 
 
@@ -118,10 +111,10 @@ def _run_metadata(alias: str) -> dict[str, dict[str, Any]]:
         cases = record.get("cases")
         if isinstance(cases, dict):
             n_cases = len(cases)
-            n_ok = sum(1 for case in cases.values() if isinstance(case, dict) and case.get("ok"))
+            n_ok = sum(1 for case in cases.values() if isinstance(case, dict) and case.get("direct", {}).get("ok") and case.get("sequential", {}).get("ok"))
         elif isinstance(cases, list):
             n_cases = len(cases)
-            n_ok = sum(1 for case in cases if isinstance(case, dict) and case.get("ok"))
+            n_ok = sum(1 for case in cases if isinstance(case, dict) and case.get("direct", {}).get("ok") and case.get("sequential", {}).get("ok"))
         else:
             n_cases, n_ok = 0, 0
         out[domain] = {

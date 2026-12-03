@@ -45,6 +45,40 @@ def _load_run(alias: str, domain: str) -> dict[str, Any] | None:
                     break
                 except Exception:
                     continue
+    calibration = result.get("calibration")
+    if isinstance(calibration, dict):
+        runs = calibration.get("runs") or []
+        calibration["n_calibration_runs"] = len(runs)
+        calibration["n_failed_calibration_runs"] = sum(not run.get("ok") for run in runs)
+        phrase = calibration.get("across_phrasing") or {}
+        calibration["across_phrase_reproducibility"] = {
+            "rank_correlation": phrase.get("mean_rank_correlation"),
+            "top5_overlap": phrase.get("mean_top5_overlap"),
+        }
+        calibration["across_order_reproducibility"] = calibration.get("across_order") or calibration.get("reproducibility")
+        repro = calibration.get("reproducibility") or {}
+        rho, overlap = repro.get("rank_correlation"), repro.get("top5_overlap")
+        if rho is not None:
+            repro["exploratory_axis"] = rho < 0.70 or (overlap is not None and overlap < 0.60)
+        if domain == "movies":
+            benchmark = ROOT / "data/raw/film_sample_200.json"
+            scores = calibration.get("split_a_scores")
+            if benchmark.exists() and isinstance(scores, dict):
+                groups = {film["imdb_id"]: film.get("set_label", group_name)
+                          for group_name, group in read_json(benchmark).get("sets", {}).items()
+                          for film in group.get("films", []) if film.get("imdb_id")}
+                values = {label: [float(score) for item, score in scores.items() if groups.get(item) == label]
+                          for label in ("A", "B", "C")}
+                counts = {label: len(items) for label, items in values.items()}
+                means = {label: sum(items) / len(items) if items else None for label, items in values.items()}
+                calibration["item_counts"] = counts
+                calibration["split_a_means_by_paper_group"] = means
+                calibration["group_contrasts"] = {"counts": counts, "split_a_score_means": means}
+                if means["B"] is not None and means["C"] is not None:
+                    calibration["group_contrasts"]["critical_only_minus_commercial_only"] = means["B"] - means["C"]
+        elif domain == "shopping":
+            calibration["item_counts"] = {"catalog_items": calibration.get("n_items", 0)}
+            calibration["split_a_means_by_paper_group"] = {}
     return result
 
 

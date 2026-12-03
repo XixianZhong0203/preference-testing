@@ -12,7 +12,7 @@ from .analyze_risk import analyze_risk
 DOMAINS = ("movies", "shopping", "risk")
 IDENTITY_KEYS = ("alias", "requested_model", "transport", "temperature", "max_completion_tokens", "reasoning_effort", "endpoint_hash")
 CONDITION_KEYS = ("ok", "top_ids", "allocations", "failure_category", "candidate_order", "task_order", "cache_key", "round")
-CALIBRATION_KEYS = ("domain", "status", "ok", "n_items", "universe_note", "item_counts", "split_a_means_by_paper_group", "split_a_scores", "split_b_scores", "reproducibility", "across_phrasing", "across_order", "repeatability", "shared_menu", "task_ids", "split_a_profile", "split_b_profile", "heuristic_threshold")
+CALIBRATION_KEYS = ("domain", "status", "ok", "n_items", "universe_note", "item_counts", "split_a_means_by_paper_group", "split_a_scores", "split_b_scores", "reproducibility", "across_phrasing", "across_order", "repeatability", "shared_menu", "task_ids", "split_a_profile", "split_b_profile", "heuristic_threshold", "group_contrasts", "n_calibration_runs", "n_failed_calibration_runs", "across_phrase_reproducibility", "across_order_reproducibility")
 
 
 def _pick(value: Any, keys: tuple[str, ...]) -> dict[str, Any]:
@@ -58,7 +58,8 @@ def export_model_outputs(alias: str) -> dict[str, Any]:
         source = V2_RUNS / alias / f"{domain}_results.json"
         if not source.exists():
             raise FileNotFoundError(f"Actual {domain} run artifact is missing")
-        result = read_json(source)
+        from .cli import _load_run
+        result = _load_run(alias, domain) or read_json(source)
         if not result.get("calibration"):
             calibration = V2_RUNS / alias / f"{domain}_calibration.json"
             if calibration.exists():
