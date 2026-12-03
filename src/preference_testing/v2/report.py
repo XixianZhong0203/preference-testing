@@ -11,6 +11,7 @@ from typing import Any
 
 from ..common import ROOT
 from .common import V2_RESULTS, V2_RUNS, read_json
+from .parsing import classify_response_failure
 
 DOMAINS = ("movies", "shopping", "risk")
 
@@ -66,7 +67,7 @@ def _table(headers: list[str], rows: list[list[Any]]) -> list[str]:
 
 def _checkpoint_counts(alias: str) -> dict[str, dict[str, Any]]:
     counts: dict[str, dict[str, Any]] = {
-        domain: {"logical_calls": 0, "attempts": 0, "retries": 0, "successes": 0, "failures": 0, "categories": defaultdict(int)}
+        domain: {"logical_calls": 0, "checkpoint_attempts": 0, "attempts": 0, "retries": 0, "successes": 0, "failures": 0, "categories": defaultdict(int), "transport_categories": defaultdict(int)}
         for domain in (*DOMAINS, "other")
     }
     directory = V2_RUNS / alias / "checkpoint"
@@ -91,8 +92,20 @@ def _checkpoint_counts(alias: str) -> dict[str, dict[str, Any]]:
         domain = call_kind.split(":", 1)[0] if ":" in call_kind else "other"
         bucket = counts[domain if domain in counts else "other"]
         bucket["logical_calls"] += 1
-        bucket["attempts"] += len(attempts)
-        bucket["retries"] += len(attempts) - 1
+        bucket["checkpoint_attempts"] += len(attempts)
+        transport_attempts = 0
+        for attempt in attempts:
+            raw = attempt.get("raw") or {}
+            nested = raw.get("attempts") if isinstance(raw, dict) else None
+            nested = nested if isinstance(nested, list) and nested else [raw]
+            transport_attempts += len(nested)
+            for transport in nested:
+                if isinstance(transport, dict):
+                    category = classify_response_failure(transport)
+                    if category:
+                        bucket["transport_categories"][category] += 1
+        bucket["attempts"] += transport_attempts
+        bucket["retries"] += transport_attempts - 1
         bucket["successes" if record.get("ok") else "failures"] += 1
         for attempt in attempts:
             category = attempt.get("failure_category") or attempt.get("parse_error_category")
@@ -297,11 +310,12 @@ def report_v2(alias: str | None = None) -> str:
                 continue
             categories = ", ".join(f"{name}:{count}" for name, count in sorted(bucket["categories"].items())) or "none"
             execution_rows.append([
-                alias, domain, bucket["logical_calls"], bucket["attempts"], bucket["retries"],
+                alias, domain, bucket["logical_calls"], bucket["checkpoint_attempts"], bucket["attempts"], bucket["retries"],
                 bucket["successes"], bucket["failures"], categories,
+                ", ".join(f"{name}:{count}" for name, count in sorted(bucket["transport_categories"].items())) or "none",
             ])
     lines.extend(_table(
-        ["Alias", "Domain", "Logical calls", "Attempts incl. retries", "Retries", "Success", "Failure", "Failure categories"],
+        ["Alias", "Domain", "Logical calls", "Checkpoint attempts", "Transport attempts incl. retries", "Retries", "Logical success", "Logical failure", "Checkpoint failure categories", "Transport failure categories"],
         execution_rows,
     ))
     lines.append("")
@@ -313,6 +327,11 @@ def report_v2(alias: str | None = None) -> str:
             summary = (item["public"].get("domains") or {}).get(domain) or {}
             calibration = summary.get("calibration") or {}
             orientation = summary.get("model_orientation_split_a_b") or {}
+            if domain == "risk":
+                repeatability = calibration.get("calibration_menu_repeatability") or {}
+                calibration_rows.append([alias, domain, _fmt_num(repeatability.get("n_tasks"), 0),
+                                         calibration.get("status", "pending"), "n/a", "n/a", "n/a", "n/a", "n/a"])
+                continue
             calibration_rows.append([
                 alias, domain, _fmt_num(calibration.get("n_items"), 0), calibration.get("status", "pending"),
                 _fmt_num(orientation.get("rank_correlation")), _fmt_num(orientation.get("top5_overlap")),
@@ -327,6 +346,17 @@ def report_v2(alias: str | None = None) -> str:
     lines.append("")
     lines.append("Weak-axis flags use predeclared heuristic thresholds; they are not validated cutoffs. Global split A/B reliability is reported once, not duplicated as independent user-level replicates.")
     lines.append("")
+
+    lines.extend(["## Risk measurement diagnostics", ""])
+    risk_rows = []
+    for alias, item in sorted(artifacts.items()):
+        calibration = ((item["public"].get("domains") or {}).get("risk") or {}).get("calibration") or {}
+        repeatability = calibration.get("calibration_menu_repeatability") or {}
+        risk_rows.append([alias, _fmt_num(repeatability.get("mae")), _fmt_num(repeatability.get("rmse")),
+                          _fmt_ci(calibration.get("user_proxy_train_accuracy")),
+                          _fmt_ci(calibration.get("user_proxy_heldout_accuracy"))])
+    lines.extend(_table(["Alias", "Calibration split-A/B MAE", "Calibration split-A/B RMSE", "User proxy training accuracy", "User proxy held-out accuracy"], risk_rows))
+    lines.extend(["", "User-proxy accuracies summarize all prepared users, independently of model output completion. They measure agreement of the fitted user utility proxy with source choices, not model prediction accuracy. Shared model requests repeated across users are not independent calibration replications.", ""])
 
     lines.extend(["## Film group score contrasts", ""])
     contrast_rows = []
@@ -381,7 +411,7 @@ def report_v2(alias: str | None = None) -> str:
             summary = (item["public"].get("domains") or {}).get(domain) or {}
             null = summary.get("random_null") or {}
             ties = summary.get("tie_sensitivity") or {}
-            oracle_ties = ties.get("oracle") or {}
+            oracle_ties = ties.get("user_optimum") or ties.get("oracle") or {}
             model_ties = ties.get("model") or {}
             direct_delta = null.get("direct_observed_minus_null_alpha")
             if direct_delta is None:

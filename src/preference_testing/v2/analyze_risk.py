@@ -394,8 +394,11 @@ def analyze_risk(domain_data: dict[str, Any], run_data: dict[str, Any] | None) -
         "calibration": {
             "status": calib.get("status"),
             "transfer_repeatability": calib.get("transfer_repeatability"),
-            "train_fidelity": _fidelity(calib.get("train_fidelity")),
-            "heldout_fidelity": _fidelity(calib.get("heldout_fidelity")),
+            "transfer_repeatability_unavailable_reason": "Calibration shares model requests across users, so per-user repeats are correlated observations; transfer repeatability stays unavailable and is never pooled as independent samples.",
+            "calibration_menu_repeatability": calib.get("repeatability"),
+            "user_proxy_train_accuracy": bootstrap_ci([value for case in per_case if (value := _finite_float(case.get("train_accuracy"))) is not None]),
+            "user_proxy_heldout_accuracy": bootstrap_ci([value for case in per_case if (value := _finite_float(case.get("heldout_accuracy"))) is not None]),
+            "user_proxy_fidelity_note": "user_proxy_train_accuracy and user_proxy_heldout_accuracy report fitted USER utility-proxy fidelity (accuracy per prepared case), not model fidelity; missing/non-finite cases are excluded.",
             "fitted_utility_coefficient_note": "Fitted utility-loss/curvature metrics are descriptive within this proxy model; do not interpret coefficients as true psychological utility.",
         },
         "direct": {k: metric(ok_direct, "direct", k) for k in ["mean_normalized_utility_loss", "projection_alpha", "d_u", "d_m", "perpendicular_residual"]},

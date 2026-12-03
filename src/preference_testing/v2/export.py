@@ -119,7 +119,9 @@ def _calibration_block(block: Any) -> dict[str, Any]:
     if not isinstance(block, dict):
         return {}
     allowed = _METRIC_KEYS | _COUNT_KEYS | _STATUS_KEYS | {
-        "universe_note", "weak_axis", "weak_axis_thresholds", "group_contrasts",
+        "universe_note", "user_proxy_fidelity_note", "transfer_repeatability_unavailable_reason",
+        "calibration_menu_repeatability", "user_proxy_train_accuracy", "user_proxy_heldout_accuracy", "n_tasks",
+        "weak_axis", "weak_axis_thresholds", "group_contrasts",
         "across_phrase_reproducibility", "across_order_reproducibility",
         "n_profiles", "n_zero_range_excluded", "n_calibration_runs",
     }
@@ -175,8 +177,16 @@ def _public_summary(analysis: dict[str, Any]) -> dict[str, Any]:
                 domain_out[key] = _calibration_block(value)
             elif key == "separation_thresholds":
                 domain_out[key] = _metrics_block(value)
-            elif key in {"tie_sensitivity", "rating_subset", "random_null", "model_profile_repeatability"}:
-                domain_out[key] = _metrics_block(value, _METRIC_KEYS | {"definition", "interpretation", "oracle", "model", "full_sample_retained"})
+            elif key == "tie_sensitivity":
+                domain_out[key] = _metrics_block(value, _METRIC_KEYS | {"model", "reason"})
+                # Publish sanitized aggregate tie diagnostics, never a raw user endpoint.
+                optimum = _metrics_block((value or {}).get("oracle"), _METRIC_KEYS | {"reason"})
+                if optimum:
+                    domain_out[key]["user_optimum"] = optimum
+            elif key == "rating_subset":
+                domain_out[key] = _metrics_block(value, _METRIC_KEYS | {"definition", "full_sample_retained", "direct", "sequential_final"})
+            elif key in {"random_null", "model_profile_repeatability"}:
+                domain_out[key] = _metrics_block(value, _METRIC_KEYS | {"definition", "interpretation", "model", "full_sample_retained"})
             else:
                 domain_out[key] = _metrics_block(value)
         domains_out[domain] = _drop_none(domain_out)
