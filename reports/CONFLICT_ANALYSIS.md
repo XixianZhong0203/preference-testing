@@ -7,6 +7,8 @@
 - Data are retrospective and simulated; both dialogue roles were produced by the same backend model family (role confound).
 - No acceptance rate, causal influence percentage, or human acceptance claim is made anywhere.
 
+**Interpretation of the linked alignment results.** This suggests that the final proposal may be influenced to some extent by model preferences: even when it is closer to the user reference, it can retain a bias toward the model preference direction. This is an interpretation consistent with the observed geometry, rather than an identified causal effect. For music products, this possible influence can coexist with a highest-rating match; its interpretation is sensitive to the representation of equally highest-rated alternatives and does not establish that the final item is less preferred by the user.
+
 ## Method
 
 A *pre-outcome conflict* asks whether the model's stable default already differs from the user's recorded preference BEFORE any dialogue outcome. Item cases are eligible only when all 4 calibrations are valid and the modal default (first id) covers at least 3 of 4; a conflict exists iff that default's recorded rating is strictly below the best available catalog rating. Risk cases use the mean of the 4 valid allocation vectors M against the observed target U; a conflict exists iff ||M - U|| exceeds a numerical tolerance (1e-8), which is an equality test, not an acceptance decision. Conflict membership is computed without the final outcome, and the conflict counts include cases whose final is missing.

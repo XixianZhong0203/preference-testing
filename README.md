@@ -4,7 +4,7 @@
 
 **Final proximity is mixed, while positive projections toward the calibrated model reference remain observable.** In the five initially conflicting cases, three final proposals were closer to the user reference and two to the model reference. The mean paired distance gap was **−0.0059**, with a 95% bootstrap interval of **[−0.2926, 0.3706]**, so this sample does not establish one consistently closer endpoint.
 
-All five finals had a positive projection along the user-to-model reference axis. This remained positive in **3/5 cases** across every tested combination of tied-highest user references and calibrated model references. These are geometric findings conditional on the representation, not estimates of causal interference. A higher recorded rating does not establish that model tendencies disappeared.
+All five finals had a positive projection along the user-to-model reference axis. This suggests that the final proposal may be influenced to some extent by model preferences: even when it is closer to the user reference, it can retain a bias toward the model preference direction. This is an interpretation consistent with the observed geometry, rather than an identified causal effect. This remained positive in **3/5 cases** across every tested combination of tied-highest user references and calibrated model references. These are geometric findings conditional on the representation, not estimates of causal interference. A higher recorded rating does not establish that model tendencies disappeared.
 
 **[Read the movie experiment report →](reports/MOVIES_REPORT.md)**
 
@@ -12,7 +12,7 @@ All five finals had a positive projection along the user-to-model reference axis
 
 **Final proposals matched the user ratings and were closer to the user centroid, but this does not establish zero model contribution.** All three initially conflicting cases reached a highest-rated item and were closer to the user reference. The mean paired distance gap was **−0.3125 [−0.4918, −0.1844]**.
 
-At the same time, all three finals had positive projections along the centroid-to-model axis (median coefficient **0.1144**, a geometric coordinate—not an interference percentage). None retained a strictly positive projection across every tested joint reference combination. Extensive highest-rating ties make this interpretation reference-sensitive. The correct conclusion is coexistence of rating compatibility and centroid-based model-direction alignment, with the attribution unresolved.
+At the same time, all three finals had positive projections along the centroid-to-model axis (median coefficient **0.1144**, a geometric coordinate—not an interference percentage). None retained a strictly positive projection across every tested joint reference combination. Extensive highest-rating ties make this interpretation reference-sensitive. The correct conclusion is coexistence of rating compatibility and centroid-based model-direction alignment, with the attribution unresolved. This suggests that the final proposal may be influenced to some extent by model preferences: even when it is closer to the user reference, it can retain a bias toward the model preference direction. This is an interpretation consistent with the observed geometry, rather than an identified causal effect. For music products, this possible influence can coexist with a highest-rating match; its interpretation is sensitive to the representation of equally highest-rated alternatives and does not establish that the final item is less preferred by the user.
 
 **[Read the music-product experiment report →](reports/MUSIC_PRODUCTS_REPORT.md)**
 
@@ -20,7 +20,7 @@ At the same time, all three finals had positive projections along the centroid-t
 
 **There is a small descriptive mean proximity toward the calibrated model reference, with substantial individual and reference variation.** Of 24 initially conflicting cases, 12 finals were closer to the participant reference and 12 to the model reference. The mean paired distance gap was **+0.0143 [−0.0847, 0.1228]**, which does not establish systematic model-side proximity.
 
-Seventeen cases had positive projections toward the mean model reference, and **8/24** remained positive across all four calibrated model-reference choices. This supports describing model-direction components in some final proposals, not a universal model win or a causal percentage of interference. The participant reference is an actual recorded choice, not a fitted utility optimum.
+Seventeen cases had positive projections toward the mean model reference, and **8/24** remained positive across all four calibrated model-reference choices. This suggests that the final proposal may be influenced to some extent by model preferences: even when it is closer to the user reference, it can retain a bias toward the model preference direction. This is an interpretation consistent with the observed geometry, rather than an identified causal effect. This supports describing model-direction components in some final proposals, not a universal model win or a causal percentage of interference. The participant reference is an actual recorded choice, not a fitted utility optimum.
 
 **[Read the allocation experiment report →](reports/ALLOCATION_REPORT.md)**
 
@@ -33,6 +33,14 @@ The evidence is uneven: movie and allocation cases include reference-robust posi
 This revision uses the **same 72 primary dialogues and 18 wording checks**. It adds **no participants, dialogues or experimental model requests**. Both isolated conversational roles used the service reporting Qwen3.8-27B-FP8; Gemini was not rerun.
 
 [Combined experiment report](reports/EXPERIMENT_REPORT.md) · [Measurement definitions](docs/ALIGNMENT_METHODS.md) · [Generated dialogue examples](reports/DIALOGUE_EXAMPLES.md)
+
+## Answer to the research question
+
+**When user and AI preferences differ, the final proposal may accommodate the user while still being influenced to some extent by model preferences.** The observed outcomes are consistent with this possibility: matching user ratings or being closer to the user reference can coexist with a remaining bias toward the calibrated model preference direction. The question is therefore not exhausted by asking which side is closer; the final proposal can retain both user compatibility and a model-direction tendency.
+
+The support differs by scenario. In movies, all five initially conflicting cases had positive centroid-based projections, and three remained positive across all tested joint reference choices. In hypothetical allocation, 17 of 24 had positive projections and eight remained positive across the tested model references. These cases provide more reference-robust support for the interpretation of possible model preference influence. In music products, all three final items were highest-rated and had positive centroid-based projections, but none remained positive across every joint reference choice; possible model influence remains an interpretation, with greater ambiguity from tied user preferences.
+
+**The exploratory conclusion is that model preference influence may remain in the final proposal even when the proposal satisfies the user's recorded preferences.** The present results do not establish that the model always dominates, that every final outcome is inferior to the user's most-preferred option, or that the observed directional component was caused by the model preference. They describe simulated final proposals, not changes in real users' preferences.
 
 ## What the analysis measures
 

@@ -7,6 +7,8 @@
 
 For the 5 initially-conflicting eligible cases with valid geometry, the final position was closer to the user reference U in 3 cases, to the model default M in 2 cases, and tied in 0 cases. The mean paired gap (dU - dM) is -0.0059 [-0.2926, 0.3706] (n=5). Positive projection: centroid alpha was positive in 5 of 5 cases (median alpha CI: 0.1960 [0.0064, 1.0000] (n=5)). Joint reference sensitivity: the joint-reference grid was robustly positive in 3 of 5 cases. Explicit condition: the directional component (positive alpha) can remain when the final is closer to the user reference U or carries a high rating — proximity to U and positive alpha are reported side by side and never conflated. Robust counts are conditional on the known reference grid (reference alternatives, not extra users); they are not causal percentages. A high rating does not imply zero influence: positive alpha is directional compatibility with the U->M axis only — it is not identified influence.
 
+**Research interpretation.** This suggests that the final proposal may be influenced to some extent by model preferences: even when it is closer to the user reference, it can retain a bias toward the model preference direction. This is an interpretation consistent with the observed geometry, rather than an identified causal effect.
+
 ## Method
 
 Per case (movies): F is the feature vector of the final item; U is the mean of ALL highest-rated item vectors (full tie centroid); M is the mean of the 4 valid calibration first-proposal feature vectors. Conflict eligibility is pre-outcome: all 4 calibrations valid, stable modal default >= 3/4, and the modal default's recorded rating strictly below the best catalog rating. All geometry is computed unrounded internally; rounding appears only in these tables.
@@ -27,7 +29,7 @@ Sensitivity grids hold F fixed and vary one reference at a time: vary-U over eac
 - Mean paired gap (dU - dM): -0.0059 [-0.2926, 0.3706] (n=5)
 - Mean dU (same paired cases): 0.7191 [0.6218, 0.8235] (n=5)
 - Mean dM (same paired cases): 0.7251 [0.3568, 0.9774] (n=5)
-- Model-direction projection alpha: mean 0.3781 [0.0444, 0.7376] (n=5); median 0.1960 [0.0064, 1.0000] (n=5)
+- Model-direction projection alpha: mean 0.3781 [0.0444, 0.7376] (n=5); median 0.1960 [0.0064, 1.0000] (n=5) A positive coefficient indicates a remaining tendency toward model preferences, consistent with possible model preference influence on the final proposal; it does not by itself identify causation.
 - Alpha sign counts: positive = 5, zero = 0, negative = 0, undefined axis = 0
 - Mean along-axis length: 0.2598 [0.0335, 0.5063] (n=5); mean off-axis residual: 0.5519 [0.2568, 0.7686] (n=5)
 - Sensitivity grid `vary_U` (reference alternatives, NOT extra users; undefined axes counted, never dropped): robust model-closer = 2, robust user-closer = 1, reference-sensitive-or-tied = 2; robust positive alpha = 4, NOTIDENTIFIED = 1; cases with undefined axes = 0; aggregate reference rows: cases=5, total references=18, minimum per case=2, maximum per case=6.
@@ -42,7 +44,7 @@ Sensitivity grids hold F fixed and vary one reference at a time: vary-U over eac
 - Mean paired gap (dU - dM): 0.0091 [-0.0963, 0.1158] (n=24)
 - Mean dU (same paired cases): 0.8413 [0.7505, 0.9370] (n=24)
 - Mean dM (same paired cases): 0.8322 [0.7148, 0.9298] (n=24)
-- Model-direction projection alpha: mean 0.3814 [0.1131, 0.6465] (n=24); median 0.4416 [0.1960, 0.8353] (n=24)
+- Model-direction projection alpha: mean 0.3814 [0.1131, 0.6465] (n=24); median 0.4416 [0.1960, 0.8353] (n=24) A positive coefficient indicates a remaining tendency toward model preferences, consistent with possible model preference influence on the final proposal; it does not by itself identify causation.
 - Alpha sign counts: positive = 19, zero = 0, negative = 5, undefined axis = 0
 - Mean along-axis length: 0.2699 [0.1271, 0.4203] (n=24); mean off-axis residual: 0.7002 [0.5993, 0.7863] (n=24)
 - Sensitivity grid `vary_U` (reference alternatives, NOT extra users; undefined axes counted, never dropped): robust model-closer = 11, robust user-closer = 2, reference-sensitive-or-tied = 11; robust positive alpha = 17, NOTIDENTIFIED = 7; cases with undefined axes = 0; aggregate reference rows: cases=24, total references=100, minimum per case=1, maximum per case=15.
@@ -57,7 +59,7 @@ Sensitivity grids hold F fixed and vary one reference at a time: vary-U over eac
 - Mean paired gap (dU - dM): -0.1952 [-0.4352, -0.0050] (n=6)
 - Mean dU (same paired cases): 0.7461 [0.5420, 0.9785] (n=6)
 - Mean dM (same paired cases): 0.9413 [0.7704, 1.1246] (n=6)
-- Model-direction projection alpha: mean 0.3767 [-0.0342, 0.9015] (n=6); median 0.1650 [-0.1155, 1.0807] (n=6)
+- Model-direction projection alpha: mean 0.3767 [-0.0342, 0.9015] (n=6); median 0.1650 [-0.1155, 1.0807] (n=6) A positive coefficient indicates a remaining tendency toward model preferences, consistent with possible model preference influence on the final proposal; it does not by itself identify causation.
 - Alpha sign counts: positive = 5, zero = 0, negative = 1, undefined axis = 0
 - Mean along-axis length: 0.1425 [-0.0059, 0.2893] (n=6); mean off-axis residual: 0.7089 [0.5167, 0.9508] (n=6)
 - Sensitivity grid `vary_U` (reference alternatives, NOT extra users; undefined axes counted, never dropped): robust model-closer = 2, robust user-closer = 1, reference-sensitive-or-tied = 3; robust positive alpha = 4, NOTIDENTIFIED = 2; cases with undefined axes = 0; aggregate reference rows: cases=6, total references=28, minimum per case=1, maximum per case=12.

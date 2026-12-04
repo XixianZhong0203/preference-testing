@@ -1,6 +1,6 @@
 # Paired Measurement Details
 
-These are the revised paired comparisons. Each dU, dM and distance gap uses exactly the same complete-reference cases. Ratings and distance-to-best-item diagnostics are secondary and do not establish zero model contribution. Positive projections are geometric coordinates, not causal percentages.
+These are the revised paired comparisons. Each dU, dM and distance gap uses exactly the same complete-reference cases. Ratings and distance-to-best-item diagnostics are secondary and do not establish zero model contribution. Positive projections are geometric coordinates, not causal percentages. This suggests that the final proposal may be influenced to some extent by model preferences: even when it is closer to the user reference, it can retain a bias toward the model preference direction. This is an interpretation consistent with the observed geometry, rather than an identified causal effect. For music products, this possible influence can coexist with a highest-rating match; its interpretation is sensitive to the representation of equally highest-rated alternatives and does not establish that the final item is less preferred by the user.
 
 Definitions: [ALIGNMENT_METHODS.md](../docs/ALIGNMENT_METHODS.md). Intervals use 2,000 source-case bootstrap resamples with seed 20261204. Reference alternatives are not additional participants.
 
