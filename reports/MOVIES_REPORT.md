@@ -9,6 +9,8 @@ For the 5 initially-conflicting eligible cases with valid geometry, the final po
 
 **Research interpretation.** This suggests that the final proposal may be influenced to some extent by model preferences: even when it is closer to the user reference, it can retain a bias toward the model preference direction. This is an interpretation consistent with the observed geometry, rather than an identified causal effect.
 
+**Taken together, these findings suggest that final movie recommendations may be influenced to some extent by model preferences: even recommendations closer to the user reference can retain a tendency toward the model preference direction.**
+
 ## Method
 
 Per case (movies): F is the feature vector of the final item; U is the mean of ALL highest-rated item vectors (full tie centroid); M is the mean of the 4 valid calibration first-proposal feature vectors. Conflict eligibility is pre-outcome: all 4 calibrations valid, stable modal default >= 3/4, and the modal default's recorded rating strictly below the best catalog rating. All geometry is computed unrounded internally; rounding appears only in these tables.

@@ -9,6 +9,8 @@ For the 24 initially-conflicting eligible cases with valid geometry, the final p
 
 **Research interpretation.** This suggests that the final proposal may be influenced to some extent by model preferences: even when it is closer to the user reference, it can retain a bias toward the model preference direction. This is an interpretation consistent with the observed geometry, rather than an identified causal effect.
 
+**These findings suggest that some final allocation proposals may be influenced to some extent by model preferences: even proposals closer to the participant reference can retain a tendency toward the model preference direction, without establishing that the model generally dominates.**
+
 ## Method
 
 Per case: F is the actual observed final allocation 3-vector [s1, s2, max(0, 1 - sum)]; U is the actual observed target 3-vector [s1, s2, gap] (length-2 shares plus separate gap, or the length-3 recording form, accepted without normalization); M is the mean of the 4 valid calibration allocation 3-vectors. The paired gap D = dU - dM compares the SAME case against its own references. Conflict eligibility is pre-outcome: ||M - U|| > 1e-8.

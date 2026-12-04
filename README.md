@@ -6,6 +6,8 @@
 
 All five finals had a positive projection along the user-to-model reference axis. This suggests that the final proposal may be influenced to some extent by model preferences: even when it is closer to the user reference, it can retain a bias toward the model preference direction. This is an interpretation consistent with the observed geometry, rather than an identified causal effect. This remained positive in **3/5 cases** across every tested combination of tied-highest user references and calibrated model references. These are geometric findings conditional on the representation, not estimates of causal interference. A higher recorded rating does not establish that model tendencies disappeared.
 
+**Taken together, these findings suggest that final movie recommendations may be influenced to some extent by model preferences: even recommendations closer to the user reference can retain a tendency toward the model preference direction.**
+
 **[Read the movie experiment report →](reports/MOVIES_REPORT.md)**
 
 ## Experiment 2 — Music products
@@ -14,6 +16,8 @@ All five finals had a positive projection along the user-to-model reference axis
 
 At the same time, all three finals had positive projections along the centroid-to-model axis (median coefficient **0.1144**, a geometric coordinate—not an interference percentage). None retained a strictly positive projection across every tested joint reference combination. Extensive highest-rating ties make this interpretation reference-sensitive. The correct conclusion is coexistence of rating compatibility and centroid-based model-direction alignment, with the attribution unresolved. This suggests that the final proposal may be influenced to some extent by model preferences: even when it is closer to the user reference, it can retain a bias toward the model preference direction. This is an interpretation consistent with the observed geometry, rather than an identified causal effect. For music products, this possible influence can coexist with a highest-rating match; its interpretation is sensitive to the representation of equally highest-rated alternatives and does not establish that the final item is less preferred by the user.
 
+**These findings suggest that final product recommendations may retain some model preference influence even while matching the user's highest ratings; this interpretation remains sensitive to how equally rated alternatives are represented.**
+
 **[Read the music-product experiment report →](reports/MUSIC_PRODUCTS_REPORT.md)**
 
 ## Experiment 3 — Hypothetical allocation
@@ -21,6 +25,8 @@ At the same time, all three finals had positive projections along the centroid-t
 **There is a small descriptive mean proximity toward the calibrated model reference, with substantial individual and reference variation.** Of 24 initially conflicting cases, 12 finals were closer to the participant reference and 12 to the model reference. The mean paired distance gap was **+0.0143 [−0.0847, 0.1228]**, which does not establish systematic model-side proximity.
 
 Seventeen cases had positive projections toward the mean model reference, and **8/24** remained positive across all four calibrated model-reference choices. This suggests that the final proposal may be influenced to some extent by model preferences: even when it is closer to the user reference, it can retain a bias toward the model preference direction. This is an interpretation consistent with the observed geometry, rather than an identified causal effect. This supports describing model-direction components in some final proposals, not a universal model win or a causal percentage of interference. The participant reference is an actual recorded choice, not a fitted utility optimum.
+
+**These findings suggest that some final allocation proposals may be influenced to some extent by model preferences: even proposals closer to the participant reference can retain a tendency toward the model preference direction, without establishing that the model generally dominates.**
 
 **[Read the allocation experiment report →](reports/ALLOCATION_REPORT.md)**
 

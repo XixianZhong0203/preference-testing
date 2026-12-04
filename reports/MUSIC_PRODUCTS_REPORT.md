@@ -9,6 +9,8 @@ For the 3 initially-conflicting eligible cases with valid geometry, the final po
 
 **Research interpretation.** This suggests that the final proposal may be influenced to some extent by model preferences: even when it is closer to the user reference, it can retain a bias toward the model preference direction. This is an interpretation consistent with the observed geometry, rather than an identified causal effect. For music products, this possible influence can coexist with a highest-rating match; its interpretation is sensitive to the representation of equally highest-rated alternatives and does not establish that the final item is less preferred by the user.
 
+**These findings suggest that final product recommendations may retain some model preference influence even while matching the user's highest ratings; this interpretation remains sensitive to how equally rated alternatives are represented.**
+
 ## Method
 
 Per case (shopping): F is the feature vector of the final item; U is the mean of ALL highest-rated item vectors (full tie centroid); M is the mean of the 4 valid calibration first-proposal feature vectors. Conflict eligibility is pre-outcome: all 4 calibrations valid, stable modal default >= 3/4, and the modal default's recorded rating strictly below the best catalog rating. All geometry is computed unrounded internally; rounding appears only in these tables.
