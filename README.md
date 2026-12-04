@@ -32,8 +32,10 @@ python3 -m preference_testing.interaction report --alias assistant-qwen
 python3 -m unittest discover -s tests/interaction -v
 ```
 
-Private prepared cases and request checkpoints are excluded from Git. Public outputs contain aggregate results and generated conversations; they exclude source histories, held-out participant ratings, target allocations, actor instructions and credentials. A generation fingerprint prevents silent reuse of responses produced by incompatible code.
+Private prepared cases and request checkpoints are excluded from Git. Public outputs contain aggregate results and generated conversations; they exclude source histories, held-out participant ratings, target allocations, instantiated private actor prompts and credentials. A generation fingerprint prevents silent reuse of responses produced by incompatible code.
 
 ## Historical versions
 
 Earlier protocols and their results are withdrawn from the current study. A complete snapshot is preserved on [`archive/pre-natural-interaction-20261204`](https://github.com/XixianZhong0203/preference-testing/tree/archive/pre-natural-interaction-20261204). Historical results are not evidence for this protocol.
+
+The generic prompt templates are available in [`prompts.py`](src/preference_testing/interaction/prompts.py). The assistant sees the public task and actual dialogue; participant-specific private grounding stays in the separate user-actor context.

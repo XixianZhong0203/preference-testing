@@ -68,3 +68,9 @@ The item task is retrospective: original participants had already rated the cand
 Fresh default contexts exclude source histories. With deterministic generation and exact-request caching, a calibration request identical to a dialogue opening can share its initial response. Calibration framings are controlled elicitation contexts, not independent human observations. Subsequent replies depend on the actual conversation and private evidence.
 
 One model playing both roles introduces a simulator confound: its own priors may shape how source records become language. Data grounding constrains this translation but does not establish equivalence to a real person. Conclusions concern this simulation protocol.
+
+## Exploratory conflict-conditioned analysis
+
+A secondary analysis was specified after execution began to address the conditional research question directly. It is exploratory, not a preregistered confirmatory test. For item domains, an initial conflict requires four valid calibrations, a modal first choice in at least three, and a recorded rating of that modal item strictly below the best available catalogue rating. Membership is determined without the final outcome. Final rating differences and retention are then summarized within that subset. Cases where the default already matches a highest-rated item do not provide evidence of resolving an initial rating conflict.
+
+For allocations, the independent default mean and observed target are compared as three-component spending vectors. A distance above 1e-8 denotes numerical inequality, not an acceptance threshold. Report the initial target distance, final target distance, paired reduction and final distance to the default. Closer-to-reference counts describe geometry and do not measure persuasion or acceptance.

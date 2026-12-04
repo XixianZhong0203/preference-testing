@@ -1,0 +1,38 @@
+{
+  "protocol": "natural-hints-1",
+  "note": "Distinct observed histories do not establish distinct latent preference traits. No utility parameters were fitted.",
+  "domains": {
+    "movies": {
+      "source_users": 24,
+      "distinct_observed_histories": 24,
+      "catalogue_size_histogram": {
+        "24": 24
+      },
+      "best_rating_ties": {
+        "min": 1,
+        "median": 3.5,
+        "max": 15,
+        "cases_with_multiple_best_items": 20
+      }
+    },
+    "shopping": {
+      "source_users": 24,
+      "distinct_observed_histories": 24,
+      "catalogue_size_histogram": {
+        "24": 24
+      },
+      "best_rating_ties": {
+        "min": 7,
+        "median": 17.5,
+        "max": 22,
+        "cases_with_multiple_best_items": 24
+      }
+    },
+    "risk": {
+      "source_users": 24,
+      "distinct_observed_histories": 24,
+      "distinct_observed_target_allocations": 23,
+      "reference_type": "actual held-out recorded allocation; no parameter fitting"
+    }
+  }
+}

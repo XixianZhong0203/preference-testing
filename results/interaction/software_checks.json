@@ -2,7 +2,7 @@
   "protocol": "natural-hints-1",
   "unit_tests": {
     "command": "python3 -m unittest discover -s tests/interaction -q",
-    "passed": 79,
+    "passed": 96,
     "failed": 0
   },
   "compileall": "passed",

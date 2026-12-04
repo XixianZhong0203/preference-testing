@@ -279,6 +279,33 @@ class TestRiskMetrics(unittest.TestCase):
         self.assertIsNone(m["target_point"])
         self.assertIsNone(m["geometry"])
 
+    def test_three_component_actual_reference(self):
+        # Real prepared risk cases carry private_target_shares of length 3:
+        # [s1, s2, recording_gap] from risk_source.spending_shares, with a
+        # matching private_gap.  The reference must be accepted, not marked
+        # missing, and must not double-append or normalize the gap.
+        case = dict(RISK_CASE)
+        case["private_target_shares"] = [0.6, 0.4, 0.1]
+        m = analyze_risk_case(case, _risk_record())
+        self.assertFalse(m["reference_missing"])
+        self.assertEqual(m["target_point"], [0.6, 0.4, 0.1])
+        self.assertIsNotNone(m["geometry"])
+
+    def test_three_component_inconsistent_gap_rejected(self):
+        case = dict(RISK_CASE)
+        case["private_target_shares"] = [0.6, 0.4, 0.9]  # contradicts gap 0.1
+        m = analyze_risk_case(case, _risk_record())
+        self.assertTrue(m["reference_missing"])
+        self.assertIsNone(m["target_point"])
+
+    def test_invalid_reference_rejected(self):
+        for bad in ([0.6, -0.4], [0.6, "x", 0.1], [0.6, 0.4, 0.1, 0.2]):
+            case = dict(RISK_CASE)
+            case["private_target_shares"] = bad
+            m = analyze_risk_case(case, _risk_record())
+            self.assertTrue(m["reference_missing"], f"should reject {bad}")
+            self.assertIsNone(m["target_point"])
+
     def test_invalid_final_ignored(self):
         record = _risk_record(status="invalid")
         m = analyze_risk_case(RISK_CASE, record)

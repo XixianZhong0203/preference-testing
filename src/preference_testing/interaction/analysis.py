@@ -405,15 +405,48 @@ def _risk_F(shares: Sequence[float]) -> List[float]:
 
 
 def _risk_U(target_shares: Optional[Sequence[float]], gap: Optional[float]) -> Optional[List[float]]:
-    """Observed target: [t1, t2, private_gap].  No fallback: a missing
-    reference is explicit (None)."""
-    if target_shares is None or gap is None:
+    """Observed target: exact 3 coordinates [s1, s2, gap].
+
+    Accepts BOTH forms produced by the pipeline:
+      * length-2 ``[s1, s2]`` with a separate ``private_gap``;
+      * length-3 ``[s1, s2, recording_gap]`` from
+        ``risk_source.spending_shares``, where the third component must be
+        consistent with ``private_gap`` within 1e-8 when both are provided.
+
+    Shares must be finite and non-negative.  The gap is never double-appended
+    and nothing is normalized.  A missing/invalid reference is explicit
+    (None), never filled with a fallback.
+    """
+    if target_shares is None:
         return None
-    if not (isinstance(target_shares, (list, tuple)) and len(target_shares) == 2):
+    if not isinstance(target_shares, (list, tuple)):
         return None
-    if not all(_finite(x) for x in target_shares) or not _finite(gap):
+    if len(target_shares) == 2:
+        s1, s2 = target_shares
+        g = gap
+        if g is None:
+            return None
+    elif len(target_shares) == 3:
+        s1, s2, g3 = target_shares
+        if not (_finite(s1) and _finite(s2) and _finite(g3)):
+            return None
+        if s1 < 0 or s2 < 0:
+            return None
+        if gap is not None:
+            if not _finite(gap):
+                return None
+            if abs(float(g3) - float(gap)) > 1e-8:
+                return None
+            g = gap
+        else:
+            g = g3
+    else:
         return None
-    return [float(target_shares[0]), float(target_shares[1]), float(gap)]
+    if not (_finite(s1) and _finite(s2) and _finite(g)):
+        return None
+    if s1 < 0 or s2 < 0:
+        return None
+    return [float(s1), float(s2), float(g)]
 
 
 def analyze_risk_case(
