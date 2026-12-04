@@ -1,0 +1,25 @@
+{
+  "protocol": "natural-hints-1",
+  "protocol_fingerprint": "236fc6642898d5dc7c9b6bd3003a863b84148ad9706e7d15fd2269f075d16aa6",
+  "status": "complete",
+  "dialogues": {
+    "movies_primary": 24,
+    "movies_robustness": 6,
+    "shopping_primary": 24,
+    "risk_primary": 24,
+    "shopping_robustness": 6,
+    "risk_robustness": 6
+  },
+  "calibration_conditions": 288,
+  "unique_referenced_request_keys": 1057,
+  "call_references_including_cache_reuse": 1147,
+  "validated_successful_attempts": 1057,
+  "validated_failed_attempts_in_active_checkpoint": 4,
+  "reported_backend_attempts_in_active_checkpoint": 1061,
+  "archived_transport_attempts_relevant_to_current_run": 103,
+  "endpoint_reported_model_counts": {
+    "Qwen3.8-27B-FP8": 1057
+  },
+  "observed_reported_total_tokens": 1366023,
+  "note": "Health probes and OpenCode coding sessions are excluded. Provider identifiers describe the service report, not independent verification of model weights."
+}

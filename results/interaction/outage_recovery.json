@@ -1,10 +1,16 @@
 {
-  "reason": "Observed execution bridge outage followed by healthy authenticated endpoint probe",
-  "eligible_error": "TypeError",
+  "reason": "Execution bridge outage caused transport-only failures; service connectivity subsequently recovered.",
+  "eligible_errors": [
+    "AbortError",
+    "TimeoutError",
+    "TypeError"
+  ],
+  "affected_request_keys": 36,
+  "archived_failed_attempts": 103,
+  "recovery_phases": 2,
+  "second_phase_requeued_cases": 8,
+  "additional_budget": "At most one extra bounded batch of three logical attempts per affected key.",
   "successful_responses_changed": false,
   "validation_failures_changed": false,
-  "additional_budget": "one recovery batch; at most three logical attempts per affected key",
-  "original_records_retained": true,
-  "affected_request_keys": 28,
-  "archived_failed_attempts": 79
+  "original_records_retained_privately": true
 }

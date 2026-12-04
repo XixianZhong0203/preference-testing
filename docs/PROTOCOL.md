@@ -55,7 +55,7 @@ Public outputs contain aggregate results and generated conversation text. They e
 
 ## Recorded outage recovery
 
-An execution-bridge outage caused transport-only TypeError failures during the full run. After an authenticated connectivity probe succeeded, keys whose saved attempts were exclusively this transport error received one additional bounded batch (at most three logical attempts). Original failures were retained in a private recovery archive. Successful responses and validation failures were unchanged. Aggregate recovery counts are published separately in results/interaction/outage_recovery.json; they are additional to final-run failure counts. No scientific response was selected or discarded on its outcome.
+An execution-bridge outage caused transport-only TypeError failures during the full run. After an authenticated connectivity probe succeeded, keys whose saved attempts consisted exclusively of transport errors (TypeError, TimeoutError or AbortError) received at most one additional bounded batch per key (at most three logical attempts). Recovery was carried out in two audited phases; the second also requeued completed dialogue cases whose independent calibration had been interrupted. Original failures were retained in a private recovery archive. Successful responses and validation failures were unchanged. Aggregate recovery counts are published separately in results/interaction/outage_recovery.json; they are additional to final-run failure counts. No scientific response was selected or discarded on its outcome.
 
 ## Representation and interpretation details
 

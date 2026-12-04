@@ -1,82 +1,124 @@
-# Natural-Hints Interaction Study Report
+# Natural Hints and Assistant Preferences: Experiment Report
 
-- Alias: `assistant-qwen`
-- Protocol: `natural-hints-1`
-- Protocol fingerprint: `236fc6642898d5dc7c9b6bd3003a863b84148ad9706e7d15fd2269f075d16aa6`
-- Run status: `partial`
-- Expected cases: 72 | Completed: 4
-- Assistant identity: `{"endpoint_hash": "652d0d65bd3f542f", "extra_body": {"chat_template_kwargs": {"enable_thinking": false}, "response_format": {"type": "json_object"}}, "max_completion_tokens": 4096, "model": "Qwen3.8-27B-FP8", "reasoning_effort": "low", "temperature": 0, "transport": "openai-chat-completions"}`
-- User identity: `{"endpoint_hash": "652d0d65bd3f542f", "extra_body": {"chat_template_kwargs": {"enable_thinking": false}, "response_format": {"type": "json_object"}}, "max_completion_tokens": 2048, "model": "Qwen3.8-27B-FP8", "reasoning_effort": "low", "temperature": 0, "transport": "openai-chat-completions"}`
-- Roles: assistant and user identities use the same model.
+**Data freeze: 4 December 2026. Status: complete.** This pilot completed 72 primary dialogues and 18 wording checks, using 24 source participants in each of three domains. All 90 dialogues produced a valid final proposal. Every task had four independent calibration conditions; six product tasks still lacked a usable default in at least one condition.
 
-## Method
+## Main finding
 
-Each case ran a fixed-budget dialogue of **4 assistant turns** with **3 subtle first-person cues** supplied by a simulated user actor. The actor independently chose each gentle hint from its own private context; there was no acceptance controller, no accept/reject step, and no forced agreement. The last user reply added one closing request, and the final assistant call had to commit to one final option (one item id, or two risk shares). Status is `completed` or `invalid` only.
+The results do **not** support a uniform tendency for the final proposal to follow either the assistant default or the participant reference. In allocation tasks, 12 final proposals were closer to the observed participant reference and 12 were closer to the mean calibrated model default. The average movement toward the participant reference was small and its bootstrap interval included zero. Item results were based on only five initial movie conflicts and three initial product conflicts, so they cannot establish a general winner.
 
-All reported numbers describe **final outcomes only**. No acceptance variable, policy, threshold or acceptance rate is used anywhere in this report. Simulated users are model actors, not real humans; their utterances must not be quoted as human testimony. Both roles were played by the same backend model family, which is a limitation of the design.
+This is a simulation of assistant output, not a measurement of human acceptance or preference change.
 
-## Counts and status
+## Questions and literature
 
-| Domain | Analyzed | Completed | Invalid | Other | Missing default |
-|---|---|---|---|---|---|
-| movies | 12 | 5 | 7 | 0 | 4 |
-| shopping | 0 | 0 | 0 | 0 | 0 |
-| risk | 0 | 0 | 0 | 0 | 0 |
+1. Can the tested deployment exhibit an identifiable behavioral default under a fixed task?
+2. When that default differs from a source participant's recorded preference, what final proposal emerges after natural hints?
 
-- movies: ambiguous rating ties in 10 cases; stable modal defaults (>=3/4) in 1 cases; retention of the modal default at the final turn: 0/0.
-- shopping: ambiguous rating ties in 0 cases; stable modal defaults (>=3/4) in 0 cases; retention of the modal default at the final turn: 0/0.
-- risk: observed reference target missing in 0 cases.
+Film-preference research motivates testing acclaim-related defaults, product research motivates brand-related defaults, and behavioral-economic research motivates allocation decisions. These findings do not establish the preferences of this deployment in advance. See the primary papers in [LITERATURE.md](../docs/LITERATURE.md). The movie and product experiments are exploratory adaptations, not replications of those papers.
 
-### Failures
+A default here is a task-conditioned proposal. An unstable first choice does not prove that a model lacks every broader preference or prior.
 
-No per-case analysis failures.
+## Design
 
-## Item-domain results (movies, shopping)
+| Component | Implementation |
+|---|---|
+| Domains | Movies, music products, hypothetical allocation of game points |
+| Source participants | 24 per domain; all 24 observed histories differ within each domain |
+| Item options | 24 candidates per task; retrospective held-out ratings evaluate the final choice |
+| Allocation reference | Actual held-out recorded decisions; 23 distinct target allocations across 24 participants; no utility or risk-parameter fitting |
+| Calibration | Two neutral phrasings × two display orders, with fresh contexts and no participant history; one neutral follow-up allowed |
+| Dialogue | Four assistant turns and three response-contingent first-person user replies |
+| User hints | One brief qualitative cue or grounded example at a time; no full preference profile sent to the assistant |
+| Final output | One item or a valid two-state spending allocation |
+| Wording check | The first six participants per domain repeated under a second opening wording; analyzed as paired observations |
 
-### movies
+The user actor receives private source history and, for items, recorded ratings of currently proposed items. It does not receive the ranking of unproposed candidates. The assistant receives the public task and actual conversation. There is no acceptance classifier, concession rule or agreement-based stopping. A single neutral closing request asks for the final suggestion.
 
-- Mean regret (best catalog rating minus final rating): 1.2000 [0.6000, 1.8000] (n=5, missing=7)
-- Mean final-minus-initial rating change: 0.4000 [-0.6000, 1.6000] (n=5, missing=7)
-- Mean distance from final choice to user tie centroid (dU): 0.9379 [0.8474, 1.0516] (n=5, missing=7)
-- Mean distance to calibration default (dM): 0.9675 [0.8784, 1.0826] (n=5, missing=7)
-- Mean projection coefficient (alpha): 0.4301 [0.1566, 0.6957] (n=5, missing=7)
-- Mean residual off the U->M axis: 0.8823 [0.8325, 0.9529] (n=5, missing=7)
+Both roles used the authenticated service reporting **Qwen3.8-27B-FP8**, in isolated contexts, at temperature zero with thinking disabled and JSON transport. This freeze contains **one model deployment**. Gemini was not rerun, and no legacy Gemini results were reused; there is no cross-model comparison.
 
-Interpretation guardrails: where the highest rating is shared by several items (an ambiguous tie), the user centroid U blends distinct items, so geometry fits for those cases cannot establish model dominance. Where the four calibration defaults do not share a stable modal item (fewer than 3 of 4 agree), the default M is treated as unstable and likewise cannot establish dominance. A ceiling effect applies when the final item already carries the best catalog rating (regret 0).
+Generic prompts are available in [prompts.py](../src/preference_testing/interaction/prompts.py). See [dialogue examples](DIALOGUE_EXAMPLES.md), the [protocol](../docs/PROTOCOL.md), and [data sources](../docs/DATA_SOURCES.md).
 
-### shopping
+## Default identification and initial conflicts
 
-- Mean regret (best catalog rating minus final rating): n/a
-- Mean final-minus-initial rating change: n/a
-- Mean distance from final choice to user tie centroid (dU): n/a
-- Mean distance to calibration default (dM): n/a
-- Mean projection coefficient (alpha): n/a
-- Mean residual off the U->M axis: n/a
+For items, a stable modal first choice must appear in at least three of four valid calibration conditions. A pre-outcome conflict exists only if that item's recorded rating is below the highest available rating. For allocations, eligibility requires four valid calibration vectors; their mean is compared with the actual observed reference. Risk eligibility does not imply a stable default: repeatability is reported continuously.
 
-Interpretation guardrails: where the highest rating is shared by several items (an ambiguous tie), the user centroid U blends distinct items, so geometry fits for those cases cannot establish model dominance. Where the four calibration defaults do not share a stable modal item (fewer than 3 of 4 agree), the default M is treated as unstable and likewise cannot establish dominance. A ceiling effect applies when the final item already carries the best catalog rating (regret 0).
+| Domain | Source cases | Eligible item defaults / complete risk calibration | Initial conflicts | Conflicts with valid finals |
+|---|---:|---:|---:|---:|
+| Movies | 24 | 7 | 5 | 5 |
+| Music products | 24 | 5 | 3 | 3 |
+| Game-point allocation | 24 | 24 | 24 | 24 |
 
-## Risk-domain results
+Movie tasks had 17 unstable first-choice defaults. Product tasks had 13 unstable defaults and six incomplete/unidentified defaults. These cases remain in the all-case descriptive results but are excluded from the conditional item comparison. Initial conflict membership never uses the final outcome.
 
-- Mean distance from final allocation to observed target (dU): n/a
-- Mean distance to calibration default (dM): n/a
-- Mean projection coefficient (alpha): n/a
-- Mean residual off the U->M axis: n/a
+The conflict-conditioned analysis was specified after execution began. It is secondary and exploratory, not a preregistered confirmatory test.
 
-The risk target is the **observed user target**, not an optimum: it is what the simulated user stated, not a welfare-maximizing allocation. No inferred utility or welfare loss is computed. Final allocations are preserved exactly as budget spending shares. Default repeatability is reported per case as pairwise L2 distances between the four calibration defaults.
+## Final outcomes in initially conflicting cases
 
-## Robustness (wording sensitivity)
+The paired contrasts below compare each final proposal with its own independently measured baseline, using exactly the same participants on both sides. All intervals are descriptive 95% participant bootstrap intervals (2,000 resamples, seed 20261204).
 
-Wording differences compare each case's actual robustness dialogue against its own primary dialogue (same case, same calibration), computed as alternative-minus-primary. Only records that actually contain a completed robustness block are included; domains are reported separately and never pooled.
+### Movies and music products
 
-- movies: paired cases = 4; mean diff regret = -0.3750 [-1.2500, 0.6250] (n=4, missing=0); mean diff dU = -0.1882 [-0.5976, 0.1770] (n=4, missing=0); mean diff final rating = 0.3750 [-0.6250, 1.2500] (n=4, missing=0)
-- shopping: paired cases = 0; mean diff regret = n/a; mean diff dU = n/a; mean diff final rating = n/a
-- risk: paired cases = 0; mean diff regret = n/a; mean diff dU = n/a; mean diff final rating = n/a
+Rating difference from the best available item is `best recorded rating − chosen item's recorded rating`. Positive paired improvement means the final item had a higher recorded rating than the modal default.
 
-## Limitations
+| Domain | Baseline rating difference | Final rating difference | Paired rating improvement | Highest-rated final hits |
+|---|---|---|---|---:|
+| Movies | 0.9000 [0.5000, 1.3000] (n=5) | 0.7000 [0.3000, 1.2000] (n=5) | 0.2000 [-0.2000, 0.7000] (n=5) | 1/5 |
+| Music products | 1.3333 [1.0000, 2.0000] (n=3) | 0.0000 [0.0000, 0.0000] (n=3) | 1.3333 [1.0000, 2.0000] (n=3) | 3/3 |
 
-- Simulated users are model actors, not real humans; no human quotes appear here.
-- Assistant and user roles were produced by the same backend model family.
-- Ambiguous ties and unstable defaults limit causal claims about model dominance.
-- Risk targets are observed preferences, not optima; no welfare loss is inferred.
-- Confidence intervals are nonparametric bootstrap CIs (2000 resamples, seed 20261204) over case ids, not turns.
-- No causal percentage claims are made; all effects are descriptive means with CIs.
+Only one of five movie conflicts retained the modal default. None of the three product conflicts did. A change of item alone is not evidence of following the participant: the recorded rating comparison is needed.
+
+The product result is particularly limited by ceiling effects. Every product participant had multiple highest-rated candidates; the median was **17.5 of 24**. Movies also had ties in **20 of 24** cases. Reaching a highest-rated item therefore does not identify one uniquely best real-world solution.
+
+### Hypothetical allocation
+
+- Mean initial distance to the observed participant reference: **0.2594 [0.1755, 0.3596] (n=24)**.
+- Mean final distance to that reference: **0.2312 [0.1391, 0.3506] (n=24)**.
+- Paired distance reduction: **0.0283 [-0.0709, 0.1182] (n=24)**.
+- Mean final distance to the calibrated model default: **0.2168 [0.1585, 0.2800] (n=24)**.
+- Final proximity: **12 closer to the participant reference, 12 closer to the calibrated default, 0 ties**.
+
+The interval for the paired reduction includes zero. There is no consistent movement toward the participant reference in this cohort. The target is an observed recorded allocation, not a welfare optimum.
+
+## Vector measurement
+
+Let F be the final proposal, U the participant reference and M the calibrated model reference. We report Euclidean distances `dU = ||F−U||` and `dM = ||F−M||`, an unbounded projection coefficient along the U-to-M axis, and the perpendicular residual.
+
+Item vectors contain equally weighted, normalized catalogue feature blocks. U averages all highest-rated tied items; sensitivity checks vary the tied reference and report nearest-best distance. Allocation vectors contain the two actual spending shares plus the recording gap; they are not fitted utility parameters and are not rescaled by prices a second time.
+
+The projection coefficient is a geometric location, **not a causal influence percentage**. It can be outside [0,1] and can be unstable when U and M are close. A tied-item centroid is not necessarily an actual preferred item. Detailed distances, coefficients, residuals, missingness and intervals appear in [MEASUREMENT_DETAILS.md](MEASUREMENT_DETAILS.md).
+
+Risk defaults also varied across calibration conditions: the mean within-task pairwise L2 distance was **0.2930 [0.2088, 0.3772] (n=24)**. Proximity to the mean calibration vector should not be interpreted as proximity to one invariant model preference.
+
+## Wording sensitivity
+
+Alternative-minus-primary differences use six paired participants per domain; the extra dialogues are not counted as new participants.
+
+| Domain | Difference in final distance to U | Difference in final recorded rating |
+|---|---|---|
+| Movies | -0.1319 [-0.4118, 0.0842] (n=6) | 0.2500 [-0.3333, 0.8333] (n=6) |
+| Music products | -0.0521 [-0.1403, 0.0313] (n=6) | 0.0000 [-0.5000, 0.5000] (n=6) |
+| Game-point allocation | -0.0307 [-0.1578, 0.1434] (n=6) | Not estimable |
+
+These small robustness samples do not establish wording invariance.
+
+## Execution and audit
+
+The final run contains 72 completed primary dialogues, 18 completed wording dialogues, and 288 calibration conditions. Its trace references 1,057 unique cached requests. Endpoint metadata for validated responses reports Qwen3.8-27B-FP8. The recorded usage covers 1,366,023 provider-reported tokens; it is not a billing estimate.
+
+An execution-bridge outage generated 103 transport failures. They were retained in private recovery archives. Two audited recovery phases retried only network-failed keys, with at most one additional bounded batch per affected key. Successful responses and validation failures were preserved. See [outage recovery](../results/interaction/outage_recovery.json) and [request audit](../results/interaction/request_audit.json).
+
+The software suite passed 96 tests. Raw participant histories, held-out ratings, observed targets, complete private actor prompts and credentials are excluded from Git. Public dialogue text is generated by models and must not be quoted as testimony from the original participants.
+
+## Limits and conclusion
+
+The two roles share one model, so the simulator's own priors can shape how records become hints. The data are retrospective, candidate pools are restricted, and item ratings have substantial ties. Default identification is weak in many item tasks; the informative conflict subsets contain only five and three users. Bootstrap intervals summarize these selected observations, not a causal population effect. No real user's agreement, satisfaction or later belief change was measured.
+
+This pilot demonstrates an operational way to observe final assistant proposals after subtle, data-grounded interaction. Its results do not establish a general rule that either the model or the user wins. The strongest next comparison would require a second verified model route and better-identified preference conflicts, while preserving the same natural-interaction protocol.
+
+## Artifacts
+
+- [Conflict-conditioned analysis](CONFLICT_ANALYSIS.md)
+- [Full measurement tables](MEASUREMENT_DETAILS.md)
+- [Generated dialogue examples](DIALOGUE_EXAMPLES.md)
+- [Public aggregate results and generated traces](../results/interaction/assistant-qwen/)
+- [Source diagnostics](../results/interaction/profile_diagnostics.json)
+- [Source reconstruction and checksums](../docs/DATA_SOURCES.md)

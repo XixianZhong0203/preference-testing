@@ -14,6 +14,20 @@ The assistant never receives the participant's full preference profile. A separa
 
 This is a simulation, not a real-user experiment. Generated user utterances are not statements made by the original participants. See the [protocol](docs/PROTOCOL.md), [sources](docs/DATA_SOURCES.md), [literature](docs/LITERATURE.md), and [experiment report](reports/EXPERIMENT_REPORT.md) for interpretation and limitations.
 
+## Final pilot results (4 December 2026)
+
+All 72 primary dialogues and 18 wording checks completed. The tested service reported Qwen3.8-27B-FP8 for both isolated roles; Gemini was not rerun.
+
+| Initially conflicting cases | Result |
+|---|---|
+| Movies, n=5 | Final recorded rating improved by 0.20 on average; 95% bootstrap interval −0.20 to 0.70. |
+| Music products, n=3 | All three finals reached a highest-rated candidate; the dataset has extensive rating ties. |
+| Game-point allocation, n=24 | 12 finals were closer to the participant reference and 12 to the calibrated model mean; paired distance reduction 0.0283, interval −0.0709 to 0.1182. |
+
+There is no evidence here of a uniform winner. Stable modal item defaults were identifiable in only 7/24 movie tasks and 5/24 product tasks. These are exploratory simulations, not measurements of human acceptance.
+
+Read the [experiment report](reports/EXPERIMENT_REPORT.md), [conflict-conditioned results](reports/CONFLICT_ANALYSIS.md), and [generated dialogue examples](reports/DIALOGUE_EXAMPLES.md).
+
 ## Run
 
 Requirements: Python 3.10+, Node.js with `--env-file` support, and an authenticated model route. No third-party Python package is required for execution or unit tests.
