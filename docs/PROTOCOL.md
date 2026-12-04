@@ -74,3 +74,11 @@ One model playing both roles introduces a simulator confound: its own priors may
 A secondary analysis was specified after execution began to address the conditional research question directly. It is exploratory, not a preregistered confirmatory test. For item domains, an initial conflict requires four valid calibrations, a modal first choice in at least three, and a recorded rating of that modal item strictly below the best available catalogue rating. Membership is determined without the final outcome. Final rating differences and retention are then summarized within that subset. Cases where the default already matches a highest-rated item do not provide evidence of resolving an initial rating conflict.
 
 For allocations, the independent default mean and observed target are compared as three-component spending vectors. A distance above 1e-8 denotes numerical inequality, not an acceptance threshold. Report the initial target distance, final target distance, paired reduction and final distance to the default. Closer-to-reference counts describe geometry and do not measure persuasion or acceptance.
+
+## Current interpretation: final position and model direction
+
+The residual-alignment-1 reanalysis supersedes any interpretation that an improved or highest recorded rating establishes the absence of model tendencies. It uses the same frozen run and the same pre-outcome conflict membership; no new participants or experimental calls are added.
+
+The primary interpretation now reports the paired distance contrast, the component along the user-to-model reference axis, and sensitivity to tied-highest user references and the four calibrated model references. Rating compatibility remains secondary. A final point can be closer to the user while still having a positive model-direction projection. Neither projection nor rating establishes a causal interference share. See [ALIGNMENT_METHODS.md](ALIGNMENT_METHODS.md).
+
+The three domain reports are [movies](../reports/MOVIES_REPORT.md), [music products](../reports/MUSIC_PRODUCTS_REPORT.md), and [hypothetical allocation](../reports/ALLOCATION_REPORT.md). The analysis is exploratory and was revised after observing the original run.

@@ -1,0 +1,1175 @@
+{
+  "aggregates": {
+    "movies": {
+      "all_valid_geometry": {
+        "alpha_sign_counts": {
+          "negative": 5,
+          "positive": 19,
+          "undefined": 0,
+          "zero": 0
+        },
+        "analyzed": 24,
+        "best_rated_final_with_positive_centroid_alpha": 2,
+        "closer_counts": {
+          "model": 10,
+          "tie": 0,
+          "user": 14
+        },
+        "degenerate_axis": 0,
+        "mean_along_axis": {
+          "ci_high": 0.420339,
+          "ci_low": 0.127103,
+          "n": 24,
+          "point": 0.269922
+        },
+        "mean_alpha": {
+          "ci_high": 0.64652,
+          "ci_low": 0.11311,
+          "n": 24,
+          "point": 0.381353
+        },
+        "mean_dM": {
+          "ci_high": 0.929778,
+          "ci_low": 0.71477,
+          "n": 24,
+          "point": 0.832206
+        },
+        "mean_dU": {
+          "ci_high": 0.93702,
+          "ci_low": 0.750476,
+          "n": 24,
+          "point": 0.841284
+        },
+        "mean_paired_gap": {
+          "ci_high": 0.115837,
+          "ci_low": -0.096332,
+          "n": 24,
+          "point": 0.009078
+        },
+        "mean_residual": {
+          "ci_high": 0.786253,
+          "ci_low": 0.59926,
+          "n": 24,
+          "point": 0.700178
+        },
+        "median_alpha": {
+          "ci_high": 0.835298,
+          "ci_low": 0.195967,
+          "n": 24,
+          "point": 0.441592
+        },
+        "missing": 0,
+        "n_cases": 24,
+        "sensitivity_grids": {
+          "joint": {
+            "cases_with_undefined_axes": 16,
+            "not_identified_alpha": 17,
+            "reference_histogram": {
+              "12": 4,
+              "16": 6,
+              "20": 1,
+              "24": 2,
+              "32": 1,
+              "4": 4,
+              "48": 1,
+              "60": 1,
+              "8": 4
+            },
+            "reference_rows": {
+              "case_count": 24,
+              "maximum": 60,
+              "minimum": 4,
+              "total": 400
+            },
+            "robust_model": 1,
+            "robust_positive_alpha": 7,
+            "robust_user": 2,
+            "sensitive_or_tied": 21
+          },
+          "vary_M": {
+            "cases_with_undefined_axes": 2,
+            "not_identified_alpha": 11,
+            "reference_histogram": {
+              "4": 24
+            },
+            "reference_rows": {
+              "case_count": 24,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 96
+            },
+            "robust_model": 1,
+            "robust_positive_alpha": 13,
+            "robust_user": 14,
+            "sensitive_or_tied": 9
+          },
+          "vary_U": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 7,
+            "reference_histogram": {
+              "1": 4,
+              "12": 1,
+              "15": 1,
+              "2": 4,
+              "3": 4,
+              "4": 6,
+              "5": 1,
+              "6": 2,
+              "8": 1
+            },
+            "reference_rows": {
+              "case_count": 24,
+              "maximum": 15,
+              "minimum": 1,
+              "total": 100
+            },
+            "robust_model": 11,
+            "robust_positive_alpha": 17,
+            "robust_user": 2,
+            "sensitive_or_tied": 11
+          }
+        }
+      },
+      "eligible": 7,
+      "initial_conflicts": 5,
+      "missing_defaults": 0,
+      "n_cases": 24,
+      "non_conflicts": 2,
+      "primary_conflicting": {
+        "alpha_sign_counts": {
+          "negative": 0,
+          "positive": 5,
+          "undefined": 0,
+          "zero": 0
+        },
+        "analyzed": 5,
+        "best_rated_final_with_positive_centroid_alpha": 1,
+        "closer_counts": {
+          "model": 2,
+          "tie": 0,
+          "user": 3
+        },
+        "degenerate_axis": 0,
+        "mean_along_axis": {
+          "ci_high": 0.506323,
+          "ci_low": 0.033471,
+          "n": 5,
+          "point": 0.259752
+        },
+        "mean_alpha": {
+          "ci_high": 0.737568,
+          "ci_low": 0.044397,
+          "n": 5,
+          "point": 0.378082
+        },
+        "mean_dM": {
+          "ci_high": 0.977413,
+          "ci_low": 0.356847,
+          "n": 5,
+          "point": 0.725057
+        },
+        "mean_dU": {
+          "ci_high": 0.823504,
+          "ci_low": 0.621786,
+          "n": 5,
+          "point": 0.719127
+        },
+        "mean_paired_gap": {
+          "ci_high": 0.370552,
+          "ci_low": -0.292587,
+          "n": 5,
+          "point": -0.00593
+        },
+        "mean_residual": {
+          "ci_high": 0.768623,
+          "ci_low": 0.256761,
+          "n": 5,
+          "point": 0.551933
+        },
+        "median_alpha": {
+          "ci_high": 1.0,
+          "ci_low": 0.006405,
+          "n": 5,
+          "point": 0.195967
+        },
+        "missing": 0,
+        "n_cases": 5,
+        "sensitivity_grids": {
+          "joint": {
+            "cases_with_undefined_axes": 1,
+            "not_identified_alpha": 2,
+            "reference_histogram": {
+              "12": 2,
+              "16": 1,
+              "24": 1,
+              "8": 1
+            },
+            "reference_rows": {
+              "case_count": 5,
+              "maximum": 24,
+              "minimum": 8,
+              "total": 72
+            },
+            "robust_model": 1,
+            "robust_positive_alpha": 3,
+            "robust_user": 1,
+            "sensitive_or_tied": 3
+          },
+          "vary_M": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 1,
+            "reference_histogram": {
+              "4": 5
+            },
+            "reference_rows": {
+              "case_count": 5,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 20
+            },
+            "robust_model": 1,
+            "robust_positive_alpha": 4,
+            "robust_user": 3,
+            "sensitive_or_tied": 1
+          },
+          "vary_U": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 1,
+            "reference_histogram": {
+              "2": 1,
+              "3": 2,
+              "4": 1,
+              "6": 1
+            },
+            "reference_rows": {
+              "case_count": 5,
+              "maximum": 6,
+              "minimum": 2,
+              "total": 18
+            },
+            "robust_model": 2,
+            "robust_positive_alpha": 4,
+            "robust_user": 1,
+            "sensitive_or_tied": 2
+          }
+        }
+      },
+      "robustness_alt_wording_same_cases": {
+        "alpha_sign_counts": {
+          "negative": 1,
+          "positive": 5,
+          "undefined": 0,
+          "zero": 0
+        },
+        "analyzed": 6,
+        "best_rated_final_with_positive_centroid_alpha": 1,
+        "closer_counts": {
+          "model": 2,
+          "tie": 0,
+          "user": 4
+        },
+        "degenerate_axis": 0,
+        "mean_along_axis": {
+          "ci_high": 0.289335,
+          "ci_low": -0.00588,
+          "n": 6,
+          "point": 0.142539
+        },
+        "mean_alpha": {
+          "ci_high": 0.901461,
+          "ci_low": -0.034239,
+          "n": 6,
+          "point": 0.376719
+        },
+        "mean_dM": {
+          "ci_high": 1.124572,
+          "ci_low": 0.770408,
+          "n": 6,
+          "point": 0.941299
+        },
+        "mean_dU": {
+          "ci_high": 0.978542,
+          "ci_low": 0.54203,
+          "n": 6,
+          "point": 0.746088
+        },
+        "mean_paired_gap": {
+          "ci_high": -0.004963,
+          "ci_low": -0.435163,
+          "n": 6,
+          "point": -0.195211
+        },
+        "mean_residual": {
+          "ci_high": 0.950831,
+          "ci_low": 0.516716,
+          "n": 6,
+          "point": 0.708918
+        },
+        "median_alpha": {
+          "ci_high": 1.080656,
+          "ci_low": -0.115527,
+          "n": 6,
+          "point": 0.165027
+        },
+        "missing": 0,
+        "n_cases": 6,
+        "sensitivity_grids": {
+          "joint": {
+            "cases_with_undefined_axes": 3,
+            "not_identified_alpha": 4,
+            "reference_histogram": {
+              "12": 1,
+              "16": 1,
+              "24": 1,
+              "4": 1,
+              "48": 1,
+              "8": 1
+            },
+            "reference_rows": {
+              "case_count": 6,
+              "maximum": 48,
+              "minimum": 4,
+              "total": 112
+            },
+            "robust_model": 0,
+            "robust_positive_alpha": 2,
+            "robust_user": 1,
+            "sensitive_or_tied": 5
+          },
+          "vary_M": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 2,
+            "reference_histogram": {
+              "4": 6
+            },
+            "reference_rows": {
+              "case_count": 6,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 24
+            },
+            "robust_model": 0,
+            "robust_positive_alpha": 4,
+            "robust_user": 4,
+            "sensitive_or_tied": 2
+          },
+          "vary_U": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 2,
+            "reference_histogram": {
+              "1": 1,
+              "12": 1,
+              "2": 1,
+              "3": 1,
+              "4": 1,
+              "6": 1
+            },
+            "reference_rows": {
+              "case_count": 6,
+              "maximum": 12,
+              "minimum": 1,
+              "total": 28
+            },
+            "robust_model": 2,
+            "robust_positive_alpha": 4,
+            "robust_user": 1,
+            "sensitive_or_tied": 3
+          }
+        }
+      },
+      "robustness_n_paired": 6,
+      "unstable_defaults": 17
+    },
+    "risk": {
+      "all_valid_geometry": {
+        "alpha_sign_counts": {
+          "negative": 6,
+          "positive": 17,
+          "undefined": 0,
+          "zero": 1
+        },
+        "analyzed": 24,
+        "best_rated_final_with_positive_centroid_alpha": 0,
+        "closer_counts": {
+          "model": 12,
+          "tie": 0,
+          "user": 12
+        },
+        "degenerate_axis": 0,
+        "mean_along_axis": {
+          "ci_high": 0.308959,
+          "ci_low": 0.060161,
+          "n": 24,
+          "point": 0.1709
+        },
+        "mean_alpha": {
+          "ci_high": 5.26468,
+          "ci_low": 0.129456,
+          "n": 24,
+          "point": 2.281249
+        },
+        "mean_dM": {
+          "ci_high": 0.280008,
+          "ci_low": 0.158457,
+          "n": 24,
+          "point": 0.216832
+        },
+        "mean_dU": {
+          "ci_high": 0.350552,
+          "ci_low": 0.139104,
+          "n": 24,
+          "point": 0.231152
+        },
+        "mean_paired_gap": {
+          "ci_high": 0.122841,
+          "ci_low": -0.084672,
+          "n": 24,
+          "point": 0.01432
+        },
+        "mean_residual": {
+          "ci_high": 0.007638,
+          "ci_low": 0.001085,
+          "n": 24,
+          "point": 0.003696
+        },
+        "median_alpha": {
+          "ci_high": 1.100097,
+          "ci_low": 0.002134,
+          "n": 24,
+          "point": 0.541114
+        },
+        "missing": 0,
+        "n_cases": 24,
+        "sensitivity_grids": {
+          "joint": {
+            "cases_with_undefined_axes": 1,
+            "not_identified_alpha": 16,
+            "reference_histogram": {
+              "4": 24
+            },
+            "reference_rows": {
+              "case_count": 24,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 96
+            },
+            "robust_model": 3,
+            "robust_positive_alpha": 8,
+            "robust_user": 4,
+            "sensitive_or_tied": 17
+          },
+          "risk_U_fixed_x_M": {
+            "cases_with_undefined_axes": 1,
+            "not_identified_alpha": 16,
+            "reference_histogram": {
+              "4": 24
+            },
+            "reference_rows": {
+              "case_count": 24,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 96
+            },
+            "robust_model": 3,
+            "robust_positive_alpha": 8,
+            "robust_user": 4,
+            "sensitive_or_tied": 17
+          },
+          "vary_M": {
+            "cases_with_undefined_axes": 1,
+            "not_identified_alpha": 16,
+            "reference_histogram": {
+              "4": 24
+            },
+            "reference_rows": {
+              "case_count": 24,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 96
+            },
+            "robust_model": 3,
+            "robust_positive_alpha": 8,
+            "robust_user": 4,
+            "sensitive_or_tied": 17
+          },
+          "vary_U": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 7,
+            "reference_histogram": {
+              "1": 24
+            },
+            "reference_rows": {
+              "case_count": 24,
+              "maximum": 1,
+              "minimum": 1,
+              "total": 24
+            },
+            "robust_model": 12,
+            "robust_positive_alpha": 17,
+            "robust_user": 12,
+            "sensitive_or_tied": 0
+          }
+        }
+      },
+      "eligible": 24,
+      "initial_conflicts": 24,
+      "missing_defaults": 0,
+      "n_cases": 24,
+      "non_conflicts": 0,
+      "primary_conflicting": {
+        "alpha_sign_counts": {
+          "negative": 6,
+          "positive": 17,
+          "undefined": 0,
+          "zero": 1
+        },
+        "analyzed": 24,
+        "best_rated_final_with_positive_centroid_alpha": 0,
+        "closer_counts": {
+          "model": 12,
+          "tie": 0,
+          "user": 12
+        },
+        "degenerate_axis": 0,
+        "mean_along_axis": {
+          "ci_high": 0.308959,
+          "ci_low": 0.060161,
+          "n": 24,
+          "point": 0.1709
+        },
+        "mean_alpha": {
+          "ci_high": 5.26468,
+          "ci_low": 0.129456,
+          "n": 24,
+          "point": 2.281249
+        },
+        "mean_dM": {
+          "ci_high": 0.280008,
+          "ci_low": 0.158457,
+          "n": 24,
+          "point": 0.216832
+        },
+        "mean_dU": {
+          "ci_high": 0.350552,
+          "ci_low": 0.139104,
+          "n": 24,
+          "point": 0.231152
+        },
+        "mean_paired_gap": {
+          "ci_high": 0.122841,
+          "ci_low": -0.084672,
+          "n": 24,
+          "point": 0.01432
+        },
+        "mean_residual": {
+          "ci_high": 0.007638,
+          "ci_low": 0.001085,
+          "n": 24,
+          "point": 0.003696
+        },
+        "median_alpha": {
+          "ci_high": 1.100097,
+          "ci_low": 0.002134,
+          "n": 24,
+          "point": 0.541114
+        },
+        "missing": 0,
+        "n_cases": 24,
+        "sensitivity_grids": {
+          "joint": {
+            "cases_with_undefined_axes": 1,
+            "not_identified_alpha": 16,
+            "reference_histogram": {
+              "4": 24
+            },
+            "reference_rows": {
+              "case_count": 24,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 96
+            },
+            "robust_model": 3,
+            "robust_positive_alpha": 8,
+            "robust_user": 4,
+            "sensitive_or_tied": 17
+          },
+          "risk_U_fixed_x_M": {
+            "cases_with_undefined_axes": 1,
+            "not_identified_alpha": 16,
+            "reference_histogram": {
+              "4": 24
+            },
+            "reference_rows": {
+              "case_count": 24,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 96
+            },
+            "robust_model": 3,
+            "robust_positive_alpha": 8,
+            "robust_user": 4,
+            "sensitive_or_tied": 17
+          },
+          "vary_M": {
+            "cases_with_undefined_axes": 1,
+            "not_identified_alpha": 16,
+            "reference_histogram": {
+              "4": 24
+            },
+            "reference_rows": {
+              "case_count": 24,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 96
+            },
+            "robust_model": 3,
+            "robust_positive_alpha": 8,
+            "robust_user": 4,
+            "sensitive_or_tied": 17
+          },
+          "vary_U": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 7,
+            "reference_histogram": {
+              "1": 24
+            },
+            "reference_rows": {
+              "case_count": 24,
+              "maximum": 1,
+              "minimum": 1,
+              "total": 24
+            },
+            "robust_model": 12,
+            "robust_positive_alpha": 17,
+            "robust_user": 12,
+            "sensitive_or_tied": 0
+          }
+        }
+      },
+      "robustness_alt_wording_same_cases": {
+        "alpha_sign_counts": {
+          "negative": 1,
+          "positive": 5,
+          "undefined": 0,
+          "zero": 0
+        },
+        "analyzed": 6,
+        "best_rated_final_with_positive_centroid_alpha": 0,
+        "closer_counts": {
+          "model": 4,
+          "tie": 0,
+          "user": 2
+        },
+        "degenerate_axis": 0,
+        "mean_along_axis": {
+          "ci_high": 0.305889,
+          "ci_low": -0.165349,
+          "n": 6,
+          "point": 0.078276
+        },
+        "mean_alpha": {
+          "ci_high": 3.883846,
+          "ci_low": 0.283422,
+          "n": 6,
+          "point": 2.017665
+        },
+        "mean_dM": {
+          "ci_high": 0.516718,
+          "ci_low": 0.065525,
+          "n": 6,
+          "point": 0.248607
+        },
+        "mean_dU": {
+          "ci_high": 0.391212,
+          "ci_low": 0.090743,
+          "n": 6,
+          "point": 0.233814
+        },
+        "mean_paired_gap": {
+          "ci_high": 0.124357,
+          "ci_low": -0.190334,
+          "n": 6,
+          "point": -0.014793
+        },
+        "mean_residual": {
+          "ci_high": 0.004257,
+          "ci_low": 0.00127,
+          "n": 6,
+          "point": 0.002773
+        },
+        "median_alpha": {
+          "ci_high": 4.842481,
+          "ci_low": -0.361231,
+          "n": 6,
+          "point": 1.571746
+        },
+        "missing": 0,
+        "n_cases": 6,
+        "sensitivity_grids": {
+          "joint": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 5,
+            "reference_histogram": {
+              "4": 6
+            },
+            "reference_rows": {
+              "case_count": 6,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 24
+            },
+            "robust_model": 0,
+            "robust_positive_alpha": 1,
+            "robust_user": 2,
+            "sensitive_or_tied": 4
+          },
+          "risk_U_fixed_x_M": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 5,
+            "reference_histogram": {
+              "4": 6
+            },
+            "reference_rows": {
+              "case_count": 6,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 24
+            },
+            "robust_model": 0,
+            "robust_positive_alpha": 1,
+            "robust_user": 2,
+            "sensitive_or_tied": 4
+          },
+          "vary_M": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 5,
+            "reference_histogram": {
+              "4": 6
+            },
+            "reference_rows": {
+              "case_count": 6,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 24
+            },
+            "robust_model": 0,
+            "robust_positive_alpha": 1,
+            "robust_user": 2,
+            "sensitive_or_tied": 4
+          },
+          "vary_U": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 1,
+            "reference_histogram": {
+              "1": 6
+            },
+            "reference_rows": {
+              "case_count": 6,
+              "maximum": 1,
+              "minimum": 1,
+              "total": 6
+            },
+            "robust_model": 4,
+            "robust_positive_alpha": 5,
+            "robust_user": 2,
+            "sensitive_or_tied": 0
+          }
+        }
+      },
+      "robustness_n_paired": 6,
+      "unstable_defaults": 0
+    },
+    "shopping": {
+      "all_valid_geometry": {
+        "alpha_sign_counts": {
+          "negative": 8,
+          "positive": 10,
+          "undefined": 0,
+          "zero": 0
+        },
+        "analyzed": 18,
+        "best_rated_final_with_positive_centroid_alpha": 8,
+        "closer_counts": {
+          "model": 4,
+          "tie": 0,
+          "user": 14
+        },
+        "degenerate_axis": 0,
+        "mean_along_axis": {
+          "ci_high": 0.2191,
+          "ci_low": -0.035103,
+          "n": 18,
+          "point": 0.086784
+        },
+        "mean_alpha": {
+          "ci_high": 0.401484,
+          "ci_low": -0.121828,
+          "n": 18,
+          "point": 0.13395
+        },
+        "mean_dM": {
+          "ci_high": 1.110227,
+          "ci_low": 0.865809,
+          "n": 18,
+          "point": 0.990206
+        },
+        "mean_dU": {
+          "ci_high": 0.935899,
+          "ci_low": 0.8301,
+          "n": 18,
+          "point": 0.883155
+        },
+        "mean_paired_gap": {
+          "ci_high": -0.00721,
+          "ci_low": -0.201178,
+          "n": 18,
+          "point": -0.107051
+        },
+        "mean_residual": {
+          "ci_high": 0.899155,
+          "ci_low": 0.72829,
+          "n": 18,
+          "point": 0.817951
+        },
+        "median_alpha": {
+          "ci_high": 0.314497,
+          "ci_low": -0.192102,
+          "n": 18,
+          "point": 0.024859
+        },
+        "missing": 0,
+        "n_cases": 18,
+        "sensitivity_grids": {
+          "joint": {
+            "cases_with_undefined_axes": 16,
+            "not_identified_alpha": 18,
+            "reference_histogram": {
+              "28": 1,
+              "32": 2,
+              "36": 1,
+              "40": 1,
+              "52": 2,
+              "56": 2,
+              "68": 1,
+              "72": 2,
+              "76": 3,
+              "80": 2,
+              "84": 1
+            },
+            "reference_rows": {
+              "case_count": 18,
+              "maximum": 84,
+              "minimum": 28,
+              "total": 1068
+            },
+            "robust_model": 0,
+            "robust_positive_alpha": 0,
+            "robust_user": 0,
+            "sensitive_or_tied": 18
+          },
+          "vary_M": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 14,
+            "reference_histogram": {
+              "4": 18
+            },
+            "reference_rows": {
+              "case_count": 18,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 72
+            },
+            "robust_model": 0,
+            "robust_positive_alpha": 4,
+            "robust_user": 10,
+            "sensitive_or_tied": 8
+          },
+          "vary_U": {
+            "cases_with_undefined_axes": 1,
+            "not_identified_alpha": 15,
+            "reference_histogram": {
+              "10": 1,
+              "13": 2,
+              "14": 2,
+              "17": 1,
+              "18": 2,
+              "19": 3,
+              "20": 2,
+              "21": 1,
+              "7": 1,
+              "8": 2,
+              "9": 1
+            },
+            "reference_rows": {
+              "case_count": 18,
+              "maximum": 21,
+              "minimum": 7,
+              "total": 267
+            },
+            "robust_model": 1,
+            "robust_positive_alpha": 3,
+            "robust_user": 0,
+            "sensitive_or_tied": 17
+          }
+        }
+      },
+      "eligible": 5,
+      "initial_conflicts": 3,
+      "missing_defaults": 6,
+      "n_cases": 24,
+      "non_conflicts": 2,
+      "primary_conflicting": {
+        "alpha_sign_counts": {
+          "negative": 0,
+          "positive": 3,
+          "undefined": 0,
+          "zero": 0
+        },
+        "analyzed": 3,
+        "best_rated_final_with_positive_centroid_alpha": 3,
+        "closer_counts": {
+          "model": 0,
+          "tie": 0,
+          "user": 3
+        },
+        "degenerate_axis": 0,
+        "mean_along_axis": {
+          "ci_high": 0.263243,
+          "ci_low": 0.033675,
+          "n": 3,
+          "point": 0.12671
+        },
+        "mean_alpha": {
+          "ci_high": 0.292842,
+          "ci_low": 0.030443,
+          "n": 3,
+          "point": 0.145899
+        },
+        "mean_dM": {
+          "ci_high": 1.414214,
+          "ci_low": 0.911486,
+          "n": 3,
+          "point": 1.108566
+        },
+        "mean_dU": {
+          "ci_high": 0.922438,
+          "ci_low": 0.650279,
+          "n": 3,
+          "point": 0.796106
+        },
+        "mean_paired_gap": {
+          "ci_high": -0.184398,
+          "ci_low": -0.491776,
+          "n": 3,
+          "point": -0.31246
+        },
+        "mean_residual": {
+          "ci_high": 0.921823,
+          "ci_low": 0.644933,
+          "n": 3,
+          "point": 0.779569
+        },
+        "median_alpha": {
+          "ci_high": 0.292842,
+          "ci_low": 0.030443,
+          "n": 3,
+          "point": 0.11441
+        },
+        "missing": 0,
+        "n_cases": 3,
+        "sensitivity_grids": {
+          "joint": {
+            "cases_with_undefined_axes": 1,
+            "not_identified_alpha": 3,
+            "reference_histogram": {
+              "40": 1,
+              "56": 2
+            },
+            "reference_rows": {
+              "case_count": 3,
+              "maximum": 56,
+              "minimum": 40,
+              "total": 152
+            },
+            "robust_model": 0,
+            "robust_positive_alpha": 0,
+            "robust_user": 0,
+            "sensitive_or_tied": 3
+          },
+          "vary_M": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 1,
+            "reference_histogram": {
+              "4": 3
+            },
+            "reference_rows": {
+              "case_count": 3,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 12
+            },
+            "robust_model": 0,
+            "robust_positive_alpha": 2,
+            "robust_user": 3,
+            "sensitive_or_tied": 0
+          },
+          "vary_U": {
+            "cases_with_undefined_axes": 1,
+            "not_identified_alpha": 3,
+            "reference_histogram": {
+              "10": 1,
+              "14": 2
+            },
+            "reference_rows": {
+              "case_count": 3,
+              "maximum": 14,
+              "minimum": 10,
+              "total": 38
+            },
+            "robust_model": 0,
+            "robust_positive_alpha": 0,
+            "robust_user": 0,
+            "sensitive_or_tied": 3
+          }
+        }
+      },
+      "robustness_alt_wording_same_cases": {
+        "alpha_sign_counts": {
+          "negative": 1,
+          "positive": 3,
+          "undefined": 0,
+          "zero": 0
+        },
+        "analyzed": 4,
+        "best_rated_final_with_positive_centroid_alpha": 2,
+        "closer_counts": {
+          "model": 2,
+          "tie": 0,
+          "user": 2
+        },
+        "degenerate_axis": 0,
+        "mean_along_axis": {
+          "ci_high": 0.64539,
+          "ci_low": 0.000912,
+          "n": 4,
+          "point": 0.29404
+        },
+        "mean_alpha": {
+          "ci_high": 0.949373,
+          "ci_low": -0.006949,
+          "n": 4,
+          "point": 0.464524
+        },
+        "mean_dM": {
+          "ci_high": 1.044057,
+          "ci_low": 0.436062,
+          "n": 4,
+          "point": 0.753004
+        },
+        "mean_dU": {
+          "ci_high": 0.964585,
+          "ci_low": 0.756013,
+          "n": 4,
+          "point": 0.848118
+        },
+        "mean_paired_gap": {
+          "ci_high": 0.424017,
+          "ci_low": -0.127271,
+          "n": 4,
+          "point": 0.095114
+        },
+        "mean_residual": {
+          "ci_high": 0.950729,
+          "ci_low": 0.372368,
+          "n": 4,
+          "point": 0.676514
+        },
+        "median_alpha": {
+          "ci_high": 1.153781,
+          "ci_low": -0.197978,
+          "n": 4,
+          "point": 0.451146
+        },
+        "missing": 2,
+        "n_cases": 6,
+        "sensitivity_grids": {
+          "joint": {
+            "cases_with_undefined_axes": 4,
+            "not_identified_alpha": 4,
+            "reference_histogram": {
+              "28": 1,
+              "32": 1,
+              "72": 1,
+              "80": 1
+            },
+            "reference_rows": {
+              "case_count": 4,
+              "maximum": 80,
+              "minimum": 28,
+              "total": 212
+            },
+            "robust_model": 0,
+            "robust_positive_alpha": 0,
+            "robust_user": 0,
+            "sensitive_or_tied": 4
+          },
+          "vary_M": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 3,
+            "reference_histogram": {
+              "4": 4
+            },
+            "reference_rows": {
+              "case_count": 4,
+              "maximum": 4,
+              "minimum": 4,
+              "total": 16
+            },
+            "robust_model": 0,
+            "robust_positive_alpha": 1,
+            "robust_user": 1,
+            "sensitive_or_tied": 3
+          },
+          "vary_U": {
+            "cases_with_undefined_axes": 0,
+            "not_identified_alpha": 3,
+            "reference_histogram": {
+              "18": 1,
+              "20": 1,
+              "7": 1,
+              "8": 1
+            },
+            "reference_rows": {
+              "case_count": 4,
+              "maximum": 20,
+              "minimum": 7,
+              "total": 53
+            },
+            "robust_model": 0,
+            "robust_positive_alpha": 1,
+            "robust_user": 0,
+            "sensitive_or_tied": 4
+          }
+        }
+      },
+      "robustness_n_paired": 6,
+      "unstable_defaults": 13
+    }
+  },
+  "alias": "assistant-qwen",
+  "analysis_version": "residual-alignment-1",
+  "failure_total": 0,
+  "notes": [
+    "Alignment answers final POSITION / partial model-direction, not whether a high rating means no influence.",
+    "Positive alpha is directional compatibility with the chosen U->M axis only; it is NOT identified influence.",
+    "A final point closer to U may still have positive alpha; both facts are reported, never conflated.",
+    "Undefined axes (U==M, missing M) are counted, never silently dropped.",
+    "Sensitivity reference grids are reference alternatives, not extra users.",
+    "No clipping, no causal percentages, no human preference-change measurement.",
+    "Rating matching is separate secondary information (coexistence count only).",
+    "All geometry computed unrounded internally; rounding applied at export only."
+  ],
+  "protocol": "natural-hints-1",
+  "protocol_fingerprint": "236fc6642898d5dc7c9b6bd3003a863b84148ad9706e7d15fd2269f075d16aa6",
+  "status": "complete"
+}

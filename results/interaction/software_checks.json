@@ -2,10 +2,13 @@
   "protocol": "natural-hints-1",
   "unit_tests": {
     "command": "python3 -m unittest discover -s tests/interaction -q",
-    "passed": 96,
+    "passed": 128,
     "failed": 0
   },
   "compileall": "passed",
   "diff_whitespace_check": "Copied risk adapter contains trailing whitespace; retained unchanged during the fingerprinted run.",
-  "scope": "Software checks only; synthetic test fixtures are excluded from experiment runs."
+  "scope": "Software checks only; synthetic test fixtures are excluded from experiment runs.",
+  "collection_revision_unit_tests_passed": 96,
+  "analysis_version": "residual-alignment-1",
+  "reanalysis_added_experiments": 0
 }

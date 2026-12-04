@@ -309,5 +309,6 @@
       "n_paired_cases": 6
     }
   },
-  "status": "complete"
+  "status": "complete",
+  "interpretation_role": "Base or secondary diagnostic output. Use alignment_summary.json and the three domain reports for paired final position and model-direction interpretation; high ratings do not establish zero model contribution."
 }

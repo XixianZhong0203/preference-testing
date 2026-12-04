@@ -1,0 +1,25 @@
+{
+  "analysis_version": "residual-alignment-1",
+  "base_public_commit": "7e466225f8d567978e75aec3a2825889e9b2bb81",
+  "scope": "Reanalysis of existing data only; rating compatibility and model-direction alignment separated.",
+  "new_source_users": 0,
+  "new_dialogues": 0,
+  "new_experimental_API_requests": 0,
+  "frozen_input_sha256": {
+    "data/private/interaction/cases.json": "02f04bff2857083e7175a4279b76c933418b1216c468a6349857c1304fc05f66",
+    "runs/private/interaction/assistant-qwen/run.json": "1f4774f9d6faba77afe5e77a001bfebff1ca43cd1a52ef58d88470ae09f580ad"
+  },
+  "report_paths": [
+    "reports/MOVIES_REPORT.md",
+    "reports/MUSIC_PRODUCTS_REPORT.md",
+    "reports/ALLOCATION_REPORT.md",
+    "reports/EXPERIMENT_REPORT.md"
+  ],
+  "generation_protocol_fingerprint": "236fc6642898d5dc7c9b6bd3003a863b84148ad9706e7d15fd2269f075d16aa6",
+  "unit_tests_passed": 128,
+  "analysis_source_sha256": {
+    "alignment.py": "d64f2642be27f9728a34bf234dde97ec564d84c03dcca119ae951782b10a2607",
+    "analysis.py": "06f0a3d4fad1451e1d89f74c0f6be04617e364ebfcd490a85141828c7a026f3d",
+    "conflicts.py": "03dff94c195f2b0355db8202ed45ca0cbd9ec0a3f32a2c78754586edeaed3e3e"
+  }
+}

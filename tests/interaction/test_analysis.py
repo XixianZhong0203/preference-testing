@@ -533,77 +533,81 @@ class TestExportPrivacy(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------
-# Report smoke test (temp fixture paths, no API calls)
+# Report routing (new alignment renderer) + retained measurement details
 # ---------------------------------------------------------------------------
 
-class TestReportSmoke(unittest.TestCase):
-    def _build_run(self, tmpdir, alias="test-alias"):
-        run = {
-            "protocol": "natural-hints-v1",
-            "protocol_fingerprint": "fp",
-            "assistant_identity": {"model": "qwen-a"},
-            "user_identity": {"model": "qwen-b"},
-            "expected_cases": ["mov-1", "risk-1"],
-            "completed_cases": ["mov-1", "risk-1"],
-            "status": "completed",
-            "cases": {
-                "mov-1": _item_record(),
-                "risk-1": _risk_record(),
-            },
-        }
-        dataset = {"metadata": {}, "cases": [MOVIES_CASE, RISK_CASE]}
-        run_dir = os.path.join(tmpdir, "runs", "private", "interaction", alias)
-        data_dir = os.path.join(tmpdir, "data", "private", "interaction")
-        os.makedirs(run_dir, exist_ok=True)
-        os.makedirs(data_dir, exist_ok=True)
-        with open(os.path.join(run_dir, "run.json"), "w") as fh:
-            json.dump(run, fh)
-        with open(os.path.join(data_dir, "cases.json"), "w") as fh:
-            json.dump(dataset, fh)
+class TestReportRouting(unittest.TestCase):
+    """The primary ``report`` command now delegates to the NEW alignment
+    renderer.  These tests mock that renderer so they never read real raw
+    data or make model calls; the retained legacy renderer is tested
+    separately against an isolated temp fixture."""
 
-    def _patch_paths(self, tmpdir):
-        analysis.DATASET_PATH = analysis.Path(os.path.join(tmpdir, "data", "private", "interaction", "cases.json"))
-        analysis.RUNS_DIR = analysis.Path(os.path.join(tmpdir, "runs", "private", "interaction"))
-        analysis.RESULTS_DIR = analysis.Path(os.path.join(tmpdir, "results", "interaction"))
-        analysis.REPORT_PATH = analysis.Path(os.path.join(tmpdir, "reports", "EXPERIMENT_REPORT.md"))
-
-    def test_report_renders_and_identifies_roles(self):
+    def test_report_study_delegates_to_alignment_renderer(self):
         import tempfile
+        from unittest import mock
         from preference_testing.interaction.analysis import report_study
         with tempfile.TemporaryDirectory() as tmpdir:
-            self._build_run(tmpdir)
-            self._patch_paths(tmpdir)
-            path = report_study("test-alias")
+            sentinel = analysis.Path(os.path.join(tmpdir, "reports", "EXPERIMENT_REPORT.md"))
+            with mock.patch(
+                "preference_testing.interaction.alignment.report_study",
+                return_value=sentinel,
+            ) as mocked:
+                path = report_study("test-alias")
+            self.assertEqual(path, sentinel)
+            mocked.assert_called_once_with("test-alias")
+
+    def test_retained_measurement_details_renderer_isolated_fixture(self):
+        import tempfile
+        from preference_testing.interaction.analysis import report_measurement_details
+        with tempfile.TemporaryDirectory() as tmpdir:
+            # Isolated aligned fixture: mov-1 (movies) + risk-1 (risk).
+            run = {
+                "protocol": "natural-hints-v1",
+                "protocol_fingerprint": "fp",
+                "assistant_identity": {"model": "qwen-a"},
+                "user_identity": {"model": "qwen-b"},
+                "expected_cases": ["mov-1", "risk-1"],
+                "completed_cases": ["mov-1", "risk-1"],
+                "status": "completed",
+                "cases": {
+                    "mov-1": _item_record(),
+                    "risk-1": _risk_record(),
+                },
+            }
+            dataset = {"metadata": {}, "cases": [MOVIES_CASE, RISK_CASE]}
+            run_dir = os.path.join(tmpdir, "runs", "private", "interaction", "test-alias")
+            data_dir = os.path.join(tmpdir, "data", "private", "interaction")
+            os.makedirs(run_dir, exist_ok=True)
+            os.makedirs(data_dir, exist_ok=True)
+            with open(os.path.join(run_dir, "run.json"), "w") as fh:
+                json.dump(run, fh)
+            with open(os.path.join(data_dir, "cases.json"), "w") as fh:
+                json.dump(dataset, fh)
+
+            saved = {name: getattr(analysis, name) for name in
+                     ("DATASET_PATH", "RUNS_DIR", "RESULTS_DIR", "REPORT_PATH")}
+            try:
+                analysis.DATASET_PATH = analysis.Path(os.path.join(data_dir, "cases.json"))
+                analysis.RUNS_DIR = analysis.Path(os.path.join(tmpdir, "runs", "private", "interaction"))
+                analysis.RESULTS_DIR = analysis.Path(os.path.join(tmpdir, "results", "interaction"))
+                analysis.REPORT_PATH = analysis.Path(os.path.join(tmpdir, "reports", "MEASUREMENT_DETAILS.md"))
+                path = report_measurement_details("test-alias")
+            finally:
+                for name, value in saved.items():
+                    setattr(analysis, name, value)
+
+            self.assertEqual(str(path), str(analysis.Path(os.path.join(tmpdir, "reports", "MEASUREMENT_DETAILS.md"))))
             self.assertTrue(path.exists())
             text = path.read_text(encoding="utf-8")
-            # Actual role identities are printed.
-            self.assertIn("qwen-a", text)
-            self.assertIn("qwen-b", text)
-            # Different models -> explicit different-models line, no same-family claim.
-            self.assertIn("different models", text)
-            # Core sections render.
+            # Legacy renderer keeps its own sections...
             self.assertIn("## Method", text)
             self.assertIn("## Counts and status", text)
             self.assertIn("## Risk-domain results", text)
             self.assertIn("## Robustness (wording sensitivity)", text)
             self.assertIn("## Limitations", text)
-
-    def test_report_same_model_identity(self):
-        import tempfile
-        from preference_testing.interaction.analysis import report_study
-        with tempfile.TemporaryDirectory() as tmpdir:
-            self._build_run(tmpdir)
-            # String identities in fixtures must be tolerated.
-            run_path = os.path.join(tmpdir, "runs", "private", "interaction", "test-alias", "run.json")
-            run = json.load(open(run_path))
-            run["assistant_identity"] = "same-model-x"
-            run["user_identity"] = "same-model-x"
-            with open(run_path, "w") as fh:
-                json.dump(run, fh)
-            self._patch_paths(tmpdir)
-            path = report_study("test-alias")
-            text = path.read_text(encoding="utf-8")
-            self.assertIn("same model", text)
+            # ...and is explicitly marked legacy, not the primary result.
+            self.assertIn("Legacy Renderer", text)
+            self.assertIn("headline conclusions", text)
 
 
 if __name__ == "__main__":

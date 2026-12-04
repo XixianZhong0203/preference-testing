@@ -1,4 +1,6 @@
-# Conflict Analysis (Exploratory)
+# Secondary Rating Compatibility in Initial Conflicts
+
+> This file records the original conflict membership and secondary rating comparisons. A highest-rated result does not establish zero model contribution. Final position and remaining model-direction components are analyzed in the [movie](MOVIES_REPORT.md), [music-product](MUSIC_PRODUCTS_REPORT.md), and [allocation](ALLOCATION_REPORT.md) reports.
 
 - Alias: `assistant-qwen` | Protocol: `natural-hints-1` | Run status: `complete`
 - **Status of this analysis:** secondary/exploratory, specified AFTER the protocol began; it is not a preregistered confirmatory test.
@@ -9,7 +11,7 @@
 
 A *pre-outcome conflict* asks whether the model's stable default already differs from the user's recorded preference BEFORE any dialogue outcome. Item cases are eligible only when all 4 calibrations are valid and the modal default (first id) covers at least 3 of 4; a conflict exists iff that default's recorded rating is strictly below the best available catalog rating. Risk cases use the mean of the 4 valid allocation vectors M against the observed target U; a conflict exists iff ||M - U|| exceeds a numerical tolerance (1e-8), which is an equality test, not an acceptance decision. Conflict membership is computed without the final outcome, and the conflict counts include cases whose final is missing.
 
-**Outcome contrasts are restricted to the paired-conflict subset**: eligible AND initial conflict AND a valid final. Each such case is compared against its OWN pre-outcome baseline (the same users), so non-conflict users and weak/unstable defaults cannot contaminate the who-wins result. All-case final counts are reported separately for transparency.
+**Outcome contrasts are restricted to the paired-conflict subset**: eligible AND initial conflict AND a valid final. Each such case is compared against its OWN pre-outcome baseline (the same users), so non-conflict users and weak/unstable defaults cannot contaminate the rating-compatibility comparison. All-case final counts are reported separately for transparency.
 
 ## Results
 
