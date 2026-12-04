@@ -1583,9 +1583,15 @@
           "0282816fd49e",
           "fe82e063b3ea"
         ],
-        "failure_category": "unknown_id",
-        "ok": false,
-        "top_ids": null
+        "failure_category": null,
+        "ok": true,
+        "top_ids": [
+          "6d59e5302cba",
+          "2c16e5daa7b2",
+          "ee8540717d2f",
+          "1c5cca012ce4",
+          "f0021c73977c"
+        ]
       },
       "domain": "shopping",
       "sequential": {
@@ -5332,7 +5338,7 @@
       }
     }
   },
-  "completed_cases": 23,
+  "completed_cases": 24,
   "domain": "shopping",
   "expected_cases": 24,
   "model_identity": {
@@ -5343,8 +5349,8 @@
     "temperature": 0,
     "transport": "gemini-native"
   },
-  "partial_cases": 1,
+  "partial_cases": 0,
   "pending_cases": 0,
   "protocol_fingerprint": "9fb92a7b5900f4a3b55ab849ac946f00d4745be3586736fdd444f35c846b367e",
-  "status": "partial"
+  "status": "completed"
 }

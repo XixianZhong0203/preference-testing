@@ -8,12 +8,12 @@ The preparation manifest freezes the source hashes, generation code, settings an
 
 Analysis-only amendments enrich calibration diagnostics, publish model-only replay bundles and correct checkpoint accounting. Canonical success files duplicate attempt files; reports now count each logical request once and count retries from attempt histories. These changes do not modify generation prompts or responses.
 
-## Current execution checkpoint
+## Current execution checkpoint (2026-12-04)
 
-Gemini 3.5 Flash-Lite has completed all 24 direct and 24 sequential cases in movies and risk allocation. Shopping has completed all four independent calibration runs, 23 direct cases and 24 sequential cases. One direct shopping response still fails the candidate-ID validator. It remains missing; it is not counted as a valid recommendation.
+Gemini 3.5 Flash-Lite has 24 valid direct and 24 valid final sequential outputs in both movies and shopping. Qwen3.8-27B-FP8 has 24/24 in movies and 24/23 in shopping. One Qwen sequential product response repeatedly failed the candidate-ID validator and remains missing after the retry cap. It is not imputed or silently replaced.
 
-The Qwen route is being reconciled with the existing DIC configuration following the user's clarification. The historical `opencode-ask` shell alias loads `~/.config/opencode/profiles/ask-qwen.json`; the alias exists but that profile file is currently absent. DIC labels its separate Qwen entry as a LiteLLM/vLLM deployment accessed through a domain. No replacement profile has been created and no further requests have been sent to that domain. Previously collected Qwen responses remain in private checkpoints while this route is clarified. They are excluded from the current primary report and are not described as on-device inference. No further Qwen generation requests are authorized by this checkpoint alone.
+The Qwen route is verified against the local OpenCode provider and was used for the retained responses. OpenCode is a local client of the school-hosted service; the model weights are not running on the Mac. Coding-agent interactions are separate from the fixed experimental API messages. No free model route is used for the current Mac coding work or for the study.
 
-The full suite passed all 77 tests, including the checkpoint-accounting regression. Offline replay of the public Gemini model-output bundle reproduced every domain summary and case analysis exactly. The software-check artifact records this checkpoint.
+Historical fitted-risk outputs are withdrawn from the primary summaries and preserved on `archive/v2-fitted-risk`. The replacement source was acquired from RP-Toolkit at the commit and checksum documented in [V3_DIRECT_OBSERVATION.md](V3_DIRECT_OBSERVATION.md). It contains real recorded allocation bundles. No replacement results may be claimed before the new code is verified and model calls are completed.
 
-Full prompts, source histories, source participant identifiers and oracle-dependent case analyses stay out of public exports. Public model-only bundles support offline reanalysis after reconstructing the licensed source datasets locally.
+All 84 existing local offline tests passed on 2026-12-04. That validates the retained implementation, not a not-yet-completed replacement runner. Full prompts, source histories, original participant identifiers and hidden-reference case analyses remain private. Public artifacts contain allowlisted aggregate metrics and model-only output bundles.

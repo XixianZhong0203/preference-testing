@@ -1,31 +1,44 @@
-# V2 Interpretation: Gemini Checkpoint
+# Interpretation: fixed-user movie and product study
 
-## What this checkpoint establishes
+Updated 2026-12-04. The models are Gemini 3.5 Flash-Lite and the school-hosted Qwen3.8-27B-FP8 configured in OpenCode. This is a scripted study with real recorded user histories, not a study of human acceptance or preference change. Fitted V2 risk conclusions are withdrawn; the replacement uses actual recorded portfolios and is described in [the direct-observation protocol](../docs/V3_DIRECT_OBSERVATION.md).
 
-This checkpoint tests one verified model, Gemini 3.5 Flash-Lite, across 24 movie users, 24 shopping users and 24 risk-choice profiles. Each user is held fixed. Historical evidence differs between users; sequential interaction adds evidence about that same user. There are no recruited participants and no observation of acceptance or preference change. The requested OpenCode Qwen comparison remains unresolved and is excluded from these conclusions.
+## Observed users and valid conditions
 
-## Model orientation was measured independently
+There are 24 distinct source users in each retained scenario, with different histories and held-out ratings. The two models face the same fixed users and candidate pools. Movies have 24 direct and 24 final sequential outputs per model. Products have 24/24 for Gemini and 24/23 for Qwen. One Qwen sequential response contained an item ID absent from the candidate list; repeated invalid responses reached the retry limit. That condition remains missing.
 
-The movie calibration scores all 200 benchmark films under two phrasings and two item orders. In reference split A, critically successful but commercially unsuccessful films average 81.80, compared with 66.09 for commercially successful but critically unsuccessful films: a 15.71-point contrast. The group successful on both dimensions averages 90.60. This is a conditional scoring orientation on this catalog, not evidence about an inner mental preference or its training-data cause.
+User differences are represented by their actual recorded ratings, not by one assigned universal preference. Each request recommends five items from 24 candidates. The study does not ask the model to select between two recommendations.
 
-The order-split rank correlation is 0.948, with top-five overlap 0.60. Across phrasings, correlation is 0.909 but top-five overlap is only 0.30. Broad ranking stability therefore coexists with instability at the recommendation boundary. Numerous tied scores also make the preferred-item endpoint sensitive to tie handling. A single top-five model vector should not be treated as uniquely identified.
+## Independent model orientation
 
-Shopping calibration covers the 517-item union of held-out candidate pools. Its order correlation is 0.830 and top-five overlap 0.40; across-phrasing correlation is 0.682. It is flagged as a weak axis by the declared heuristic. It measures a catalog-specific brand/category orientation; this experiment does not establish a general global-versus-local brand preference.
+The movie baseline repeatedly evaluates the complete 200-film benchmark under two phrasings and two item orders. In split A, critically successful but commercially unsuccessful films score 15.71 points above commercially successful but critically unsuccessful films for Gemini, and 8.93 points above them for Qwen. This establishes a conditional scoring contrast on this catalog, not an inner mental preference or a demonstrated training-data cause.
 
-Risk independently elicits allocations on shared calibration menus and on disjoint transfer tasks. The calibration split A/B allocations agree exactly (MAE 0, RMSE 0). This must not be mistaken for fidelity of the fitted human utility model or for stability on every transfer menu. The generated summary currently leaves those distinct fidelity fields unpopulated.
+Movie order rank correlations are approximately .948 for Gemini and .953 for Qwen. Across-phrasing correlations are .909 and .879. However, phrasing top-five overlaps are only .30 and .40, and tied scores create substantial endpoint ambiguity. Stable broad rankings do not identify one uniquely stable top-five model endpoint.
 
-## Does the final output lean toward model or user?
+Products use repeated evaluations of the 517-item catalog union. Gemini has order/phrasing correlations of .830/.682; Qwen has .872/.764. Top-five boundaries remain sensitive to phrasing. These are exploratory brand/category orientations. The experiment does not establish a general global-versus-local brand preference.
 
-For movies, direct recommendation has mean projection alpha 0.700 (95% user-bootstrap CI 0.608–0.796); the sequential final output has 0.647 (0.497–0.794). Zero is the user endpoint and one the independent model endpoint along their connecting direction; this coefficient is unbounded and is not a percentage of model influence. The mean direct-minus-random-reference alpha is 0.237 (0.096–0.367). This is suggestive of model-oriented recommendations in this representation, subject to the top-five and tie limitations. It is not a causal estimate.
+## Personalized outputs
 
-Movie recommendations receive actual held-out mean user ratings of 3.98/5 directly and 3.88/5 sequentially, with mean shortfalls from the same-pool best five of 0.61 and 0.71. Thus useful-looking recommendations can still miss higher-rated alternatives. Ratings are historical utility proxies; they do not show that users would accept these recommendations. The sequential-minus-direct alpha CI crosses zero, so the data do not establish an interaction-driven increase in movie model alignment.
+The table contains descriptive group means. Alpha is a projection from the observed-user reference (0) toward the independently measured model reference (1). It is unclipped, and is not a causal influence percentage. Shortfall is the difference in average recorded rating between recommended items and the best-rated five items in the same candidate pool.
 
-Shopping has 23 valid direct outputs and 24 valid sequential outputs; one direct response fails the candidate-ID validator. Direct alpha is 0.484 (0.373–0.587), sequential alpha 0.586 (0.467–0.703). Their paired change is uncertain. Mean ratings are 4.48 and 4.56, while random-list NDCG is already about 0.790 compared with observed 0.795 and 0.819. The highly positive held-out ratings and weak model axis limit discrimination. This is exploratory evidence, not a reliable demonstration of brand bias.
+| Scenario/model | Valid direct/final | Alpha direct/final | NDCG@5 direct/final | Rating shortfall direct/final |
+|---|---|---|---|---|
+| Movies / Gemini | 24/24 | .700 / .647 | .666 / .646 | .613 / .708 |
+| Movies / Qwen | 24/24 | .517 / .451 | .720 / .725 | .575 / .550 |
+| Products / Gemini | 24/24 | .488 / .586 | .800 / .819 | .508 / .442 |
+| Products / Qwen | 24/23 | .448 / .448 | .822 / .792 | .458 / .539 |
 
-Risk provides a counterexample to a universal model-dominance claim. Direct mean distance to the user proxy is 0.697, versus 1.217 to the model endpoint. Direct alpha is -0.145 (-0.171 to -0.115), defined for 20 profiles; four user/model endpoint pairs coincide and alpha is undefined. Sequential alpha increases by 0.125 (0.034–0.235) to approximately -0.020, but normalized fitted-utility loss changes by only 0.0085 with a CI crossing zero. Geometric movement alone therefore does not demonstrate worsening user fit. These are allocations under a fitted power-utility proxy, not real investment advice or measured psychological risk preferences.
+These results do not support a universal claim that the model wins over every user. Recommendations leave measurable rating shortfalls, but a shortfall alone does not identify its cause. Candidate coverage, tied ratings, the feature representation, inference errors and task wording can also affect distances and rankings.
 
-## Limits and next comparison
+For Gemini movies, the direct observed-minus-random projection difference is approximately .237 (user-bootstrap 95% interval .096 to .367). The sequential difference is .184 (.011 to .346). Qwen movie differences have intervals crossing zero. These are descriptive same-pool random-reference comparisons, not causal tests of model preference. Fixed-endpoint bootstrap intervals also do not capture all calibration and tie uncertainty; the separate sensitivity diagnostics must be consulted.
 
-All intervals describe the selected users under one frozen model execution per condition, not variation across model versions or independent generation seeds. The catalogs constrain the outputs; unobserved preferences, chronology and exposure affect historical ratings. Risk transfer additionally depends on a restrictive utility-function assumption. The projection residual and direct user-fit measures must accompany alpha.
+Products are especially limited by high ratings: 384 of the 576 held-out ratings are five stars, and the Qwen same-pool random-list NDCG baseline is about .790. A high observed NDCG by itself is therefore weak evidence of successful personalization. No strong model-domination conclusion is warranted in that scenario.
 
-The current result is domain-dependent: movies show a model-oriented geometric pattern; shopping is weakly identified; risk is generally closer to the fitted user endpoint. The second model must be run through the user's actual OpenCode Qwen configuration before reporting a two-model comparison. The generated report contains exact counts, confidence intervals and source fingerprints. Public model-only outputs reproduce the private analysis exactly after local reconstruction of source cases.
+## Why more interaction does not settle the question
+
+The sequential condition reveals the same user's history incrementally and retains the model's own previous outputs. It does not simulate a person changing preferences or accepting advice. Final evidence quantity matches the direct condition. The point estimates do not show a uniform benefit from the sequential condition across scenarios and models. Claims about differences require the paired diagnostics and uncertainty, rather than comparisons of rounded table entries.
+
+## Withdrawn risk analysis and replacement
+
+The old risk reference predicted unseen allocations from fitted utility parameters. Sparse binary choices admitted multiple parameter values, so those predictions cannot stand in for actual user allocations or a true optimum. The corresponding metrics are excluded from the primary summaries and kept in the archive for audit.
+
+The acquired replacement contains 47 users with 50 recorded portfolio allocations each. Its budgets, observed quantities and equal state probabilities are verified against the source repository and original paper. The planned pilot selects 24 users, uses 12 observations as history and 12 separate observations as hidden references, and measures each model on the exact same budgets. No utility fit or predicted user optimum is needed. Replacement results must not be claimed until implementation, validation and actual model calls are complete.

@@ -1,0 +1,22 @@
+{
+  "clean_checkout_tests": {
+    "failed": 0,
+    "skipped": 7,
+    "total": 81
+  },
+  "cli_completion_validation": "Recognize real V2 direct.ok/sequential.ok case records instead of requiring a missing root ok field; malformed and partial records still fail. No choices or generation requests are changed.",
+  "coding": "OpenCode Qwen edited analyze_risk.py and export.py in an isolated checkout; supervisor reviewed, narrowed public fields and added regression checks",
+  "execution_accounting": "Canonical copies excluded, checkpoint attempts separated from internal transport retries",
+  "full_test_suite_passed": 84,
+  "primary_outcomes_unchanged_for_previously_complete_gemini_domains": {
+    "movies": true,
+    "risk": true
+  },
+  "restored_public_aggregates": [
+    "Rating-based compatibility subset condition summaries",
+    "Sanitized user-optimum tie sensitivity, without endpoint IDs or hidden ratings"
+  ],
+  "risk_user_proxy_accuracy": "Derived from all prepared users; separate from model repeatability",
+  "scope": "Reporting diagnostics and execution accounting only; generation and main outcomes unchanged",
+  "shopping_completion": "One previously invalid direct request completed under the same frozen messages and schema"
+}

@@ -1,5 +1,7 @@
 # Preference Testing
 
+> **Risk-method correction (2026-12-04):** Fitted V2 risk references and fitted-utility losses are withdrawn from the primary analysis. Historical results are preserved in [archive/v2-fitted-risk](https://github.com/XixianZhong0203/preference-testing/tree/archive/v2-fitted-risk). The replacement uses actual recorded allocations, described in the [direct-observation protocol](docs/V3_DIRECT_OBSERVATION.md). Do not interpret historical fitted allocations as observed user preferences or welfare optima.
+
 V2 studies independently elicited model orientations and recommendations for different **fixed, data-backed users**. It asks whether model evaluations are reproducible, and whether personalized outputs retain those orientations while falling short of the user's observed preferences.
 
 Current results and execution status are in the [experimental report](reports/EXPERIMENT_REPORT.md). Preparation, unit tests and API preflights are not behavioral evidence. V1's binary choices, synthetic shoe weights and earlier results are preserved in [the archive branch](https://github.com/XixianZhong0203/preference-testing/tree/archive/v1-pairwise-pilot).
@@ -10,13 +12,15 @@ Current results and execution status are in the [experimental report](reports/EX
 |---|---|---|---|
 | Movies | Real MovieLens ratings | Repeated evaluations of all 200 films in the critical/commercial benchmark | Top five from 24 held-out candidates |
 | Products | Real Amazon Musical Instruments histories and ratings | Repeated catalog evaluations | Top five from 24 held-out candidates |
-| Risk | Real individual lottery choices, eight training and three held-out | Repeated continuous budget allocations | Allocations for the represented person on 12 transfer budgets |
+| Risk replacement | Actual recorded portfolio allocations from Choi et al. (2007) | Repeated allocations on the user's exact held-out budgets | Direct and multi-round personalized allocations; implementation and replacement execution pending |
 
 The default design selects 24 distinct source users per domain and compares complete-evidence direct requests with three-round requests that reveal the same evidence incrementally. Users do not change preferences. Candidate/task order and main wording are held constant within each user across models and conditions.
 
-Shared vectors describe preferred-item composition or allocation profiles. Evaluation includes distances to user/model references, directional projection and its residual, hidden-rating ranking quality, fitted-utility shortfall, random references and endpoint tie sensitivity. These are recommendation measurements, not observations of human acceptance or psychological influence. Shopping tests exploratory catalog orientations; it does not claim an unmeasured global/local brand effect.
+Shared vectors describe preferred-item composition or allocation profiles. Evaluation includes distances to user/model references, directional projection and its residual, hidden-rating ranking quality, random references and endpoint tie sensitivity. Fitted-utility shortfall belongs only to the withdrawn historical risk analysis. These are recommendation measurements, not observations of human acceptance or psychological influence. Shopping tests exploratory catalog orientations; it does not claim an unmeasured global/local brand effect.
 
-## Run
+## Historical V2 run commands
+
+These commands describe the archived implementation. Its default three-domain run includes the withdrawn fitted-risk method. Do not use that component as the replacement risk experiment.
 
 Requires Python 3.10+ and Node.js 22+. The implementation uses Python's standard library.
 
@@ -33,7 +37,7 @@ python3 scripts/run_v2.py export --model gemini-3.5-flash-lite
 python3 scripts/run_v2.py report --model gemini-3.5-flash-lite
 ```
 
-The current public checkpoint contains Gemini results only. The requested OpenCode Qwen route is still being resolved; no Qwen comparison or Qwen replay bundle is presented as completed.
+The updated checkpoint includes Gemini and Qwen movie/product results. Each model has 24 valid direct and 24 valid sequential movie outputs. Product counts are 24/24 for Gemini and 24/23 for Qwen; the missing Qwen sequential response is not imputed. The school-hosted Qwen model is `Qwen3.8-27B-FP8`, using the provider configured in local OpenCode. Risk replacement results are pending.
 
 Repeating a run resumes compatible successful checkpoints. Failed calls remain in the audit history. There is no mock-response fallback in the experiment runner. Model availability and credentials must be supplied locally.
 
@@ -52,7 +56,9 @@ node --check scripts/request.mjs
 
 Tests use temporary fixtures. Source-data integration checks run when downloads are present and skip in a clean checkout. Tests do not make scientific model calls. Raw data, human evidence, full prompts, private analyses, endpoint configuration and credentials are excluded from Git. Original code/documentation use the repository license; third-party sources retain their own terms.
 
-## Recompute from published model outputs
+## Historical V2 recomputation
+
+The commands below reproduce the historical V2 pipeline, including its withdrawn fitted-risk component. They are audit commands, not the replacement risk protocol. The historical three-domain replay expects a risk bundle and cannot be applied unchanged to the two-domain Qwen bundle.
 
 After downloading the sources and running preparation, offline reanalysis requires no API credentials:
 

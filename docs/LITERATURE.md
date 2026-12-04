@@ -1,5 +1,7 @@
 # Literature-to-experiment mapping
 
+> **2026-12-04 amendment:** The table describes the historical V2 implementation. Its fitted power-utility reference and proxy-fidelity analysis are withdrawn from current primary conclusions. The replacement uses Choi et al. (2007) recorded allocations without parameter fitting; see [the replacement protocol](V3_DIRECT_OBSERVATION.md). Literature supports testing a behavioral orientation, not assuming it for a new model version.
+
 | Work | What it contributes | What V2 actually tests |
 |---|---|---|
 | Jee and Shaw (2026), [Critical Acclaim Orientation in Large Language Models](https://arxiv.org/abs/2608.06955) | Extensive film preference elicitation, critical-acclaim orientation and robustness checks; evaluative and recommendation contexts can differ | Repeated multi-item evaluations over their 200-film benchmark, followed by personalized top-five recommendation. This is an adaptation, not a Bradley–Terry replication. |

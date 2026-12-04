@@ -1,0 +1,10 @@
+{
+  "alias": "qwen-opencode",
+  "files": [
+    "movies_results.json",
+    "shopping_results.json"
+  ],
+  "kind": "model_outputs_only",
+  "policy": "V2 movies and shopping only; no raw human evidence, source participant IDs or hidden ratings.",
+  "risk_status": "withdrawn_fitted_reference"
+}

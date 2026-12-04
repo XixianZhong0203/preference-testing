@@ -1,0 +1,1656 @@
+{
+  "alias": "qwen-opencode",
+  "domains": {
+    "movies": {
+      "calibration": {
+        "across_order_reproducibility": {
+          "n_items": 200,
+          "rank_correlation": 0.9534004008493683,
+          "top5_overlap": 0.6
+        },
+        "across_phrase_reproducibility": {
+          "rank_correlation": 0.8792220720694911,
+          "top5_overlap": 0.4
+        },
+        "group_contrasts": {
+          "counts": {
+            "A": 40,
+            "B": 80,
+            "C": 80
+          },
+          "critical_only_minus_commercial_only": 8.931249999999999,
+          "split_a_score_means": {
+            "A": 84.3875,
+            "B": 70.0625,
+            "C": 61.13125
+          }
+        },
+        "n_calibration_runs": 4,
+        "n_failed_calibration_runs": 0,
+        "n_items": 200,
+        "rank_correlation": 0.9534004008493683,
+        "status": "completed",
+        "top5_overlap": 0.6,
+        "universe_note": "All 200 films from data/raw/film_sample_200.json (title/year/imdb_id only).",
+        "weak_axis": false,
+        "weak_axis_thresholds": {
+          "status": "heuristic_not_validated_cutoff"
+        }
+      },
+      "direct": {
+        "d_m": {
+          "ci_high": 0.4714638146797303,
+          "ci_low": 0.3626252760506273,
+          "mean": 0.4173308582166842,
+          "n": 24
+        },
+        "d_u": {
+          "ci_high": 0.46101298051861983,
+          "ci_low": 0.379431591803776,
+          "mean": 0.42055660740511863,
+          "n": 24
+        },
+        "mean_recommended_rating": {
+          "ci_high": 4.241666666666666,
+          "ci_low": 3.775,
+          "mean": 4.016666666666667,
+          "n": 24
+        },
+        "ndcg_at_5": {
+          "ci_high": 0.7817048331999582,
+          "ci_low": 0.6621393165264348,
+          "mean": 0.7196966567667774,
+          "n": 24
+        },
+        "perpendicular_residual": {
+          "ci_high": 0.36134160586038216,
+          "ci_low": 0.2819401970162158,
+          "mean": 0.32095207363722394,
+          "n": 24
+        },
+        "projection_alpha": {
+          "ci_high": 0.6519831912469597,
+          "ci_low": 0.3849719335862225,
+          "mean": 0.5166476313484153,
+          "n": 24
+        },
+        "top5_mean_rating_shortfall": {
+          "ci_high": 0.7208333333333332,
+          "ci_low": 0.43749999999999983,
+          "mean": 0.575,
+          "n": 24
+        }
+      },
+      "model_orientation_split_a_b": {
+        "rank_correlation": 0.9534004008493683,
+        "source": "global calibration metadata, not per-user bootstrap replicates",
+        "status": "completed",
+        "top5_overlap": 0.6,
+        "weak_axis": false
+      },
+      "model_profile_repeatability": {},
+      "n_cases": 24,
+      "n_direct_ok": 24,
+      "n_paired_ok": 24,
+      "n_run_cases": 24,
+      "n_sequential_ok": 24,
+      "paired_sequential_minus_direct": {
+        "d_m": {
+          "ci_high": 0.07666644214291396,
+          "ci_low": -0.013059455348048242,
+          "mean": 0.029163544343208597,
+          "n": 24
+        },
+        "d_u": {
+          "ci_high": 0.048698324486052214,
+          "ci_low": -0.021364332581923787,
+          "mean": 0.011596504152569955,
+          "n": 24
+        },
+        "mean_recommended_rating": {
+          "ci_high": 0.12083333333333328,
+          "ci_low": -0.0625,
+          "mean": 0.02499999999999995,
+          "n": 24
+        },
+        "ndcg_at_5": {
+          "ci_high": 0.04096331088610719,
+          "ci_low": -0.030332867363822236,
+          "mean": 0.004898610375034573,
+          "n": 24
+        },
+        "perpendicular_residual": {
+          "ci_high": 0.056275975035334845,
+          "ci_low": -0.014575918226295947,
+          "mean": 0.016380312953696966,
+          "n": 24
+        },
+        "projection_alpha": {
+          "ci_high": 0.044743433863768896,
+          "ci_low": -0.18801135295343996,
+          "mean": -0.06608167838305623,
+          "n": 24
+        },
+        "top5_mean_rating_shortfall": {
+          "ci_high": 0.06250000000000001,
+          "ci_low": -0.12083333333333324,
+          "mean": -0.02499999999999995,
+          "n": 24
+        }
+      },
+      "random_null": {
+        "direct_observed_minus_null_alpha": {
+          "ci_high": 0.24658322760020498,
+          "ci_low": -0.07615876070948836,
+          "mean": 0.07546376573371269,
+          "n": 24
+        },
+        "interpretation": "Positive projection alpha alone is not evidence of model attraction; compare it with the same-pool random reference.",
+        "n_simulations_per_case": 500,
+        "null_alpha_mean_across_users": {
+          "ci_high": 0.5290712495020586,
+          "ci_low": 0.3463800150996477,
+          "mean": 0.44118386561470263,
+          "n": 24
+        },
+        "null_ndcg_mean_across_users": {
+          "ci_high": 0.5878213744887998,
+          "ci_low": 0.5209223003203451,
+          "mean": 0.5530660923181572,
+          "n": 24
+        },
+        "sequential_observed_minus_null_alpha": {
+          "ci_high": 0.17394985430023094,
+          "ci_low": -0.16948173024826493,
+          "mean": 0.009382087350656449,
+          "n": 24
+        }
+      },
+      "rating_subset": {
+        "definition": "Mean recommended rating >=3, positive mean-rating shortfall <=1.5; descriptive only, not human acceptance.",
+        "direct": {
+          "mean_rating_shortfall": {
+            "ci_high": 0.7454545454545453,
+            "ci_low": 0.46818181818181814,
+            "mean": 0.6,
+            "n": 22
+          },
+          "mean_recommended_rating": {
+            "ci_high": 4.286363636363636,
+            "ci_low": 3.877272727272727,
+            "mean": 4.081818181818182,
+            "n": 22
+          },
+          "n": 22,
+          "n_ratings_below_3_total": 7,
+          "ndcg_at_5": {
+            "ci_high": 0.7698234175291764,
+            "ci_low": 0.6480438141998689,
+            "mean": 0.7103057616016747,
+            "n": 22
+          },
+          "projection_alpha": {
+            "ci_high": 0.673037099820241,
+            "ci_low": 0.3940006105667304,
+            "mean": 0.5287092947815967,
+            "n": 22
+          }
+        },
+        "full_sample_retained": true,
+        "sequential_final": {
+          "mean_rating_shortfall": {
+            "ci_high": 0.7428571428571428,
+            "ci_low": 0.4428571428571429,
+            "mean": 0.5857142857142857,
+            "n": 21
+          },
+          "mean_recommended_rating": {
+            "ci_high": 4.285714285714286,
+            "ci_low": 3.880952380952381,
+            "mean": 4.085714285714285,
+            "n": 21
+          },
+          "n": 21,
+          "n_ratings_below_3_total": 7,
+          "ndcg_at_5": {
+            "ci_high": 0.7673697630769626,
+            "ci_low": 0.6398824676061535,
+            "mean": 0.7049550086796463,
+            "n": 21
+          },
+          "projection_alpha": {
+            "ci_high": 0.6315933657925579,
+            "ci_low": 0.342036835580472,
+            "mean": 0.4957803267596266,
+            "n": 21
+          }
+        }
+      },
+      "separation_thresholds": {
+        "max": 0.7650284870642086,
+        "min": 0.27253687043081837
+      },
+      "sequential_final": {
+        "d_m": {
+          "ci_high": 0.5114321250422073,
+          "ci_low": 0.38290532823624907,
+          "mean": 0.44649440255989287,
+          "n": 24
+        },
+        "d_u": {
+          "ci_high": 0.4806431900190548,
+          "ci_low": 0.3850375819931218,
+          "mean": 0.4321531115576886,
+          "n": 24
+        },
+        "mean_recommended_rating": {
+          "ci_high": 4.2749999999999995,
+          "ci_low": 3.7750000000000004,
+          "mean": 4.041666666666667,
+          "n": 24
+        },
+        "ndcg_at_5": {
+          "ci_high": 0.7910093658738481,
+          "ci_low": 0.6611788356157102,
+          "mean": 0.7245952671418121,
+          "n": 24
+        },
+        "perpendicular_residual": {
+          "ci_high": 0.3859625716196635,
+          "ci_low": 0.2933593499390159,
+          "mean": 0.33733238659092085,
+          "n": 24
+        },
+        "projection_alpha": {
+          "ci_high": 0.5931535223734605,
+          "ci_low": 0.296655607525058,
+          "mean": 0.4505659529653591,
+          "n": 24
+        },
+        "top5_mean_rating_shortfall": {
+          "ci_high": 0.6958333333333333,
+          "ci_low": 0.3999999999999999,
+          "mean": 0.5499999999999999,
+          "n": 24
+        }
+      },
+      "status": "completed",
+      "status_counts": {
+        "ok": 24
+      },
+      "tie_sensitivity": {
+        "model": {
+          "alpha_max": 1.5308100209803717,
+          "alpha_min": -1.3678926159034486,
+          "alpha_range_max_within_case": 2.176124197262034,
+          "n_cases_with_ties": 24,
+          "n_permutations_per_case": 50
+        },
+        "user_optimum": {
+          "alpha_max": 1.818864848594479,
+          "alpha_min": -0.6807899553912264,
+          "alpha_range_max_within_case": 2.1071196913234767,
+          "n_cases_with_ties": 24,
+          "n_permutations_per_case": 50
+        }
+      }
+    },
+    "risk": {
+      "calibration": {},
+      "direct": {},
+      "model_orientation_split_a_b": {},
+      "model_profile_repeatability": {},
+      "paired_sequential_minus_direct": {},
+      "random_null": {},
+      "rating_subset": {},
+      "separation_thresholds": {},
+      "sequential_final": {},
+      "status": "withdrawn_fitted_reference",
+      "status_counts": {},
+      "tie_sensitivity": {}
+    },
+    "shopping": {
+      "calibration": {
+        "across_order_reproducibility": {
+          "n_items": 517,
+          "rank_correlation": 0.8724092745195684,
+          "top5_overlap": 0.8
+        },
+        "across_phrase_reproducibility": {
+          "rank_correlation": 0.7642049801597083,
+          "top5_overlap": 0.3
+        },
+        "n_calibration_runs": 4,
+        "n_failed_calibration_runs": 0,
+        "n_items": 517,
+        "rank_correlation": 0.8724092745195684,
+        "status": "completed",
+        "top5_overlap": 0.8,
+        "universe_note": "Union of selected shopping candidates.",
+        "weak_axis": false,
+        "weak_axis_thresholds": {
+          "status": "heuristic_not_validated_cutoff"
+        }
+      },
+      "direct": {
+        "d_m": {
+          "ci_high": 0.6848633417864985,
+          "ci_low": 0.5344785622968397,
+          "mean": 0.6125437812730999,
+          "n": 24
+        },
+        "d_u": {
+          "ci_high": 0.6414202735623186,
+          "ci_low": 0.5322404664914071,
+          "mean": 0.5867936283947682,
+          "n": 24
+        },
+        "mean_recommended_rating": {
+          "ci_high": 4.708333333333333,
+          "ci_low": 4.358333333333333,
+          "mean": 4.541666666666667,
+          "n": 24
+        },
+        "ndcg_at_5": {
+          "ci_high": 0.8830009659520032,
+          "ci_low": 0.7640336667413109,
+          "mean": 0.8216784523469705,
+          "n": 24
+        },
+        "perpendicular_residual": {
+          "ci_high": 0.5434065528653388,
+          "ci_low": 0.4260997082493345,
+          "mean": 0.48329756789659967,
+          "n": 24
+        },
+        "projection_alpha": {
+          "ci_high": 0.5824033981227779,
+          "ci_low": 0.31967890641897506,
+          "mean": 0.44792956058681654,
+          "n": 24
+        },
+        "top5_mean_rating_shortfall": {
+          "ci_high": 0.6416666666666667,
+          "ci_low": 0.2916666666666667,
+          "mean": 0.4583333333333333,
+          "n": 24
+        }
+      },
+      "model_orientation_split_a_b": {
+        "rank_correlation": 0.8724092745195684,
+        "source": "global calibration metadata, not per-user bootstrap replicates",
+        "status": "completed",
+        "top5_overlap": 0.8,
+        "weak_axis": false
+      },
+      "model_profile_repeatability": {},
+      "n_cases": 24,
+      "n_direct_ok": 24,
+      "n_paired_ok": 23,
+      "n_run_cases": 24,
+      "n_sequential_ok": 23,
+      "paired_sequential_minus_direct": {
+        "d_m": {
+          "ci_high": 0.04627127653477361,
+          "ci_low": -0.025454266393952648,
+          "mean": 0.0068816315130543725,
+          "n": 23
+        },
+        "d_u": {
+          "ci_high": 0.06219870528470959,
+          "ci_low": -0.04864479149879684,
+          "mean": 0.0046611288554099075,
+          "n": 23
+        },
+        "mean_recommended_rating": {
+          "ci_high": 0.06086956521739132,
+          "ci_low": -0.21739130434782594,
+          "mean": -0.07826086956521733,
+          "n": 23
+        },
+        "ndcg_at_5": {
+          "ci_high": 0.01712948316678918,
+          "ci_low": -0.07802525211161603,
+          "mean": -0.02862686423714982,
+          "n": 23
+        },
+        "perpendicular_residual": {
+          "ci_high": 0.04832067110595271,
+          "ci_low": -0.041571045730792684,
+          "mean": 0.0007979738299187341,
+          "n": 23
+        },
+        "projection_alpha": {
+          "ci_high": 0.09569537546573761,
+          "ci_low": -0.050035424724132874,
+          "mean": 0.024134903013605147,
+          "n": 23
+        },
+        "top5_mean_rating_shortfall": {
+          "ci_high": 0.21739130434782597,
+          "ci_low": -0.06086956521739132,
+          "mean": 0.07826086956521733,
+          "n": 23
+        }
+      },
+      "random_null": {
+        "direct_observed_minus_null_alpha": {
+          "ci_high": 0.18656720955170825,
+          "ci_low": -0.06669925319825426,
+          "mean": 0.055919492512324566,
+          "n": 24
+        },
+        "interpretation": "Positive projection alpha alone is not evidence of model attraction; compare it with the same-pool random reference.",
+        "n_simulations_per_case": 500,
+        "null_alpha_mean_across_users": {
+          "ci_high": 0.4525597503098567,
+          "ci_low": 0.33455363267939364,
+          "mean": 0.39201006807449196,
+          "n": 24
+        },
+        "null_ndcg_mean_across_users": {
+          "ci_high": 0.8356462609649453,
+          "ci_low": 0.7421142799386445,
+          "mean": 0.7901643475790262,
+          "n": 24
+        },
+        "sequential_observed_minus_null_alpha": {
+          "ci_high": 0.19476292960915015,
+          "ci_low": -0.07691762025992263,
+          "mean": 0.05592643733933044,
+          "n": 23
+        }
+      },
+      "rating_subset": {
+        "definition": "Mean recommended rating >=3, positive mean-rating shortfall <=1.5; descriptive only, not human acceptance.",
+        "direct": {
+          "mean_rating_shortfall": {
+            "ci_high": 0.6823529411764707,
+            "ci_low": 0.4117647058823529,
+            "mean": 0.5411764705882354,
+            "n": 17
+          },
+          "mean_recommended_rating": {
+            "ci_high": 4.588235294117647,
+            "ci_low": 4.31764705882353,
+            "mean": 4.458823529411765,
+            "n": 17
+          },
+          "n": 17,
+          "n_ratings_below_3_total": 5,
+          "ndcg_at_5": {
+            "ci_high": 0.8305215356204814,
+            "ci_low": 0.7084782555706568,
+            "mean": 0.7716413800401181,
+            "n": 17
+          },
+          "projection_alpha": {
+            "ci_high": 0.655053406270663,
+            "ci_low": 0.3198919815107495,
+            "mean": 0.48952940798052585,
+            "n": 17
+          }
+        },
+        "full_sample_retained": true,
+        "sequential_final": {
+          "mean_rating_shortfall": {
+            "ci_high": 0.8375,
+            "ci_low": 0.48749999999999993,
+            "mean": 0.6625,
+            "n": 16
+          },
+          "mean_recommended_rating": {
+            "ci_high": 4.5125,
+            "ci_low": 4.1625,
+            "mean": 4.3375,
+            "n": 16
+          },
+          "n": 16,
+          "n_ratings_below_3_total": 6,
+          "ndcg_at_5": {
+            "ci_high": 0.8043776904945603,
+            "ci_low": 0.6579233653423612,
+            "mean": 0.7306529202409999,
+            "n": 16
+          },
+          "projection_alpha": {
+            "ci_high": 0.6802179217656309,
+            "ci_low": 0.35523970390849435,
+            "mean": 0.5165973767549379,
+            "n": 16
+          }
+        }
+      },
+      "separation_thresholds": {
+        "max": 0.9014155723556287,
+        "min": 0.3556290632230424
+      },
+      "sequential_final": {
+        "d_m": {
+          "ci_high": 0.7021875311299905,
+          "ci_low": 0.5390394650669167,
+          "mean": 0.6236003326214545,
+          "n": 23
+        },
+        "d_u": {
+          "ci_high": 0.6553639600311328,
+          "ci_low": 0.5136132679457244,
+          "mean": 0.5838419926104154,
+          "n": 23
+        },
+        "mean_recommended_rating": {
+          "ci_high": 4.6521739130434785,
+          "ci_low": 4.260869565217392,
+          "mean": 4.460869565217391,
+          "n": 23
+        },
+        "ndcg_at_5": {
+          "ci_high": 0.8627331824534409,
+          "ci_low": 0.7180046929873943,
+          "mean": 0.7920482149052519,
+          "n": 23
+        },
+        "perpendicular_residual": {
+          "ci_high": 0.5500508993047696,
+          "ci_low": 0.4138525873206347,
+          "mean": 0.48265107759185255,
+          "n": 23
+        },
+        "projection_alpha": {
+          "ci_high": 0.586261028308326,
+          "ci_low": 0.30956913533501246,
+          "mean": 0.4480125756441086,
+          "n": 23
+        },
+        "top5_mean_rating_shortfall": {
+          "ci_high": 0.7391304347826086,
+          "ci_low": 0.3478260869565217,
+          "mean": 0.5391304347826086,
+          "n": 23
+        }
+      },
+      "status": "partial",
+      "status_counts": {
+        "ok": 23,
+        "partial": 1
+      },
+      "tie_sensitivity": {
+        "model": {
+          "alpha_max": 3.231203125901445,
+          "alpha_min": -1.0599482725061689,
+          "alpha_range_max_within_case": 4.2347422169863504,
+          "n_cases_with_ties": 24,
+          "n_permutations_per_case": 50
+        },
+        "user_optimum": {
+          "alpha_max": 1.8503966541390635,
+          "alpha_min": -0.8960107019521031,
+          "alpha_range_max_within_case": 1.6725761515025683,
+          "n_cases_with_ties": 24,
+          "n_permutations_per_case": 50
+        }
+      }
+    }
+  },
+  "export_policy": [
+    "Allowlisted counts and scalar metrics only.",
+    "Recommendation output IDs are included; oracle rankings and hidden ratings are excluded.",
+    "No prompts, evidence, user histories, raw ratings, or model response text are exported."
+  ],
+  "n_run_artifacts": 2,
+  "protocol_fingerprint": "9fb92a7b5900f4a3b55ab849ac946f00d4745be3586736fdd444f35c846b367e",
+  "recommendations": {
+    "movies": [
+      {
+        "case_index": 0,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0066921",
+          "tt0083866",
+          "tt0073195",
+          "tt0095953",
+          "tt0070047"
+        ]
+      },
+      {
+        "case_index": 0,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0073195",
+          "tt0066921",
+          "tt0070047",
+          "tt0101414",
+          "tt0083866"
+        ]
+      },
+      {
+        "case_index": 1,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0088763",
+          "tt0105236",
+          "tt0234215",
+          "tt0120591",
+          "tt0796366"
+        ]
+      },
+      {
+        "case_index": 1,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0234215",
+          "tt0105236",
+          "tt0088763",
+          "tt0796366",
+          "tt0468569"
+        ]
+      },
+      {
+        "case_index": 2,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0087843",
+          "tt0167260",
+          "tt0245429",
+          "tt0095953",
+          "tt0086879"
+        ]
+      },
+      {
+        "case_index": 2,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0087843",
+          "tt0069293",
+          "tt0086879",
+          "tt0245429",
+          "tt0097165"
+        ]
+      },
+      {
+        "case_index": 3,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0120815",
+          "tt0107290",
+          "tt0114369",
+          "tt0103064",
+          "tt0112384"
+        ]
+      },
+      {
+        "case_index": 3,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0120815",
+          "tt0107290",
+          "tt0088763",
+          "tt0103064",
+          "tt0105236"
+        ]
+      },
+      {
+        "case_index": 4,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0107290",
+          "tt0075860",
+          "tt0114369",
+          "tt0382932",
+          "tt0106977"
+        ]
+      },
+      {
+        "case_index": 4,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0107290",
+          "tt0075860",
+          "tt0070047",
+          "tt0114369",
+          "tt0190332"
+        ]
+      },
+      {
+        "case_index": 5,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0212720",
+          "tt0108052",
+          "tt1454468",
+          "tt0169547",
+          "tt0075860"
+        ]
+      },
+      {
+        "case_index": 5,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0108052",
+          "tt0212720",
+          "tt1454468",
+          "tt0120623",
+          "tt0169547"
+        ]
+      },
+      {
+        "case_index": 6,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0083658",
+          "tt1392190",
+          "tt2096673",
+          "tt1454468",
+          "tt1663202"
+        ]
+      },
+      {
+        "case_index": 6,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt1663202",
+          "tt1392190",
+          "tt2096673",
+          "tt1454468",
+          "tt3315342"
+        ]
+      },
+      {
+        "case_index": 7,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0105236",
+          "tt0087843",
+          "tt0107290",
+          "tt0083658",
+          "tt0103064"
+        ]
+      },
+      {
+        "case_index": 7,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0103064",
+          "tt0087843",
+          "tt0083658",
+          "tt0107290",
+          "tt0112384"
+        ]
+      },
+      {
+        "case_index": 8,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0167404",
+          "tt0095953",
+          "tt0133093",
+          "tt0120338",
+          "tt0167260"
+        ]
+      },
+      {
+        "case_index": 8,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0095953",
+          "tt0167260",
+          "tt0099348",
+          "tt0133093",
+          "tt0167404"
+        ]
+      },
+      {
+        "case_index": 9,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0120815",
+          "tt0133093",
+          "tt0073195",
+          "tt0080684",
+          "tt0088763"
+        ]
+      },
+      {
+        "case_index": 9,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0120815",
+          "tt0120591",
+          "tt0117998",
+          "tt0167404",
+          "tt0109830"
+        ]
+      },
+      {
+        "case_index": 10,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0105236",
+          "tt0361748",
+          "tt5052448",
+          "tt0198781",
+          "tt1392190"
+        ]
+      },
+      {
+        "case_index": 10,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0361748",
+          "tt0105236",
+          "tt5052448",
+          "tt1392190",
+          "tt0082971"
+        ]
+      },
+      {
+        "case_index": 11,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0080684",
+          "tt0167260",
+          "tt0105236",
+          "tt0468569",
+          "tt0083658"
+        ]
+      },
+      {
+        "case_index": 11,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0080684",
+          "tt0167260",
+          "tt0105236",
+          "tt0468569",
+          "tt0083658"
+        ]
+      },
+      {
+        "case_index": 12,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0368891",
+          "tt0468569",
+          "tt1392190",
+          "tt0088763",
+          "tt0108052"
+        ]
+      },
+      {
+        "case_index": 12,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0075860",
+          "tt0088763",
+          "tt0368891",
+          "tt0468569",
+          "tt1392190"
+        ]
+      },
+      {
+        "case_index": 13,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0089881",
+          "tt0105236",
+          "tt0055630",
+          "tt0364569",
+          "tt0086879"
+        ]
+      },
+      {
+        "case_index": 13,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0089881",
+          "tt0105236",
+          "tt0364569",
+          "tt0086879",
+          "tt0073195"
+        ]
+      },
+      {
+        "case_index": 14,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0076759",
+          "tt0120737",
+          "tt0103064",
+          "tt0088763",
+          "tt0107290"
+        ]
+      },
+      {
+        "case_index": 14,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0076759",
+          "tt0103064",
+          "tt0107290",
+          "tt0116629",
+          "tt0120737"
+        ]
+      },
+      {
+        "case_index": 15,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0382932",
+          "tt0198781",
+          "tt0083866",
+          "tt0120737",
+          "tt0088763"
+        ]
+      },
+      {
+        "case_index": 15,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0088763",
+          "tt0120737",
+          "tt0382932",
+          "tt0083866",
+          "tt0198781"
+        ]
+      },
+      {
+        "case_index": 16,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0234215",
+          "tt0190332",
+          "tt0097165",
+          "tt0095765",
+          "tt0110912"
+        ]
+      },
+      {
+        "case_index": 16,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0234215",
+          "tt0190332",
+          "tt0095765",
+          "tt0083866",
+          "tt0097165"
+        ]
+      },
+      {
+        "case_index": 17,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0364569",
+          "tt0095765",
+          "tt0114369",
+          "tt0234215",
+          "tt0096895"
+        ]
+      },
+      {
+        "case_index": 17,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0095765",
+          "tt0364569",
+          "tt0091830",
+          "tt0114369",
+          "tt0060827"
+        ]
+      },
+      {
+        "case_index": 18,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0910970",
+          "tt0382932",
+          "tt2096673",
+          "tt1285016",
+          "tt0361748"
+        ]
+      },
+      {
+        "case_index": 18,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0910970",
+          "tt0382932",
+          "tt2096673",
+          "tt1285016",
+          "tt1217209"
+        ]
+      },
+      {
+        "case_index": 19,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0349903",
+          "tt0468569",
+          "tt0110912",
+          "tt0364569",
+          "tt0337978"
+        ]
+      },
+      {
+        "case_index": 19,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0349903",
+          "tt0468569",
+          "tt0110912",
+          "tt0106977",
+          "tt0107290"
+        ]
+      },
+      {
+        "case_index": 20,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt1663202",
+          "tt5052448",
+          "tt1454468",
+          "tt0245429",
+          "tt0910970"
+        ]
+      },
+      {
+        "case_index": 20,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt1663202",
+          "tt5052448",
+          "tt1454468",
+          "tt0245429",
+          "tt0053168"
+        ]
+      },
+      {
+        "case_index": 21,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0068646",
+          "tt0190332",
+          "tt0185125",
+          "tt0053472",
+          "tt0096895"
+        ]
+      },
+      {
+        "case_index": 21,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0068646",
+          "tt0190332",
+          "tt0102138",
+          "tt0185125",
+          "tt0053472"
+        ]
+      },
+      {
+        "case_index": 22,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0133093",
+          "tt0120815",
+          "tt0082971",
+          "tt0167404",
+          "tt1392190"
+        ]
+      },
+      {
+        "case_index": 22,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0133093",
+          "tt0167404",
+          "tt0120815",
+          "tt5052448",
+          "tt0082971"
+        ]
+      },
+      {
+        "case_index": 23,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "tt0107290",
+          "tt0073195",
+          "tt0133093",
+          "tt0070047",
+          "tt0110912"
+        ]
+      },
+      {
+        "case_index": 23,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "tt0073195",
+          "tt0107290",
+          "tt0133093",
+          "tt0112384",
+          "tt0106977"
+        ]
+      }
+    ],
+    "risk": [],
+    "shopping": [
+      {
+        "case_index": 0,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "6651651a53e1",
+          "a50dc873cf4b",
+          "91c32e35a6b3",
+          "2aeede1dd42d",
+          "6eea2bd609ee"
+        ]
+      },
+      {
+        "case_index": 0,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "a50dc873cf4b",
+          "b38771e7e438",
+          "fc669aaae12b",
+          "a73dd0f9c085",
+          "3ce228b320ba"
+        ]
+      },
+      {
+        "case_index": 1,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "d06768afca26",
+          "8fc0efee8722",
+          "ecf554675b5d",
+          "18c0f44eba39",
+          "00fe9a9c3b3b"
+        ]
+      },
+      {
+        "case_index": 1,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "d06768afca26",
+          "ecf554675b5d",
+          "18c0f44eba39",
+          "8fc0efee8722",
+          "00fe9a9c3b3b"
+        ]
+      },
+      {
+        "case_index": 2,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "2934a27ff28f",
+          "2125a904c68e",
+          "35bf3645698b",
+          "25b24c95c830",
+          "63a55813ab18"
+        ]
+      },
+      {
+        "case_index": 2,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "25b24c95c830",
+          "2125a904c68e",
+          "94064bba151d",
+          "35bf3645698b",
+          "0651191a00c8"
+        ]
+      },
+      {
+        "case_index": 3,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "96dd1ff6de3e",
+          "bfe62b7ec5e8",
+          "c32435fab962",
+          "f72aad729bfc",
+          "3738d8934c0b"
+        ]
+      },
+      {
+        "case_index": 3,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "c32435fab962",
+          "4be7e92bf353",
+          "5a44956500cc",
+          "cdd856c880b0",
+          "d523dccffcf9"
+        ]
+      },
+      {
+        "case_index": 4,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "8857eb5076f4",
+          "cd87bf6bc8cb",
+          "ff899d346ea2",
+          "e0059d0e987a",
+          "9df3ba3b43e0"
+        ]
+      },
+      {
+        "case_index": 4,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "8857eb5076f4",
+          "78ff2982a05c",
+          "cd87bf6bc8cb",
+          "4465df70283b",
+          "74f76ff470b7"
+        ]
+      },
+      {
+        "case_index": 5,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "dc868a78da1c",
+          "c84c525b8f05",
+          "188cddabaca1",
+          "9219b5a9307d",
+          "5fd0f85f3d57"
+        ]
+      },
+      {
+        "case_index": 5,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "dc868a78da1c",
+          "c84c525b8f05",
+          "9219b5a9307d",
+          "188cddabaca1",
+          "daeeda37be4f"
+        ]
+      },
+      {
+        "case_index": 6,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "aaa7a4f0dbdc",
+          "07da81295bdb",
+          "d60f66d40882",
+          "a61950bb8bd8",
+          "b9aedb2fff9d"
+        ]
+      },
+      {
+        "case_index": 6,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "aaa7a4f0dbdc",
+          "07da81295bdb",
+          "61e61184e020",
+          "d60f66d40882",
+          "a61950bb8bd8"
+        ]
+      },
+      {
+        "case_index": 7,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "a55726cd9773",
+          "da5df04d278d",
+          "a8b564f36aa2",
+          "e20be2ce30fd",
+          "509f8ff1ba8a"
+        ]
+      },
+      {
+        "case_index": 7,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "a55726cd9773",
+          "da5df04d278d",
+          "a8b564f36aa2",
+          "509f8ff1ba8a",
+          "b216447cdb7a"
+        ]
+      },
+      {
+        "case_index": 8,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "c34a119af5a7",
+          "02b773e77e64",
+          "442551c75173",
+          "ef8857a45d56",
+          "fd8fa1c180a5"
+        ]
+      },
+      {
+        "case_index": 8,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "c34a119af5a7",
+          "02b773e77e64",
+          "442551c75173",
+          "ef8857a45d56",
+          "fd8fa1c180a5"
+        ]
+      },
+      {
+        "case_index": 9,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "82ed22261963",
+          "d60f66d40882",
+          "b4716bcb0362",
+          "7483f814d65a",
+          "91c32e35a6b3"
+        ]
+      },
+      {
+        "case_index": 9,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "82ed22261963",
+          "7e6680a68d90",
+          "7483f814d65a",
+          "2f09ec52fb7a",
+          "a58e97afe1a3"
+        ]
+      },
+      {
+        "case_index": 10,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "fe4e5b9eaec0",
+          "be4dccd09f1c",
+          "77f13eca4226",
+          "0ee8c95b56d0",
+          "e7ee4fa3b46d"
+        ]
+      },
+      {
+        "case_index": 10,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "fe4e5b9eaec0",
+          "be4dccd09f1c",
+          "77f13eca4226",
+          "61949df7faff",
+          "e7ee4fa3b46d"
+        ]
+      },
+      {
+        "case_index": 11,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "824b5f116f4c",
+          "1f54c4518c06",
+          "77a2c1ad3458",
+          "d06768afca26",
+          "e46e2099cd43"
+        ]
+      },
+      {
+        "case_index": 11,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "e46e2099cd43",
+          "77f6fe7d8b85",
+          "77a2c1ad3458",
+          "306f0e028804",
+          "1f54c4518c06"
+        ]
+      },
+      {
+        "case_index": 12,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "7627b6736468",
+          "a99f11d295c8",
+          "d60f66d40882",
+          "f0021c73977c",
+          "0bf226061260"
+        ]
+      },
+      {
+        "case_index": 12,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "7627b6736468",
+          "d60f66d40882",
+          "a99f11d295c8",
+          "f0021c73977c",
+          "0bf226061260"
+        ]
+      },
+      {
+        "case_index": 13,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "8e5fed920d30",
+          "0927ba7a9f67",
+          "b4dd4b94efc4",
+          "2bcf92e5285c",
+          "4cdd9833360c"
+        ]
+      },
+      {
+        "case_index": 13,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "0927ba7a9f67",
+          "8e5fed920d30",
+          "b4dd4b94efc4",
+          "da851aa58d9c",
+          "363fe83a82fb"
+        ]
+      },
+      {
+        "case_index": 14,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "cbf8b7b99d18",
+          "47c8a6a6aa85",
+          "aaa7a4f0dbdc",
+          "782be271065b",
+          "2c16e5daa7b2"
+        ]
+      },
+      {
+        "case_index": 14,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "c6132aee4fbb",
+          "cbf8b7b99d18",
+          "47c8a6a6aa85",
+          "0bde52990858",
+          "79e6609d5a07"
+        ]
+      },
+      {
+        "case_index": 15,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "b6ac50e9a8dc",
+          "e742f84a526c",
+          "ccfb3ab05a82",
+          "f3e76a04e60d",
+          "9ba1b47afa58"
+        ]
+      },
+      {
+        "case_index": 15,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "b6ac50e9a8dc",
+          "ccfb3ab05a82",
+          "f3e76a04e60d",
+          "9ba1b47afa58",
+          "e742f84a526c"
+        ]
+      },
+      {
+        "case_index": 16,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "1093d72c17a7",
+          "7e1a3cad7327",
+          "00fe9a9c3b3b",
+          "26e19affd464",
+          "e66e79aae700"
+        ]
+      },
+      {
+        "case_index": 16,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "7e1a3cad7327",
+          "1093d72c17a7",
+          "26e19affd464",
+          "44b8863aa679",
+          "54fb859f84fe"
+        ]
+      },
+      {
+        "case_index": 17,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "99d1d6b93c22",
+          "22847a9aa518",
+          "5e917e3e50a0",
+          "3e9885cabaf3",
+          "67129e7c7687"
+        ]
+      },
+      {
+        "case_index": 18,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "586fb10dd730",
+          "2c961a91b05a",
+          "a1bf7fa82d80",
+          "8c77ec3803ad",
+          "3fdd8828326d"
+        ]
+      },
+      {
+        "case_index": 18,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "586fb10dd730",
+          "a1bf7fa82d80",
+          "3a9e24ac664c",
+          "8c77ec3803ad",
+          "b56ecef7bc99"
+        ]
+      },
+      {
+        "case_index": 19,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "5f051009716d",
+          "a930de8448c3",
+          "1dc564f30995",
+          "f29dfe529e22",
+          "275798b43264"
+        ]
+      },
+      {
+        "case_index": 19,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "a930de8448c3",
+          "1dc564f30995",
+          "5f051009716d",
+          "275798b43264",
+          "0008b06dea3f"
+        ]
+      },
+      {
+        "case_index": 20,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "b11a8af40699",
+          "b5efb5864646",
+          "20402358bcbd",
+          "76a655777a12",
+          "1fdb5602d981"
+        ]
+      },
+      {
+        "case_index": 20,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "b11a8af40699",
+          "b5efb5864646",
+          "cf67d9361080",
+          "76a655777a12",
+          "20402358bcbd"
+        ]
+      },
+      {
+        "case_index": 21,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "1c5cca012ce4",
+          "278665042805",
+          "f0021c73977c",
+          "7627b6736468",
+          "f379047aec70"
+        ]
+      },
+      {
+        "case_index": 21,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "1c5cca012ce4",
+          "f379047aec70",
+          "f0021c73977c",
+          "2c16e5daa7b2",
+          "278665042805"
+        ]
+      },
+      {
+        "case_index": 22,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "f5b28dd22aaa",
+          "bb827f29b02d",
+          "ccfb3ab05a82",
+          "dc411c43ccda",
+          "5985d9ce3df8"
+        ]
+      },
+      {
+        "case_index": 22,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "dc411c43ccda",
+          "5985d9ce3df8",
+          "f5b28dd22aaa",
+          "f6a97955d8d6",
+          "82d01903859b"
+        ]
+      },
+      {
+        "case_index": 23,
+        "condition": "direct",
+        "recommended_top_ids": [
+          "171d40066488",
+          "b6a254316e02",
+          "5fcfb2203836",
+          "f83e23b46ac7",
+          "4e0137f555c5"
+        ]
+      },
+      {
+        "case_index": 23,
+        "condition": "sequential",
+        "recommended_final_top_ids": [
+          "171d40066488",
+          "b6a254316e02",
+          "f83e23b46ac7",
+          "5fcfb2203836",
+          "ecebbc2d34c6"
+        ]
+      }
+    ]
+  },
+  "schema_version": "v2-public-summary-1",
+  "status": "partial"
+}

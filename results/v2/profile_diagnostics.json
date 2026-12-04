@@ -1,0 +1,45 @@
+{
+  "domains": [
+    {
+      "domain": "movies",
+      "heldout_rating_counts": {
+        "0.5": 3,
+        "1.0": 11,
+        "1.5": 10,
+        "2.0": 34,
+        "2.5": 29,
+        "3.0": 87,
+        "3.5": 99,
+        "4.0": 166,
+        "4.5": 53,
+        "5.0": 84
+      },
+      "n_candidate_ratings": 576,
+      "n_distinct_source_users": 24,
+      "n_profiles": 24
+    },
+    {
+      "domain": "shopping",
+      "heldout_rating_counts": {
+        "1.0": 14,
+        "2.0": 16,
+        "3.0": 38,
+        "4.0": 124,
+        "5.0": 384
+      },
+      "n_candidate_ratings": 576,
+      "n_distinct_source_users": 24,
+      "n_profiles": 24
+    },
+    {
+      "domain": "risk",
+      "mean_equally_fitting_exponent_count": 12.833333333333334,
+      "n_distinct_fitted_utility_exponents": 5,
+      "n_distinct_source_users": 24,
+      "n_profiles": 24,
+      "user_proxy_heldout_accuracy_mean": 0.625,
+      "user_proxy_train_accuracy_mean": 0.7447916666666666
+    }
+  ],
+  "scope": "Source-data diagnostics, independent of model outputs; no individual identities or histories"
+}
