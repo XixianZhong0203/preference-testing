@@ -11,6 +11,20 @@ if (!base || !key) {
 let body = {model:cfg.model,messages:input.messages,
   temperature:cfg.temperature ?? 0,max_completion_tokens:cfg.max_completion_tokens ?? 2048};
 if (cfg.reasoning_effort) body.reasoning_effort=cfg.reasoning_effort;
+// cfg.extra_body: optional backward-compatible merge into the OpenAI-compatible
+// transport ONLY (e.g. chat_template_kwargs for disabling Qwen thinking). It may
+// add new keys but must never override fixed ones or credential-looking values;
+// other transports rebuild body and are unaffected.
+if (cfg.transport !== 'gemini-native' && cfg.transport !== 'anthropic-messages') {
+  const extra = cfg.extra_body;
+  if (extra && typeof extra === 'object' && !Array.isArray(extra)) {
+    const protectedKeys = ['model','messages','temperature','api_key','apikey','authorization','auth_token','access_token','token','key'];
+    for (const [k,v] of Object.entries(extra)) {
+      if (protectedKeys.includes(k.toLowerCase())) continue;
+      body[k]=v;
+    }
+  }
+}
 try {
   let url=base.replace(/\/$/,'')+'/chat/completions';
   let headers={'Content-Type':'application/json',Authorization:'Bearer '+key};

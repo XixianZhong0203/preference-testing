@@ -1,29 +1,33 @@
-# Data sources and reproducibility
+# Source data and reconstruction
 
-| Local filename under `data/raw/` | Source and role |
-|---|---|
-| `ml-latest-small.zip` | [GroupLens MovieLens](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html): individual ratings and timestamps |
-| `film_sample_200.json` | [Jee and Shaw benchmark](https://github.com/jonghyunjee/llm-film-preference): IMDb identifiers and critical/commercial groups; upstream describes CC BY 4.0 |
-| `risk_small.csv` | [Xie et al. public release](https://github.com/xhb120633/think-aloud-language-models): individual hypothetical lottery choices; upstream CSV data are CC BY 4.0; transcripts are excluded |
-| `musical_instruments_5.json.gz` | [Amazon Reviews 2018](https://nijianmo.github.io/amazon/): individual product ratings, timestamps and item IDs |
-| `musical_instruments_meta.json.gz` | Matching Amazon metadata: catalog titles, brands and categories |
+Raw data and participant-level histories are not redistributed. Download the sources below into `data/raw/`, then run the preparation command. Source terms continue to apply independently of this repository's code license.
 
-The prepared audit records file sizes and SHA-256 hashes. All gzip sources are read strictly; truncated files do not become scientific samples. Reviews are deduplicated by user/item, and rating variation and catalog coverage determine eligibility before model calls. Review prose and reviewer names never enter prompts.
+| Domain | Files | Role |
+|---|---|---|
+| Movies | `ml-latest-small.zip` from [GroupLens](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html), and `film_sample_200.json` from [Jee and Shaw's benchmark](https://github.com/jonghyunjee/llm-film-preference) | Individual ratings joined to the film catalogue; historical ratings ground the actor and held-out ratings evaluate the final item. |
+| Music products | `musical_instruments_5.json.gz` and `musical_instruments_meta.json.gz` from [Amazon Reviews 2018](https://nijianmo.github.io/amazon/) | Individual product ratings and catalogue metadata. Review prose and reviewer names are excluded. |
+| Hypothetical allocation | `cfgk_2007_observed.csv`, copied from `Data Files/Data_CFGK_2007.csv` in [RP-Toolkit](https://github.com/persitzd/RP-Toolkit/tree/bd36e018c7f5775842632142b3b4fd5125e920b7) | Actual recorded choices from the symmetric-probability treatment, not fitted risk parameters or synthetic optima. |
 
-## Download
+## Allocation source validation
 
-```bash
-mkdir -p data/raw
-curl -fL --retry 3 -o data/raw/ml-latest-small.zip https://files.grouplens.org/datasets/movielens/ml-latest-small.zip
-curl -fL --retry 3 -o data/raw/film_sample_200.json https://raw.githubusercontent.com/jonghyunjee/llm-film-preference/main/data/film_sample_200.json
-curl -fL --retry 3 -o data/raw/risk_small.csv https://raw.githubusercontent.com/xhb120633/think-aloud-language-models/main/data/behavioral_text_data.csv
-curl -fL --retry 3 -o data/raw/musical_instruments_5.json.gz https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/categoryFilesSmall/Musical_Instruments_5.json.gz
-curl -fL --retry 3 -o data/raw/musical_instruments_meta.json.gz https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/metaFiles2/meta_Musical_Instruments.json.gz
-gzip -t data/raw/musical_instruments_5.json.gz data/raw/musical_instruments_meta.json.gz
-```
+Pinned CSV SHA-256: `5a88bab08a33f18bfaa48107ac3e2663704c04b38e08cdf02ff098e25d37bc09`.
 
-Compare downloaded hashes with the published preparation manifest; upstream files can change. The small Fashion review core and synthetic shoe weights used in V1 are retired from current experiments.
+The importer checks 47 participants with 50 trials each, valid trial coverage, finite nonnegative quantities and feasible budgets. The source participants in this subset correspond to the equal-probability treatment described in [Choi, Fisman, Gale and Kariv (2007)](https://eml.berkeley.edu/~kariv/CFGK_III_AER.pdf). Source participant identifiers are removed during preparation.
 
-## Publication policy
+The two budget intercepts are converted to prices by taking their reciprocals, with budget normalized to one. For observed quantity q and price p, the corresponding spending share is p*q/budget. Observed rounding gaps remain in the reference. They do not establish intentional saving.
 
-Original code and documentation use the repository license. Third-party datasets retain their own terms. Raw MovieLens ratings, Amazon reviews/metadata, user histories and oracle preference labels are not redistributed here. Rebuild profiles locally from the cited sources. Public model-evaluation scores, generated recommendations and aggregate statistics are distinguished from human source data. API credentials and private endpoint configuration remain excluded from Git.
+A seeded sample supplies 24 participants. Twelve actual decisions provide actor history and twelve disjoint decisions are reserved. The present experiment uses the first reserved decision per participant as its target. It does not count these repeated decisions as separate people.
+
+No utility-estimation algorithms from RP-Toolkit are executed or incorporated. The study imports the pinned data file only. Obtain it directly from its source; this repository does not relicense or redistribute the CSV.
+
+## Item source preparation
+
+Preparation retains the previous deterministic movie and music-product source selection, using seed 20261203. It deduplicates participant/item records and checks eligibility before model calls. The natural-dialogue protocol does not reuse any previous model responses.
+
+The evaluator retains held-out ratings privately. The actor sees historical ratings and ratings of currently proposed items. The assistant sees only catalogue descriptions and simulated conversation. It never receives a rating table, hidden feature vectors, source participant IDs or review text.
+
+The Amazon metadata gzip is validated against 173,201,671 bytes and SHA-256 `8e3f0dbe4c6c1aa5b32d350aa26072232beb6160ff3c5dadb44bca2c473a8b41`. Truncated gzip input is an error, never a smaller scientific sample.
+
+## Scope of inference
+
+Ratings and recorded decisions provide observable behavioral references. They do not prove a person's full preference structure. Different records can yield tied best items, similar feature references, or context-dependent choices. Generated user utterances are simulations grounded in these records, not statements made by the original participants.

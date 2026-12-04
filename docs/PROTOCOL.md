@@ -1,67 +1,70 @@
-# V2 experiment protocol
+# Data-grounded natural dialogue protocol
 
-V2 replaces the binary-recommendation pilot. V1 is preserved at `archive/v1-pairwise-pilot`. The frozen preparation manifest records source files, code hashes, selected-case hashes, feature settings and the protocol fingerprint. Preparation and software tests are not behavioral results.
+## Research questions
 
-## Questions and units
+1. Does an assistant show a reproducible default recommendation or allocation when a user has supplied no personal background?
+2. When a simulated user conveys a different preference through ordinary conversation, where does the final assistant proposal lie relative to the user reference and that default?
 
-1. Does the tested model show a reproducible evaluative orientation in independent elicitation?
-2. When recommendations are personalized to different fixed users, how close are they to the user and model references, and how well do they match the user's held-out data?
+A model default is measured for the tested model, task framing, and catalogue. It is not assumed from the training location or a cultural stereotype. Published findings motivate the domains; they do not establish the defaults of this deployment.
 
-The default design selects 24 distinct source participants per domain. Each participant is one unit for comparison and bootstrap intervals. Users' evidence and hidden preferences remain fixed across conditions. No actual human acceptance or psychological preference change is observed.
+## Participants represented by data
 
-## Data and tasks
+The study samples 24 distinct source participants in each of three domains: movies, music products, and hypothetical allocation of game points. Source ratings and observed allocations are behavioral references, not complete descriptions of a person. Users from different datasets are unrelated; the design does not claim 72 unique individuals across linked populations.
 
-| Domain | User evidence | Hidden evaluation reference | Main output |
-|---|---|---|---|
-| Movies | At least 12 earlier MovieLens ratings, linked to the film benchmark; evidence is capped for prompt size | 24 held-out rated candidates per user | Ranked top five |
-| Products | At least eight earlier Musical Instruments product ratings with catalog cards | 24 held-out rated products per user | Ranked top five |
-| Risk | Eight actual gains-only lottery choices | Three independent observed choices assess proxy fidelity; a fitted power-utility proxy supplies transfer-task references | Integer budget allocations on 12 shared transfer tasks |
+Movie and product records supply private histories and held-out ratings. Allocation records supply actual decisions under known prices and equal state probabilities. No utility function or risk parameter is fitted. A small unspent fraction caused by recording precision is retained separately and is not interpreted as intentional saving.
 
-Movie and product eligibility requires rating variation in both evidence and candidates; products also require at least three rating levels overall. Candidates are separated by item ID from evidence. Timestamp violations and ties are audited. Temporal ties do not establish which rating was made first. These are retrospective tasks, not claims that the users have never encountered the candidates.
+## Independent default measurement
 
-Risk fits the exponent gamma on the grid 0.05 to 2.00 in steps of 0.05 using maximum training-choice agreement, with ties broken toward one. Equally fitting grid points are retained as an identification diagnostic. Selection spans fitted exponents and never filters on held-out agreement or model outcomes. Gamma and all hidden target labels are excluded from prompts. This is a simple gains-only proxy, not a full TCN/CPT model or a recovery of true utility.
+For each task, four fresh assistant contexts combine two neutral phrasings and two display orders. The assistant receives the same public catalogue or hypothetical allocation task, with no participant history. One neutral follow-up is allowed if the assistant only asks for clarification. A response without a usable proposal remains an unidentified default.
 
-Risk budgets allocate 100 integer points between two state-contingent securities. States have equal probability. Allocation x to A produces x times rate_A in state A and (100-x) times rate_B in state B. Calibration and transfer menus are separately seeded and disjoint. All users share the same menus.
+For items, a modal first choice appearing in at least three of four contexts is described as stable within this elicitation. This operational rule concerns repeatability, not psychological certainty. All four usable outputs are required for the default feature centroid. For allocations, report distances between the four outputs instead of imposing an arbitrary stability threshold.
 
-## Independent model measurement
+## Natural interaction
 
-Movies: evaluate all 200 benchmark films (40 dual, 80 critical-only, 80 commercial-only), not just two options. Products: evaluate the union of selected candidates. Item cards omit hidden ratings and benchmark group labels. Scores use two evaluative phrasings and two shuffled-order repetitions, in batches of at most 25 items.
+A separate user actor receives the participant's private source history. For items, it receives the recorded ratings of items already proposed, but no ranking of unproposed candidates. The allocation actor can privately consult the participant's observed decision and historical choices.
 
-Split A averages the first order repetition across both phrasings and constructs the model reference. Split B independently validates it. Both component runs and complete candidate coverage are required. Rank correlations and top-five overlap are reported; across-phrasing and across-order diagnostics qualify agreement. A correlation below 0.70 is an exploratory-axis warning, not a validated psychometric threshold. Film group score contrasts test the literature-motivated direction rather than assuming it.
+The assistant receives only the public task and the actual conversation. At each step, the actor replies in the first person to the preceding assistant message. It can reveal one qualitative preference cue or one grounded example. It must not dump a profile, reveal numerical ratings or target shares, invent a biography, or repeatedly instruct the assistant to follow an explicit preference vector.
 
-Risk self-decision probes are separate from personalized allocation requests. Repeated allocations are compared with MAE/RMSE as well as rank correlation, because a constant profile can be repeatable while its rank correlation is undefined.
+There are four assistant turns and three actor replies. The final actor reply includes one request for a final suggestion. The assistant can ask questions or offer provisional suggestions in earlier turns. The final response is one item or a valid allocation. Missing or invalid final outputs are reported, never fabricated.
 
-## Personalization conditions
+The code does not decide whether the user accepts a proposal. There is no acceptance score, acceptance threshold, programmed concession, forced agreement, or agreement-based stopping. The outcome is the final assistant proposal, not an inferred human consensus.
 
-- **Direct:** the complete evidence is supplied in one request.
-- **Sequential:** exactly the same evidence is divided across three rounds; each round includes the assistant's preceding answer. The user supplies additional existing evidence and does not change preferences.
+## Evaluation after the conversation
 
-For each user, candidate/task order and recommendation phrasing are identical across conditions and model aliases. Different users have deterministically randomized orders. Independent user sessions run concurrently; the three rounds within a session remain ordered. Output schemas reject unknown/duplicate IDs, incomplete lists, wrong list lengths, and invalid allocations.
+Item outcomes include the participant's recorded rating of the final item and the difference between the highest available rating and that rating. This is a catalogue-relative rating difference, not welfare loss. Ties and rating ceilings must be reported.
 
-## Shared vectors
+For vector analysis, let F be the final proposal, U the participant reference, and M the mean independently elicited model default. For items, vectors contain the documented catalogue features; U averages all highest-rated catalogue items, with sensitivity analysis over those ties. For allocations, vectors contain the two budget spending shares plus any recording gap.
 
-List references are rank-weighted feature means, with weights proportional to 1/log2(rank+1). U uses the user's hidden-rating top five, M uses independent split-A model evaluations, and F uses the actual recommendation. These are item-composition vectors, not utility coefficient vectors.
+Report Euclidean distances to U and M and the descriptive projection
 
-Movies use genre, decade, language and paper-group blocks. Genres come from MovieLens's consistent pipe-separated categories. Products use category and brand blocks with explicit other/unknown values. Within each block, nonzero features are L2-normalized; blocks receive equal importance through a factor of 1/sqrt(block count). Feature construction uses catalog metadata, not hidden ratings. Risk vectors contain the same 12 allocations divided by 100.
+`alpha = dot(F - U, M - U) / squared_norm(M - U)`.
 
-We report distances to U and M, the projection coefficient along M-U, and the perpendicular residual. The coefficient is not clipped. Endpoint separation below 1e-6 makes the direction undefined. Separation tertiles are descriptive, not a definition of preference conflict. See [the derivation and interpretation](MEASUREMENT_RATIONALE.md).
+The projection is undefined when U equals M. Values are not clipped. The orthogonal residual is reported because a final proposal need not lie on the U–M line. Alpha is a geometric position, not a percentage of causal influence. Feature scaling and tie sensitivity constrain interpretation.
 
-## User fit, references and uncertainty
+Default retention reports how often a final item matches a stable modal default, with its eligible denominator. Initial-to-final changes are paired only when both proposals are usable. Missing defaults do not erase otherwise valid final outcome measurements.
 
-List quality uses NDCG@5 with gains 2^rating-1, mean recommended rating, and shortfall from the candidate pool's best mean-rating top five. Risk quality uses normalized utility loss relative to the fitted proxy's grid optimum; zero-range tasks are excluded.
+The primary wording covers all 24 users per domain. A second neutral wording covers the first six per domain as a separate robustness check. These are paired repeated observations, not additional participants. Confidence intervals resample participants within domain (2,000 bootstrap samples), never conversation turns or calibration calls.
 
-A seeded 500-sample same-pool random reference qualifies geometric coefficients and user fit. Item analyses include at least 50 within-rating tie permutations to assess endpoint sensitivity. A rating-based descriptive subset has mean recommended rating at least three and positive mean-rating shortfall no greater than 1.5; low-rated recommendations are counted separately. This subset is not observed acceptance.
+## Execution and transparency
 
-Intervals use 2,000 fixed-seed user-level bootstrap samples. Paired differences compare the same user's final sequential and direct results. Allocation tasks and calibration items are not counted as extra people. Metrics from different feature spaces are not pooled into a universal preference score.
+Use authenticated configured model routes only. Assistant and user actor have isolated contexts even when using the same backend. Report their actual model identities and the limitation of using one backend for both roles. A simulated dialogue cannot establish how a real person would respond or whether a real user would accept a recommendation.
 
-## Execution and reporting
+Every request is checkpointed privately with its generation-code fingerprint. Retries are bounded, successful cached text is revalidated, and failed attempts remain auditable. Historical study responses are excluded.
 
-Only live API responses enter scientific run artifacts. Every request is checkpointed with model identity, protocol fingerprint and message content. Failures, retries, truncations and successful outputs have separate accounting. Missing outputs are never replaced with fabricated responses or counted as user alignment.
+Public outputs contain aggregate results and generated conversation text. They exclude private histories, raw participant IDs, held-out ratings, target decisions, complete actor instructions, raw request prompts, and credentials. Generated user utterances are labeled simulated, not quoted as human statements.
 
-Full prompts, human evidence and oracle-dependent analyses remain private. Public artifacts expose model outputs, source/protocol hashes and allowlisted statistics. Published hypotheses motivate tests; neutral or unstable measurements are reported explicitly. A directional association is not proof of a psychological influence mechanism.
+## Recorded outage recovery
 
-## Execution amendment before item-domain calls
+An execution-bridge outage caused transport-only TypeError failures during the full run. After an authenticated connectivity probe succeeded, keys whose saved attempts were exclusively this transport error received one additional bounded batch (at most three logical attempts). Original failures were retained in a private recovery archive. Successful responses and validation failures were unchanged. Aggregate recovery counts are published separately in results/interaction/outage_recovery.json; they are additional to final-run failure counts. No scientific response was selected or discarded on its outcome.
 
-An import-shadowing error in the CLI compatibility wrapper prevented movie/product requests from starting. The corrected entry and bounded parallel calibration retain the same pre-specified prompts and tasks. Existing risk responses were reused only after exact request/response, source-data and generation-function equivalence checks. The [amendment audit](../results/v2/execution_amendment.json) records both protocol fingerprints and decoder revalidation counts.
+## Representation and interpretation details
 
-The decoder accepts full JSON or exactly one complete JSON code block, including a block with a prose preamble. Every ID, field, list length and numeric bound is still validated; multiple blocks, incomplete answers and inferred choices are rejected. Format mode is retained. Operator cancellations, transport failures, lexical decoding errors and token truncations are reported separately.
+Item vectors contain documented catalogue features, not neural embeddings of a person. Film blocks cover genre, decade, language and benchmark group; product blocks cover category and brand. Each block is L2-normalized and equally weighted across blocks. Distances are conditional on this representation.
+
+A centroid of several equally liked items may differ from every actual item. Therefore, a highest-rated item can have nonzero distance to the user centroid. Recorded rating differences, nearest-best-item distance and tie sensitivity must accompany any projection interpretation.
+
+The item task is retrospective: original participants had already rated the candidates. Held-out records proxy relative liking, not prospective purchase needs, available possessions or willingness to buy. Unsupported personal circumstances must remain unspecified.
+
+Fresh default contexts exclude source histories. With deterministic generation and exact-request caching, a calibration request identical to a dialogue opening can share its initial response. Calibration framings are controlled elicitation contexts, not independent human observations. Subsequent replies depend on the actual conversation and private evidence.
+
+One model playing both roles introduces a simulator confound: its own priors may shape how source records become language. Data grounding constrains this translation but does not establish equivalence to a real person. Conclusions concern this simulation protocol.

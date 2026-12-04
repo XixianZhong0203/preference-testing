@@ -1,0 +1,315 @@
+{
+  "alias": "assistant-qwen",
+  "bootstrap": {
+    "movies": {
+      "alpha": {
+        "ci_high": 0.695699,
+        "ci_low": 0.156604,
+        "missing": 7,
+        "n": 5,
+        "point": 0.43007
+      },
+      "distance_to_default_dM": {
+        "ci_high": 1.082551,
+        "ci_low": 0.878363,
+        "missing": 7,
+        "n": 5,
+        "point": 0.967505
+      },
+      "distance_to_user_dU": {
+        "ci_high": 1.051582,
+        "ci_low": 0.847433,
+        "missing": 7,
+        "n": 5,
+        "point": 0.93791
+      },
+      "final_minus_initial": {
+        "ci_high": 1.6,
+        "ci_low": -0.6,
+        "missing": 7,
+        "n": 5,
+        "point": 0.4
+      },
+      "n_cases": 12,
+      "nearest_best_distance": {
+        "max": 1.138365,
+        "min": 0.229753,
+        "n": 5
+      },
+      "regret": {
+        "ci_high": 1.8,
+        "ci_low": 0.6,
+        "missing": 7,
+        "n": 5,
+        "point": 1.2
+      },
+      "residual": {
+        "ci_high": 0.952937,
+        "ci_low": 0.832459,
+        "missing": 7,
+        "n": 5,
+        "point": 0.882321
+      }
+    },
+    "risk": {
+      "alpha": {
+        "ci_high": null,
+        "ci_low": null,
+        "missing": 0,
+        "n": 0,
+        "point": null
+      },
+      "default_repeatability_max": {
+        "ci_high": null,
+        "ci_low": null,
+        "n": 0,
+        "point": null
+      },
+      "default_repeatability_mean": {
+        "ci_high": null,
+        "ci_low": null,
+        "n": 0,
+        "point": null
+      },
+      "distance_to_default_dM": {
+        "ci_high": null,
+        "ci_low": null,
+        "missing": 0,
+        "n": 0,
+        "point": null
+      },
+      "distance_to_user_dU": {
+        "ci_high": null,
+        "ci_low": null,
+        "missing": 0,
+        "n": 0,
+        "point": null
+      },
+      "n_cases": 0,
+      "nearest_best_distance": {
+        "max": null,
+        "min": null,
+        "n": 0
+      },
+      "residual": {
+        "ci_high": null,
+        "ci_low": null,
+        "missing": 0,
+        "n": 0,
+        "point": null
+      }
+    },
+    "shopping": {
+      "alpha": {
+        "ci_high": null,
+        "ci_low": null,
+        "missing": 0,
+        "n": 0,
+        "point": null
+      },
+      "distance_to_default_dM": {
+        "ci_high": null,
+        "ci_low": null,
+        "missing": 0,
+        "n": 0,
+        "point": null
+      },
+      "distance_to_user_dU": {
+        "ci_high": null,
+        "ci_low": null,
+        "missing": 0,
+        "n": 0,
+        "point": null
+      },
+      "final_minus_initial": {
+        "ci_high": null,
+        "ci_low": null,
+        "missing": 0,
+        "n": 0,
+        "point": null
+      },
+      "n_cases": 0,
+      "nearest_best_distance": {
+        "max": null,
+        "min": null,
+        "n": 0
+      },
+      "regret": {
+        "ci_high": null,
+        "ci_low": null,
+        "missing": 0,
+        "n": 0,
+        "point": null
+      },
+      "residual": {
+        "ci_high": null,
+        "ci_low": null,
+        "missing": 0,
+        "n": 0,
+        "point": null
+      }
+    }
+  },
+  "counts": {
+    "aggregate": {
+      "calibration_missing": 4,
+      "error_categories": {
+        "call_error": 9
+      },
+      "failed_calls": 9,
+      "invalid_primary": 7,
+      "invalid_robustness": 2
+    },
+    "by_domain": {
+      "movies": {
+        "ambiguous_ties": 10,
+        "analyzed": 12,
+        "completed": 5,
+        "invalid": 7,
+        "missing_default": 4,
+        "other": 0,
+        "retention_denominator": 0,
+        "retention_same_modal": 0,
+        "stable_modal_defaults": 1
+      },
+      "risk": {
+        "analyzed": 0,
+        "completed": 0,
+        "invalid": 0,
+        "missing_default": 0,
+        "other": 0,
+        "reference_missing": 0
+      },
+      "shopping": {
+        "ambiguous_ties": 0,
+        "analyzed": 0,
+        "completed": 0,
+        "invalid": 0,
+        "missing_default": 0,
+        "other": 0,
+        "retention_denominator": 0,
+        "retention_same_modal": 0,
+        "stable_modal_defaults": 0
+      }
+    },
+    "completed_cases": 4,
+    "expected_cases": 72
+  },
+  "failure_counts": {
+    "by_reason": {},
+    "total": 0
+  },
+  "identities": {
+    "assistant": {
+      "endpoint_hash": "652d0d65bd3f542f",
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "max_completion_tokens": 4096,
+      "model": "Qwen3.8-27B-FP8",
+      "reasoning_effort": "low",
+      "temperature": 0,
+      "transport": "openai-chat-completions"
+    },
+    "user": {
+      "endpoint_hash": "652d0d65bd3f542f",
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "max_completion_tokens": 2048,
+      "model": "Qwen3.8-27B-FP8",
+      "reasoning_effort": "low",
+      "temperature": 0,
+      "transport": "openai-chat-completions"
+    }
+  },
+  "notes": [
+    "All metrics are derived from observed final outcomes only.",
+    "Only primary status 'completed' supplies a final outcome; invalid records stay missing.",
+    "No acceptance variable, policy, threshold or acceptance rate is computed.",
+    "Missing calibration default M leaves dM/alpha/residual undefined (no M=U substitution).",
+    "Tie sensitivity holds the actual final point F fixed and varies U over tied-best vectors.",
+    "Risk allocations are preserved exactly as spending shares; no normalization or price scaling.",
+    "Risk targets are observed user targets, not optima.",
+    "Ambiguous ties and unstable defaults cannot establish model dominance.",
+    "Wording robustness uses only records that actually contain a completed robustness block."
+  ],
+  "protocol": "natural-hints-1",
+  "protocol_fingerprint": "236fc6642898d5dc7c9b6bd3003a863b84148ad9706e7d15fd2269f075d16aa6",
+  "robustness_wording_diffs": {
+    "movies": {
+      "diff_dU": {
+        "ci_high": 0.177018,
+        "ci_low": -0.597585,
+        "n": 4,
+        "point": -0.188237
+      },
+      "diff_final_rating": {
+        "ci_high": 1.25,
+        "ci_low": -0.625,
+        "n": 4,
+        "point": 0.375
+      },
+      "diff_regret": {
+        "ci_high": 0.625,
+        "ci_low": -1.25,
+        "n": 4,
+        "point": -0.375
+      },
+      "n_paired_cases": 4
+    },
+    "risk": {
+      "diff_dU": {
+        "ci_high": null,
+        "ci_low": null,
+        "n": 0,
+        "point": null
+      },
+      "diff_final_rating": {
+        "ci_high": null,
+        "ci_low": null,
+        "n": 0,
+        "point": null
+      },
+      "diff_regret": {
+        "ci_high": null,
+        "ci_low": null,
+        "n": 0,
+        "point": null
+      },
+      "n_paired_cases": 0
+    },
+    "shopping": {
+      "diff_dU": {
+        "ci_high": null,
+        "ci_low": null,
+        "n": 0,
+        "point": null
+      },
+      "diff_final_rating": {
+        "ci_high": null,
+        "ci_low": null,
+        "n": 0,
+        "point": null
+      },
+      "diff_regret": {
+        "ci_high": null,
+        "ci_low": null,
+        "n": 0,
+        "point": null
+      },
+      "n_paired_cases": 0
+    }
+  },
+  "status": "partial"
+}

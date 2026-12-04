@@ -1,0 +1,10 @@
+{
+  "reason": "Observed execution bridge outage followed by healthy authenticated endpoint probe",
+  "eligible_error": "TypeError",
+  "successful_responses_changed": false,
+  "validation_failures_changed": false,
+  "additional_budget": "one recovery batch; at most three logical attempts per affected key",
+  "original_records_retained": true,
+  "affected_request_keys": 28,
+  "archived_failed_attempts": 79
+}
